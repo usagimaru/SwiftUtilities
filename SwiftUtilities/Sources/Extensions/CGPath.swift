@@ -1,0 +1,54 @@
+//
+//  CGPath.swift
+//
+//  Created by usagimaru on 2023/07/31.
+//
+
+import CoreGraphics
+import Foundation
+
+extension CGPath {
+	
+	func outlined(width lineWidth: CGFloat,
+				  lineCap: CGLineCap = .round,
+				  lineJoin: CGLineJoin = .round,
+				  miterLimit: CGFloat = 0,
+				  transform: CGAffineTransform = .identity) -> CGPath {
+		copy(strokingWithWidth: lineWidth, lineCap: lineCap, lineJoin: lineJoin, miterLimit: miterLimit, transform: transform)
+	}
+	
+	func transformed(_ transform: CGAffineTransform) -> CGPath? {
+		var t = transform
+		return copy(using: &t)
+	}
+	
+}
+
+extension CGMutablePath {
+	
+	static func line(from: CGPoint, to: CGPoint) -> CGMutablePath {
+		let path = CGMutablePath()
+		path.move(to: from)
+		path.addLine(to: to)
+		return path
+	}
+	
+}
+
+extension CGAffineTransform {
+	
+	static func rotation(_ radian: CGFloat, centerPoint p: CGPoint) -> CGAffineTransform {
+		// 原点 P を中心に回転を適用するには、
+		// 1. P に translate
+		// 2. rotation を適用
+		// 3. -P に translate
+		// https://stackoverflow.com/questions/13738364/rotate-cgpath-without-changing-its-position
+		
+		var transform = CGAffineTransformIdentity
+		transform = transform.translatedBy(x: p.x, y: p.y)
+		transform = transform.rotated(by: radian)
+		transform = transform.translatedBy(x: -p.x, y: -p.y)
+		return transform
+	}
+	
+}

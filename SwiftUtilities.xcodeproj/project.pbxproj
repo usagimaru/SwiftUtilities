@@ -26,6 +26,22 @@
 		5178C0C12B53B0A90027E277 /* NSAppearance.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5178C0B32B53B0A90027E277 /* NSAppearance.swift */; };
 		5178C0C32B53BB3E0027E277 /* CGKeyCode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5178C0C22B53BB3E0027E277 /* CGKeyCode.swift */; };
 		5178C0C52B53D1300027E277 /* CGEvent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5178C0C42B53D1300027E277 /* CGEvent.swift */; };
+		5178C0C72B53DB030027E277 /* LayeredView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5178C0C62B53DB020027E277 /* LayeredView.swift */; };
+		5178C0CB2B53DB7B0027E277 /* ScheduledTimerController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5178C0CA2B53DB7B0027E277 /* ScheduledTimerController.swift */; };
+		5178C0CD2B53DB8B0027E277 /* MouseTracker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5178C0CC2B53DB8B0027E277 /* MouseTracker.swift */; };
+		5178C0CF2B53DC630027E277 /* NSViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5178C0CE2B53DC630027E277 /* NSViewController.swift */; };
+		5178C0D12B53DCA80027E277 /* ScrollView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5178C0D02B53DCA80027E277 /* ScrollView.swift */; };
+		5178C0D32B53DCE80027E277 /* ContainerViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5178C0D22B53DCE70027E277 /* ContainerViewController.swift */; };
+		5178C0D62B53DD280027E277 /* PullDownMenuButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5178C0D52B53DD280027E277 /* PullDownMenuButton.swift */; };
+		5178C0DA2B53DD520027E277 /* SnapKit in Frameworks */ = {isa = PBXBuildFile; productRef = 5178C0D92B53DD520027E277 /* SnapKit */; };
+		5178C0DD2B53DD6B0027E277 /* NibInstantiater in Frameworks */ = {isa = PBXBuildFile; productRef = 5178C0DC2B53DD6B0027E277 /* NibInstantiater */; };
+		5178C0DF2B53DE330027E277 /* Once.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5178C0DE2B53DE330027E277 /* Once.swift */; };
+		5178C0E12B53DE4E0027E277 /* Task.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5178C0E02B53DE4E0027E277 /* Task.swift */; };
+		5178C0E32B53DEB50027E277 /* NSWorkspace.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5178C0E22B53DEB50027E277 /* NSWorkspace.swift */; };
+		5178C0E52B53DEC20027E277 /* NSImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5178C0E42B53DEC20027E277 /* NSImage.swift */; };
+		5178C0E72B53DEDA0027E277 /* CGPath.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5178C0E62B53DEDA0027E277 /* CGPath.swift */; };
+		5178C0E92B53DF220027E277 /* NSPopUpButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5178C0E82B53DF210027E277 /* NSPopUpButton.swift */; };
+		5178C0EB2B53DF410027E277 /* NSMutableAttributedString.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5178C0EA2B53DF410027E277 /* NSMutableAttributedString.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -50,6 +66,21 @@
 		5178C0B32B53B0A90027E277 /* NSAppearance.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = NSAppearance.swift; sourceTree = "<group>"; };
 		5178C0C22B53BB3E0027E277 /* CGKeyCode.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CGKeyCode.swift; sourceTree = "<group>"; };
 		5178C0C42B53D1300027E277 /* CGEvent.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CGEvent.swift; sourceTree = "<group>"; };
+		5178C0C62B53DB020027E277 /* LayeredView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = LayeredView.swift; sourceTree = "<group>"; };
+		5178C0CA2B53DB7B0027E277 /* ScheduledTimerController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ScheduledTimerController.swift; sourceTree = "<group>"; };
+		5178C0CC2B53DB8B0027E277 /* MouseTracker.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MouseTracker.swift; sourceTree = "<group>"; };
+		5178C0CE2B53DC630027E277 /* NSViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = NSViewController.swift; sourceTree = "<group>"; };
+		5178C0D02B53DCA80027E277 /* ScrollView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ScrollView.swift; sourceTree = "<group>"; };
+		5178C0D22B53DCE70027E277 /* ContainerViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ContainerViewController.swift; sourceTree = "<group>"; };
+		5178C0D42B53DD280027E277 /* PullDownMenuButton.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = PullDownMenuButton.xib; sourceTree = "<group>"; };
+		5178C0D52B53DD280027E277 /* PullDownMenuButton.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PullDownMenuButton.swift; sourceTree = "<group>"; };
+		5178C0DE2B53DE330027E277 /* Once.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Once.swift; sourceTree = "<group>"; };
+		5178C0E02B53DE4E0027E277 /* Task.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Task.swift; sourceTree = "<group>"; };
+		5178C0E22B53DEB50027E277 /* NSWorkspace.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = NSWorkspace.swift; sourceTree = "<group>"; };
+		5178C0E42B53DEC20027E277 /* NSImage.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = NSImage.swift; sourceTree = "<group>"; };
+		5178C0E62B53DEDA0027E277 /* CGPath.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CGPath.swift; sourceTree = "<group>"; };
+		5178C0E82B53DF210027E277 /* NSPopUpButton.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = NSPopUpButton.swift; sourceTree = "<group>"; };
+		5178C0EA2B53DF410027E277 /* NSMutableAttributedString.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = NSMutableAttributedString.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -57,6 +88,8 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				5178C0DD2B53DD6B0027E277 /* NibInstantiater in Frameworks */,
+				5178C0DA2B53DD520027E277 /* SnapKit in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -93,25 +126,64 @@
 		5178C0A52B53B06F0027E277 /* Sources */ = {
 			isa = PBXGroup;
 			children = (
-				5178C0A32B53B0690027E277 /* Notify.swift */,
+				5178C0D72B53DD2E0027E277 /* CustomViews */,
+				5178C0C92B53DB1A0027E277 /* Utilities */,
+				5178C0C82B53DB130027E277 /* Extensions */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		5178C0C82B53DB130027E277 /* Extensions */ = {
+			isa = PBXGroup;
+			children = (
 				5178C0AF2B53B0A90027E277 /* Array.swift */,
-				5178C0AA2B53B0A90027E277 /* CALayer.swift */,
 				5178C0B12B53B0A90027E277 /* CGGeometry.swift */,
+				5178C0E62B53DEDA0027E277 /* CGPath.swift */,
+				5178C0AA2B53B0A90027E277 /* CALayer.swift */,
 				5178C0B32B53B0A90027E277 /* NSAppearance.swift */,
 				5178C0AC2B53B0A90027E277 /* NSEvent.swift */,
 				5178C0C42B53D1300027E277 /* CGEvent.swift */,
 				5178C0C22B53BB3E0027E277 /* CGKeyCode.swift */,
 				5178C0B02B53B0A90027E277 /* NSFont.swift */,
+				5178C0E22B53DEB50027E277 /* NSWorkspace.swift */,
+				5178C0E42B53DEC20027E277 /* NSImage.swift */,
 				5178C0A62B53B0A80027E277 /* NSMenu.swift */,
 				5178C0A82B53B0A80027E277 /* NSMenuItem.swift */,
 				5178C0AB2B53B0A90027E277 /* NSView.swift */,
 				5178C0AE2B53B0A90027E277 /* NSButton.swift */,
+				5178C0E82B53DF210027E277 /* NSPopUpButton.swift */,
 				5178C0AD2B53B0A90027E277 /* NSTextField.swift */,
 				5178C0A72B53B0A80027E277 /* NSToolbarItem.swift */,
+				5178C0CE2B53DC630027E277 /* NSViewController.swift */,
+				5178C0EA2B53DF410027E277 /* NSMutableAttributedString.swift */,
 				5178C0A92B53B0A80027E277 /* String.swift */,
-				5178C0B22B53B0A90027E277 /* Weak.swift */,
 			);
-			path = Sources;
+			path = Extensions;
+			sourceTree = "<group>";
+		};
+		5178C0C92B53DB1A0027E277 /* Utilities */ = {
+			isa = PBXGroup;
+			children = (
+				5178C0A32B53B0690027E277 /* Notify.swift */,
+				5178C0CA2B53DB7B0027E277 /* ScheduledTimerController.swift */,
+				5178C0D22B53DCE70027E277 /* ContainerViewController.swift */,
+				5178C0CC2B53DB8B0027E277 /* MouseTracker.swift */,
+				5178C0DE2B53DE330027E277 /* Once.swift */,
+				5178C0B22B53B0A90027E277 /* Weak.swift */,
+				5178C0E02B53DE4E0027E277 /* Task.swift */,
+			);
+			path = Utilities;
+			sourceTree = "<group>";
+		};
+		5178C0D72B53DD2E0027E277 /* CustomViews */ = {
+			isa = PBXGroup;
+			children = (
+				5178C0C62B53DB020027E277 /* LayeredView.swift */,
+				5178C0D02B53DCA80027E277 /* ScrollView.swift */,
+				5178C0D52B53DD280027E277 /* PullDownMenuButton.swift */,
+				5178C0D42B53DD280027E277 /* PullDownMenuButton.xib */,
+			);
+			path = CustomViews;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -141,6 +213,10 @@
 			dependencies = (
 			);
 			name = SwiftUtilities;
+			packageProductDependencies = (
+				5178C0D92B53DD520027E277 /* SnapKit */,
+				5178C0DC2B53DD6B0027E277 /* NibInstantiater */,
+			);
 			productName = SwiftUtilities;
 			productReference = 5178C0962B53B02A0027E277 /* libSwiftUtilities.dylib */;
 			productType = "com.apple.product-type.library.dynamic";
@@ -169,6 +245,10 @@
 				Base,
 			);
 			mainGroup = 5178C08D2B53B02A0027E277;
+			packageReferences = (
+				5178C0D82B53DD520027E277 /* XCRemoteSwiftPackageReference "SnapKit" */,
+				5178C0DB2B53DD6B0027E277 /* XCRemoteSwiftPackageReference "NibInstantiater" */,
+			);
 			productRefGroup = 5178C0972B53B02A0027E277 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -185,22 +265,36 @@
 			files = (
 				5178C0C52B53D1300027E277 /* CGEvent.swift in Sources */,
 				5178C0B72B53B0A90027E277 /* String.swift in Sources */,
+				5178C0E72B53DEDA0027E277 /* CGPath.swift in Sources */,
 				5178C0BC2B53B0A90027E277 /* NSButton.swift in Sources */,
 				5178C0C02B53B0A90027E277 /* Weak.swift in Sources */,
 				5178C0BA2B53B0A90027E277 /* NSEvent.swift in Sources */,
 				5178C0B62B53B0A90027E277 /* NSMenuItem.swift in Sources */,
 				5178C0A42B53B0690027E277 /* Notify.swift in Sources */,
 				5178C0BF2B53B0A90027E277 /* CGGeometry.swift in Sources */,
+				5178C0E52B53DEC20027E277 /* NSImage.swift in Sources */,
 				5178C0B92B53B0A90027E277 /* NSView.swift in Sources */,
+				5178C0C72B53DB030027E277 /* LayeredView.swift in Sources */,
+				5178C0D32B53DCE80027E277 /* ContainerViewController.swift in Sources */,
 				5178C0B52B53B0A90027E277 /* NSToolbarItem.swift in Sources */,
+				5178C0E32B53DEB50027E277 /* NSWorkspace.swift in Sources */,
+				5178C0D12B53DCA80027E277 /* ScrollView.swift in Sources */,
+				5178C0CD2B53DB8B0027E277 /* MouseTracker.swift in Sources */,
 				5178C0B82B53B0A90027E277 /* CALayer.swift in Sources */,
+				5178C0D62B53DD280027E277 /* PullDownMenuButton.swift in Sources */,
+				5178C0CF2B53DC630027E277 /* NSViewController.swift in Sources */,
+				5178C0EB2B53DF410027E277 /* NSMutableAttributedString.swift in Sources */,
 				5178C0B42B53B0A90027E277 /* NSMenu.swift in Sources */,
 				5178C0BD2B53B0A90027E277 /* Array.swift in Sources */,
 				5178C0BB2B53B0A90027E277 /* NSTextField.swift in Sources */,
+				5178C0DF2B53DE330027E277 /* Once.swift in Sources */,
+				5178C0E92B53DF220027E277 /* NSPopUpButton.swift in Sources */,
 				5178C0C32B53BB3E0027E277 /* CGKeyCode.swift in Sources */,
 				5178C09C2B53B02A0027E277 /* SwiftUtilities.m in Sources */,
 				5178C0C12B53B0A90027E277 /* NSAppearance.swift in Sources */,
 				5178C0BE2B53B0A90027E277 /* NSFont.swift in Sources */,
+				5178C0E12B53DE4E0027E277 /* Task.swift in Sources */,
+				5178C0CB2B53DB7B0027E277 /* ScheduledTimerController.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -377,6 +471,38 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		5178C0D82B53DD520027E277 /* XCRemoteSwiftPackageReference "SnapKit" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/SnapKit/SnapKit";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 5.7.0;
+			};
+		};
+		5178C0DB2B53DD6B0027E277 /* XCRemoteSwiftPackageReference "NibInstantiater" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/usagimaru/NibInstantiater";
+			requirement = {
+				branch = main;
+				kind = branch;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		5178C0D92B53DD520027E277 /* SnapKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 5178C0D82B53DD520027E277 /* XCRemoteSwiftPackageReference "SnapKit" */;
+			productName = SnapKit;
+		};
+		5178C0DC2B53DD6B0027E277 /* NibInstantiater */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 5178C0DB2B53DD6B0027E277 /* XCRemoteSwiftPackageReference "NibInstantiater" */;
+			productName = NibInstantiater;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 5178C08E2B53B02A0027E277 /* Project object */;
 }

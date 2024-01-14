@@ -18,6 +18,26 @@ extension NSFont {
 		return NSFont(descriptor: descriptor_capitalForms, size: size) ?? systemFont
 	}
 	
+	func monospacedSystemFont() -> NSFont {
+		NSFont.monospacedSystemFont(ofSize: self.pointSize, weight: weight)
+	}
+	
+	func monospacedDigitSystemFont() -> NSFont {
+		NSFont.monospacedDigitSystemFont(ofSize: self.pointSize, weight: weight)
+	}
+	
+	func monospacedAndSlashedZeroSystemFont() -> NSFont? {
+		return monospacedSystemFont().addingOpenTypeFeatures(
+			NSFontDescriptor.OpenTypeFeatures(features: [.slashed_0])
+		)
+	}
+	
+	func monospacedDigitAndSlashedZeroSystemFont() -> NSFont? {
+		return monospacedDigitSystemFont().addingOpenTypeFeatures(
+			NSFontDescriptor.OpenTypeFeatures(features: [.slashed_0])
+		)
+	}
+	
 	var traits: [NSFontDescriptor.TraitKey : Any] {
 		fontDescriptor.object(forKey: .traits) as? [NSFontDescriptor.TraitKey : Any] ?? [:]
 	}
@@ -108,7 +128,28 @@ extension NSFontDescriptor {
 	}
 	
 	struct OpenTypeFeatures {
+		enum SFProFeature: String, CaseIterable {
+			case straightSided_6_9 = "cv01"
+			case open_4 = "cv02"
+			case seriffedCapital_J = "cv03"
+			case seriffedCapital_I = "cv05"
+			case verticallyCenteredColon = "cv04"
+			case tailedLowercase_l = "cv06"
+			case oneStorey_a = "cv07"
+			case slashed_0 = "cv08"
+			case smallDollarSign = "cv09"
+		}
+		
 		private(set) var features = [[String : Any]]()
+		
+		init() {
+		}
+		
+		init(features: Set<SFProFeature>) {
+			features.forEach { feature in
+				addFeature(tag: feature)
+			}
+		}
 		
 		func isContained(_ tag: String) -> Bool {
 			for feature in features {
@@ -117,6 +158,10 @@ extension NSFontDescriptor {
 				}
 			}
 			return false
+		}
+		
+		func isContained(_ SFProFeature: SFProFeature) -> Bool {
+			isContained(SFProFeature.rawValue)
 		}
 		
 		mutating func removeFeature(tag: String) {
@@ -134,40 +179,79 @@ extension NSFontDescriptor {
 			features.append(d)
 		}
 		
-		mutating func SFPro_straightSided_6_9(_ isOn: Bool) {
-			addFeature(tag: "cv01", value: isOn ? 1 : 0)
+		mutating func addFeature(tag: SFProFeature, value: Int = 1) {
+			removeFeature(tag: tag.rawValue)
+			
+			var d = [String : Any]()
+			d[kCTFontOpenTypeFeatureTag as String] = tag.rawValue
+			d[kCTFontOpenTypeFeatureValue as String] = value
+			features.append(d)
 		}
 		
-		mutating func SFPro_open_4(_ isOn: Bool) {
-			addFeature(tag: "cv02", value: isOn ? 1 : 0)
+		mutating func addSFProFeatures(_ features: Set<SFProFeature>) {
+			if features.contains(.straightSided_6_9) {
+				addFeature(tag: .straightSided_6_9)
+			}
+			if features.contains(.open_4) {
+				addFeature(tag: .open_4)
+			}
+			if features.contains(.seriffedCapital_J) {
+				addFeature(tag: .seriffedCapital_J)
+			}
+			if features.contains(.seriffedCapital_I) {
+				addFeature(tag: .seriffedCapital_I)
+			}
+			if features.contains(.verticallyCenteredColon) {
+				addFeature(tag: .verticallyCenteredColon)
+			}
+			if features.contains(.tailedLowercase_l) {
+				addFeature(tag: .tailedLowercase_l)
+			}
+			if features.contains(.oneStorey_a) {
+				addFeature(tag: .oneStorey_a)
+			}
+			if features.contains(.slashed_0) {
+				addFeature(tag: .slashed_0)
+			}
+			if features.contains(.smallDollarSign) {
+				addFeature(tag: .smallDollarSign)
+			}
 		}
 		
-		mutating func SFPro_seriffedCapital_J(_ isOn: Bool) {
-			addFeature(tag: "cv03", value: isOn ? 1 : 0)
+		mutating func SFPro_straightSided_6_9(_ isOn: Bool = true) {
+			addFeature(tag: .straightSided_6_9, value: isOn ? 1 : 0)
 		}
 		
-		mutating func SFPro_verticallyCenteredColon(_ isOn: Bool) {
-			addFeature(tag: "cv04", value: isOn ? 1 : 0)
+		mutating func SFPro_open_4(_ isOn: Bool = true) {
+			addFeature(tag: .open_4, value: isOn ? 1 : 0)
 		}
 		
-		mutating func SFPro_seriffedCapital_I(_ isOn: Bool) {
-			addFeature(tag: "cv05", value: isOn ? 1 : 0)
+		mutating func SFPro_seriffedCapital_J(_ isOn: Bool = true) {
+			addFeature(tag: .seriffedCapital_J, value: isOn ? 1 : 0)
 		}
 		
-		mutating func SFPro_tailedLowercase_l(_ isOn: Bool) {
-			addFeature(tag: "cv06", value: isOn ? 1 : 0)
+		mutating func SFPro_verticallyCenteredColon(_ isOn: Bool = true) {
+			addFeature(tag: .verticallyCenteredColon, value: isOn ? 1 : 0)
 		}
 		
-		mutating func SFPro_oneStorey_a(_ isOn: Bool) {
-			addFeature(tag: "cv07", value: isOn ? 1 : 0)
+		mutating func SFPro_seriffedCapital_I(_ isOn: Bool = true) {
+			addFeature(tag: .seriffedCapital_I, value: isOn ? 1 : 0)
 		}
 		
-		mutating func SFPro_slashed_0(_ isOn: Bool) {
-			addFeature(tag: "cv08", value: isOn ? 1 : 0)
+		mutating func SFPro_tailedLowercase_l(_ isOn: Bool = true) {
+			addFeature(tag: .tailedLowercase_l, value: isOn ? 1 : 0)
 		}
 		
-		mutating func SFPro_smallDollarSign(_ isOn: Bool) {
-			addFeature(tag: "cv09", value: isOn ? 1 : 0)
+		mutating func SFPro_oneStorey_a(_ isOn: Bool = true) {
+			addFeature(tag: .oneStorey_a, value: isOn ? 1 : 0)
+		}
+		
+		mutating func SFPro_slashed_0(_ isOn: Bool = true) {
+			addFeature(tag: .slashed_0, value: isOn ? 1 : 0)
+		}
+		
+		mutating func SFPro_smallDollarSign(_ isOn: Bool = true) {
+			addFeature(tag: .smallDollarSign, value: isOn ? 1 : 0)
 		}
 	}
 	
