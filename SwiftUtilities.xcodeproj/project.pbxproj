@@ -9,12 +9,47 @@
 /* Begin PBXBuildFile section */
 		5178C09A2B53B02A0027E277 /* SwiftUtilities.h in Headers */ = {isa = PBXBuildFile; fileRef = 5178C0992B53B02A0027E277 /* SwiftUtilities.h */; };
 		5178C09C2B53B02A0027E277 /* SwiftUtilities.m in Sources */ = {isa = PBXBuildFile; fileRef = 5178C09B2B53B02A0027E277 /* SwiftUtilities.m */; };
+		5178C0A42B53B0690027E277 /* Notify.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5178C0A32B53B0690027E277 /* Notify.swift */; };
+		5178C0B42B53B0A90027E277 /* NSMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5178C0A62B53B0A80027E277 /* NSMenu.swift */; };
+		5178C0B52B53B0A90027E277 /* NSToolbarItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5178C0A72B53B0A80027E277 /* NSToolbarItem.swift */; };
+		5178C0B62B53B0A90027E277 /* NSMenuItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5178C0A82B53B0A80027E277 /* NSMenuItem.swift */; };
+		5178C0B72B53B0A90027E277 /* String.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5178C0A92B53B0A80027E277 /* String.swift */; };
+		5178C0B82B53B0A90027E277 /* CALayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5178C0AA2B53B0A90027E277 /* CALayer.swift */; };
+		5178C0B92B53B0A90027E277 /* NSView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5178C0AB2B53B0A90027E277 /* NSView.swift */; };
+		5178C0BA2B53B0A90027E277 /* NSEvent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5178C0AC2B53B0A90027E277 /* NSEvent.swift */; };
+		5178C0BB2B53B0A90027E277 /* NSTextField.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5178C0AD2B53B0A90027E277 /* NSTextField.swift */; };
+		5178C0BC2B53B0A90027E277 /* NSButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5178C0AE2B53B0A90027E277 /* NSButton.swift */; };
+		5178C0BD2B53B0A90027E277 /* Array.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5178C0AF2B53B0A90027E277 /* Array.swift */; };
+		5178C0BE2B53B0A90027E277 /* NSFont.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5178C0B02B53B0A90027E277 /* NSFont.swift */; };
+		5178C0BF2B53B0A90027E277 /* CGGeometry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5178C0B12B53B0A90027E277 /* CGGeometry.swift */; };
+		5178C0C02B53B0A90027E277 /* Weak.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5178C0B22B53B0A90027E277 /* Weak.swift */; };
+		5178C0C12B53B0A90027E277 /* NSAppearance.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5178C0B32B53B0A90027E277 /* NSAppearance.swift */; };
+		5178C0C32B53BB3E0027E277 /* CGKeyCode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5178C0C22B53BB3E0027E277 /* CGKeyCode.swift */; };
+		5178C0C52B53D1300027E277 /* CGEvent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5178C0C42B53D1300027E277 /* CGEvent.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		5178C0962B53B02A0027E277 /* libSwiftUtilities.dylib */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.dylib"; includeInIndex = 0; path = libSwiftUtilities.dylib; sourceTree = BUILT_PRODUCTS_DIR; };
 		5178C0992B53B02A0027E277 /* SwiftUtilities.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SwiftUtilities.h; sourceTree = "<group>"; };
 		5178C09B2B53B02A0027E277 /* SwiftUtilities.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = SwiftUtilities.m; sourceTree = "<group>"; };
+		5178C0A22B53B0690027E277 /* SwiftUtilities-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "SwiftUtilities-Bridging-Header.h"; sourceTree = "<group>"; };
+		5178C0A32B53B0690027E277 /* Notify.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Notify.swift; sourceTree = "<group>"; };
+		5178C0A62B53B0A80027E277 /* NSMenu.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = NSMenu.swift; sourceTree = "<group>"; };
+		5178C0A72B53B0A80027E277 /* NSToolbarItem.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = NSToolbarItem.swift; sourceTree = "<group>"; };
+		5178C0A82B53B0A80027E277 /* NSMenuItem.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = NSMenuItem.swift; sourceTree = "<group>"; };
+		5178C0A92B53B0A80027E277 /* String.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = String.swift; sourceTree = "<group>"; };
+		5178C0AA2B53B0A90027E277 /* CALayer.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CALayer.swift; sourceTree = "<group>"; };
+		5178C0AB2B53B0A90027E277 /* NSView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = NSView.swift; sourceTree = "<group>"; };
+		5178C0AC2B53B0A90027E277 /* NSEvent.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = NSEvent.swift; sourceTree = "<group>"; };
+		5178C0AD2B53B0A90027E277 /* NSTextField.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = NSTextField.swift; sourceTree = "<group>"; };
+		5178C0AE2B53B0A90027E277 /* NSButton.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = NSButton.swift; sourceTree = "<group>"; };
+		5178C0AF2B53B0A90027E277 /* Array.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Array.swift; sourceTree = "<group>"; };
+		5178C0B02B53B0A90027E277 /* NSFont.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = NSFont.swift; sourceTree = "<group>"; };
+		5178C0B12B53B0A90027E277 /* CGGeometry.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CGGeometry.swift; sourceTree = "<group>"; };
+		5178C0B22B53B0A90027E277 /* Weak.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Weak.swift; sourceTree = "<group>"; };
+		5178C0B32B53B0A90027E277 /* NSAppearance.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = NSAppearance.swift; sourceTree = "<group>"; };
+		5178C0C22B53BB3E0027E277 /* CGKeyCode.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CGKeyCode.swift; sourceTree = "<group>"; };
+		5178C0C42B53D1300027E277 /* CGEvent.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CGEvent.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -47,10 +82,36 @@
 		5178C0982B53B02A0027E277 /* SwiftUtilities */ = {
 			isa = PBXGroup;
 			children = (
+				5178C0A52B53B06F0027E277 /* Sources */,
 				5178C0992B53B02A0027E277 /* SwiftUtilities.h */,
 				5178C09B2B53B02A0027E277 /* SwiftUtilities.m */,
+				5178C0A22B53B0690027E277 /* SwiftUtilities-Bridging-Header.h */,
 			);
 			path = SwiftUtilities;
+			sourceTree = "<group>";
+		};
+		5178C0A52B53B06F0027E277 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				5178C0A32B53B0690027E277 /* Notify.swift */,
+				5178C0AF2B53B0A90027E277 /* Array.swift */,
+				5178C0AA2B53B0A90027E277 /* CALayer.swift */,
+				5178C0B12B53B0A90027E277 /* CGGeometry.swift */,
+				5178C0B32B53B0A90027E277 /* NSAppearance.swift */,
+				5178C0AC2B53B0A90027E277 /* NSEvent.swift */,
+				5178C0C42B53D1300027E277 /* CGEvent.swift */,
+				5178C0C22B53BB3E0027E277 /* CGKeyCode.swift */,
+				5178C0B02B53B0A90027E277 /* NSFont.swift */,
+				5178C0A62B53B0A80027E277 /* NSMenu.swift */,
+				5178C0A82B53B0A80027E277 /* NSMenuItem.swift */,
+				5178C0AB2B53B0A90027E277 /* NSView.swift */,
+				5178C0AE2B53B0A90027E277 /* NSButton.swift */,
+				5178C0AD2B53B0A90027E277 /* NSTextField.swift */,
+				5178C0A72B53B0A80027E277 /* NSToolbarItem.swift */,
+				5178C0A92B53B0A80027E277 /* String.swift */,
+				5178C0B22B53B0A90027E277 /* Weak.swift */,
+			);
+			path = Sources;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -95,6 +156,7 @@
 				TargetAttributes = {
 					5178C0952B53B02A0027E277 = {
 						CreatedOnToolsVersion = 15.2;
+						LastSwiftMigration = 1520;
 					};
 				};
 			};
@@ -121,7 +183,24 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				5178C0C52B53D1300027E277 /* CGEvent.swift in Sources */,
+				5178C0B72B53B0A90027E277 /* String.swift in Sources */,
+				5178C0BC2B53B0A90027E277 /* NSButton.swift in Sources */,
+				5178C0C02B53B0A90027E277 /* Weak.swift in Sources */,
+				5178C0BA2B53B0A90027E277 /* NSEvent.swift in Sources */,
+				5178C0B62B53B0A90027E277 /* NSMenuItem.swift in Sources */,
+				5178C0A42B53B0690027E277 /* Notify.swift in Sources */,
+				5178C0BF2B53B0A90027E277 /* CGGeometry.swift in Sources */,
+				5178C0B92B53B0A90027E277 /* NSView.swift in Sources */,
+				5178C0B52B53B0A90027E277 /* NSToolbarItem.swift in Sources */,
+				5178C0B82B53B0A90027E277 /* CALayer.swift in Sources */,
+				5178C0B42B53B0A90027E277 /* NSMenu.swift in Sources */,
+				5178C0BD2B53B0A90027E277 /* Array.swift in Sources */,
+				5178C0BB2B53B0A90027E277 /* NSTextField.swift in Sources */,
+				5178C0C32B53BB3E0027E277 /* CGKeyCode.swift in Sources */,
 				5178C09C2B53B02A0027E277 /* SwiftUtilities.m in Sources */,
+				5178C0C12B53B0A90027E277 /* NSAppearance.swift in Sources */,
+				5178C0BE2B53B0A90027E277 /* NSFont.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -246,6 +325,7 @@
 		5178C0A02B53B02A0027E277 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = R6RZ6S2FLK;
 				DYLIB_COMPATIBILITY_VERSION = 1;
@@ -253,12 +333,16 @@
 				EXECUTABLE_PREFIX = lib;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
+				SWIFT_OBJC_BRIDGING_HEADER = "SwiftUtilities/SwiftUtilities-Bridging-Header.h";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
 			};
 			name = Debug;
 		};
 		5178C0A12B53B02A0027E277 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = R6RZ6S2FLK;
 				DYLIB_COMPATIBILITY_VERSION = 1;
@@ -266,6 +350,8 @@
 				EXECUTABLE_PREFIX = lib;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
+				SWIFT_OBJC_BRIDGING_HEADER = "SwiftUtilities/SwiftUtilities-Bridging-Header.h";
+				SWIFT_VERSION = 5.0;
 			};
 			name = Release;
 		};
