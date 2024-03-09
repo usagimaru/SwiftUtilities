@@ -7,17 +7,17 @@
 import Cocoa
 
 extension NSToolbarItem {
-	static func toolbarItem(itemIdentifier: NSToolbarItem.Identifier,
-							label: String? = nil,
-							paletteLabel: String? = nil,
-							toolTip: String? = nil,
-							target: AnyObject? = nil,
-							action: Selector?,
-							image: NSImage? = nil,
-							view: NSView? = nil,
-							isBordered: Bool = true,
-							isNavigational: Bool = false) -> NSToolbarItem {
-		let item = NSToolbarItem(itemIdentifier: itemIdentifier)
+	static func with(itemIdentifier: NSToolbarItem.Identifier,
+					 label: String? = nil,
+					 paletteLabel: String? = nil,
+					 toolTip: String? = nil,
+					 target: AnyObject? = nil,
+					 action: Selector?,
+					 image: NSImage? = nil,
+					 view: NSView? = nil,
+					 isBordered: Bool = true,
+					 isNavigational: Bool = false) -> NSToolbarItem {
+		let item = Self.init(itemIdentifier: itemIdentifier)
 		item.label = label ?? ""
 		item.paletteLabel = paletteLabel ?? ""
 		item.toolTip = toolTip

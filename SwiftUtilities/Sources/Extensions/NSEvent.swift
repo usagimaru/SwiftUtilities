@@ -211,3 +211,50 @@ extension NSEvent {
 	}
 	
 }
+
+extension NSEvent {
+	
+	static func mouseEvent(type: NSEvent.EventType,
+						   locationInWindow: NSPoint,
+						   modifierFlags: NSEvent.ModifierFlags = .init(),
+						   timestamp: TimeInterval = Date().timeIntervalSince1970,
+						   windowNumber: Int,
+						   context: NSGraphicsContext? = nil,
+						   eventNumber: Int = 0,
+						   clickCount: Int = 0,
+						   pressure: Float = 0.0) -> NSEvent? {
+		NSEvent.mouseEvent(with: type,
+						   location: locationInWindow,
+						   modifierFlags: modifierFlags,
+						   timestamp: timestamp,
+						   windowNumber: windowNumber,
+						   context: context,
+						   eventNumber: eventNumber,
+						   clickCount: clickCount,
+						   pressure: pressure)
+	}
+	
+	static func keyEvent(type: NSEvent.EventType,
+						 locationInWindow: NSPoint = .zero,
+						 modifierFlags: NSEvent.ModifierFlags = .init(),
+						 timestamp: TimeInterval = Date().timeIntervalSince1970,
+						 windowNumber: Int,
+						 context: NSGraphicsContext? = nil,
+						 characters: String = "",
+						 charactersIgnoringModifiers: String = "",
+						 isARepeat: Bool = false,
+						 keyCode: UInt16) -> NSEvent? {
+		NSEvent.keyEvent(with: type,
+						 location: locationInWindow,
+						 modifierFlags: modifierFlags,
+						 timestamp: timestamp,
+						 windowNumber: windowNumber,
+						 context: context,
+						 characters: characters,
+						 charactersIgnoringModifiers: charactersIgnoringModifiers,
+						 isARepeat: isARepeat,
+						 keyCode: keyCode)
+	}
+	
+}
+

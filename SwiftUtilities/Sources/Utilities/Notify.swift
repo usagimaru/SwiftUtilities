@@ -16,6 +16,15 @@ class Notify {
 	/// オブザーバを格納する辞書
 	private var observers = [ObserverID : ObservationObject]()
 	
+	/// 登録済みオブザーバの数
+	var observerCount: Int {
+		observers.count
+	}
+	
+	deinit {
+		removeAllObservers()
+	}
+	
 	/// オブザーバを登録 (Closure)
 	@discardableResult
 	func receive(_ name: Notification.Name,
@@ -29,6 +38,11 @@ class Notify {
 		observers[id] = observer
 		
 		return id
+	}
+	
+	/// オブザーバの登録済み状態を確認
+	func isObserverRegistered(id: ObserverID) -> Bool {
+		observers[id] != nil
 	}
 	
 	/// オブザーバを削除
