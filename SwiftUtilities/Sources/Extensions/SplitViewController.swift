@@ -164,4 +164,15 @@ class SplitView: NSSplitView {
 //		return dividers
 //	}
 	
+	func doubleClicked(_ event: NSEvent) {
+		// Implement on subclass
+	}
+	
+	override func mouseDown(with event: NSEvent) {
+		if event.clickCount == 2 {
+			doubleClicked(event)
+		}
+		super.mouseDown(with: event)
+	}
+	
 }

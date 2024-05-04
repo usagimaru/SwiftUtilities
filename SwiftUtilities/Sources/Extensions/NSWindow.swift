@@ -1,0 +1,22 @@
+//
+//  NSWindow.swift
+//
+//  Created by usagimaru on 2024/02/11.
+//  Copyright © 2024 usagimaru.
+//
+
+import Cocoa
+
+extension NSWindow {
+	
+	func resizeToStandardFrame(animated: Bool) {
+		if let delegate, let frame = delegate.windowWillUseStandardFrame?(self, defaultFrame: frame) {
+			setFrame(frame, display: false, animate: animated)
+		}
+	}
+	
+	var toolbarHeight: CGFloat {
+		contentView?.safeAreaInsets.top ?? 0
+	}
+	
+}

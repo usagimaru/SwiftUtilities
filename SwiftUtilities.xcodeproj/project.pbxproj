@@ -45,7 +45,13 @@
 		5178C0E72B53DEDA0027E277 /* CGPath.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5178C0E62B53DEDA0027E277 /* CGPath.swift */; };
 		5178C0E92B53DF220027E277 /* NSPopUpButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5178C0E82B53DF210027E277 /* NSPopUpButton.swift */; };
 		5178C0EB2B53DF410027E277 /* NSMutableAttributedString.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5178C0EA2B53DF410027E277 /* NSMutableAttributedString.swift */; };
+		51904FCA2BA9D561007A8750 /* NSApplication.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51904FC92BA9D561007A8750 /* NSApplication.swift */; };
 		51DA4DD62B91980200E67C5E /* IndexPath.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51DA4DD52B91980200E67C5E /* IndexPath.swift */; };
+		51E8E4322BE67A7D00E8608C /* NSWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51E8E4312BE67A7D00E8608C /* NSWindow.swift */; };
+		51E8E4342BE67B5300E8608C /* Debug.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51E8E4332BE67B5300E8608C /* Debug.swift */; };
+		51E8E4382BE67B7900E8608C /* ObjCRuntime.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51E8E4352BE67B7800E8608C /* ObjCRuntime.swift */; };
+		51E8E4392BE67B7900E8608C /* ObjCRuntime.m in Sources */ = {isa = PBXBuildFile; fileRef = 51E8E4362BE67B7900E8608C /* ObjCRuntime.m */; };
+		51E8E43A2BE67B7900E8608C /* ObjCRuntime.h in Headers */ = {isa = PBXBuildFile; fileRef = 51E8E4372BE67B7900E8608C /* ObjCRuntime.h */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -88,7 +94,13 @@
 		5178C0E62B53DEDA0027E277 /* CGPath.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CGPath.swift; sourceTree = "<group>"; };
 		5178C0E82B53DF210027E277 /* NSPopUpButton.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = NSPopUpButton.swift; sourceTree = "<group>"; };
 		5178C0EA2B53DF410027E277 /* NSMutableAttributedString.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = NSMutableAttributedString.swift; sourceTree = "<group>"; };
+		51904FC92BA9D561007A8750 /* NSApplication.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = NSApplication.swift; sourceTree = "<group>"; };
 		51DA4DD52B91980200E67C5E /* IndexPath.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = IndexPath.swift; sourceTree = "<group>"; };
+		51E8E4312BE67A7D00E8608C /* NSWindow.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = NSWindow.swift; sourceTree = "<group>"; };
+		51E8E4332BE67B5300E8608C /* Debug.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Debug.swift; sourceTree = "<group>"; };
+		51E8E4352BE67B7800E8608C /* ObjCRuntime.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ObjCRuntime.swift; sourceTree = "<group>"; };
+		51E8E4362BE67B7900E8608C /* ObjCRuntime.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ObjCRuntime.m; sourceTree = "<group>"; };
+		51E8E4372BE67B7900E8608C /* ObjCRuntime.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ObjCRuntime.h; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -151,6 +163,7 @@
 				5178C0B12B53B0A90027E277 /* CGGeometry.swift */,
 				5178C0E62B53DEDA0027E277 /* CGPath.swift */,
 				5178C0AA2B53B0A90027E277 /* CALayer.swift */,
+				51904FC92BA9D561007A8750 /* NSApplication.swift */,
 				5178C0B32B53B0A90027E277 /* NSAppearance.swift */,
 				5178C0AC2B53B0A90027E277 /* NSEvent.swift */,
 				5178C0C42B53D1300027E277 /* CGEvent.swift */,
@@ -160,6 +173,7 @@
 				5178C0E42B53DEC20027E277 /* NSImage.swift */,
 				5178C0A62B53B0A80027E277 /* NSMenu.swift */,
 				5178C0A82B53B0A80027E277 /* NSMenuItem.swift */,
+				51E8E4312BE67A7D00E8608C /* NSWindow.swift */,
 				5178C0AB2B53B0A90027E277 /* NSView.swift */,
 				5178C0AE2B53B0A90027E277 /* NSButton.swift */,
 				5178C0E82B53DF210027E277 /* NSPopUpButton.swift */,
@@ -183,6 +197,8 @@
 				5178C0DE2B53DE330027E277 /* Once.swift */,
 				5178C0B22B53B0A90027E277 /* Weak.swift */,
 				5178C0E02B53DE4E0027E277 /* Task.swift */,
+				51E8E4332BE67B5300E8608C /* Debug.swift */,
+				51E8E43B2BE67B8300E8608C /* ObjCRuntime */,
 			);
 			path = Utilities;
 			sourceTree = "<group>";
@@ -198,6 +214,16 @@
 			path = CustomViews;
 			sourceTree = "<group>";
 		};
+		51E8E43B2BE67B8300E8608C /* ObjCRuntime */ = {
+			isa = PBXGroup;
+			children = (
+				51E8E4372BE67B7900E8608C /* ObjCRuntime.h */,
+				51E8E4362BE67B7900E8608C /* ObjCRuntime.m */,
+				51E8E4352BE67B7800E8608C /* ObjCRuntime.swift */,
+			);
+			path = ObjCRuntime;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXHeadersBuildPhase section */
@@ -205,6 +231,7 @@
 			isa = PBXHeadersBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				51E8E43A2BE67B7900E8608C /* ObjCRuntime.h in Headers */,
 				5178C09A2B53B02A0027E277 /* SwiftUtilities.h in Headers */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -284,6 +311,7 @@
 				5178C0B62B53B0A90027E277 /* NSMenuItem.swift in Sources */,
 				51DA4DD62B91980200E67C5E /* IndexPath.swift in Sources */,
 				5178C0A42B53B0690027E277 /* Notify.swift in Sources */,
+				51904FCA2BA9D561007A8750 /* NSApplication.swift in Sources */,
 				5178C0BF2B53B0A90027E277 /* CGGeometry.swift in Sources */,
 				5178C0E52B53DEC20027E277 /* NSImage.swift in Sources */,
 				5178C0B92B53B0A90027E277 /* NSView.swift in Sources */,
@@ -291,13 +319,16 @@
 				5178C0D32B53DCE80027E277 /* ContainerViewController.swift in Sources */,
 				5178C0B52B53B0A90027E277 /* NSToolbarItem.swift in Sources */,
 				5159E14C2B9BF05700F3E575 /* SplitViewController.swift in Sources */,
+				51E8E4382BE67B7900E8608C /* ObjCRuntime.swift in Sources */,
 				5178C0E32B53DEB50027E277 /* NSWorkspace.swift in Sources */,
 				5178C0D12B53DCA80027E277 /* ScrollView.swift in Sources */,
+				51E8E4342BE67B5300E8608C /* Debug.swift in Sources */,
 				5178C0CD2B53DB8B0027E277 /* MouseTracker.swift in Sources */,
 				5178C0B82B53B0A90027E277 /* CALayer.swift in Sources */,
 				5178C0D62B53DD280027E277 /* PullDownMenuButton.swift in Sources */,
 				5178C0CF2B53DC630027E277 /* NSViewController.swift in Sources */,
 				5178C0EB2B53DF410027E277 /* NSMutableAttributedString.swift in Sources */,
+				51E8E4392BE67B7900E8608C /* ObjCRuntime.m in Sources */,
 				5178C0B42B53B0A90027E277 /* NSMenu.swift in Sources */,
 				5178C0BD2B53B0A90027E277 /* Array.swift in Sources */,
 				51151F892B88E9550014C37C /* Selector.swift in Sources */,
@@ -306,6 +337,7 @@
 				5178C0E92B53DF220027E277 /* NSPopUpButton.swift in Sources */,
 				5178C0C32B53BB3E0027E277 /* CGKeyCode.swift in Sources */,
 				5178C09C2B53B02A0027E277 /* SwiftUtilities.m in Sources */,
+				51E8E4322BE67A7D00E8608C /* NSWindow.swift in Sources */,
 				5159E14D2B9BF05700F3E575 /* NSSplitViewItem.swift in Sources */,
 				5178C0C12B53B0A90027E277 /* NSAppearance.swift in Sources */,
 				5178C0BE2B53B0A90027E277 /* NSFont.swift in Sources */,

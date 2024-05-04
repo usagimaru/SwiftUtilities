@@ -52,16 +52,25 @@ extension ScheduledTimerControllerProtocol {
 
 class ScheduledTimerController: ScheduledTimerControllerProtocol {
 	
+	private var timeInterval_: TimeInterval?
+	private var repeats_: Bool?
+	
 	var timeInterval: TimeInterval {
-		1
+		timeInterval_ ?? 1
 	}
 	var repeats: Bool {
-		true
+		repeats_ ?? true
 	}
 	weak var timeUpdater: Timer?
 	private var _timerHandler: ((Timer) -> Void)?
 	
-	init(_ timerHandler: @escaping (Timer) -> Void) {
+	init(timeInterval: TimeInterval? = nil, repeats: Bool? = nil, timerHandler: @escaping (Timer) -> Void) {
+		if let timeInterval {
+			timeInterval_ = timeInterval
+		}
+		if let repeats {
+			repeats_ = repeats
+		}
 		self._timerHandler = timerHandler
 	}
 	
