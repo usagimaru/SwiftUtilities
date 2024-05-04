@@ -136,9 +136,6 @@
 			isa = PBXGroup;
 			children = (
 				5178C0A52B53B06F0027E277 /* Sources */,
-				5178C0992B53B02A0027E277 /* SwiftUtilities.h */,
-				5178C09B2B53B02A0027E277 /* SwiftUtilities.m */,
-				5178C0A22B53B0690027E277 /* SwiftUtilities-Bridging-Header.h */,
 			);
 			path = SwiftUtilities;
 			sourceTree = "<group>";
@@ -146,7 +143,9 @@
 		5178C0A52B53B06F0027E277 /* Sources */ = {
 			isa = PBXGroup;
 			children = (
+				5178C0A22B53B0690027E277 /* SwiftUtilities-Bridging-Header.h */,
 				5178C0D72B53DD2E0027E277 /* CustomViews */,
+				51E8E43C2BE684FF00E8608C /* ObjCUtilities */,
 				5178C0C92B53DB1A0027E277 /* Utilities */,
 				5178C0C82B53DB130027E277 /* Extensions */,
 			);
@@ -198,7 +197,6 @@
 				5178C0B22B53B0A90027E277 /* Weak.swift */,
 				5178C0E02B53DE4E0027E277 /* Task.swift */,
 				51E8E4332BE67B5300E8608C /* Debug.swift */,
-				51E8E43B2BE67B8300E8608C /* ObjCRuntime */,
 			);
 			path = Utilities;
 			sourceTree = "<group>";
@@ -221,6 +219,17 @@
 				51E8E4362BE67B7900E8608C /* ObjCRuntime.m */,
 				51E8E4352BE67B7800E8608C /* ObjCRuntime.swift */,
 			);
+			path = ObjCRuntime;
+			sourceTree = "<group>";
+		};
+		51E8E43C2BE684FF00E8608C /* ObjCUtilities */ = {
+			isa = PBXGroup;
+			children = (
+				5178C0992B53B02A0027E277 /* SwiftUtilities.h */,
+				5178C09B2B53B02A0027E277 /* SwiftUtilities.m */,
+				51E8E43B2BE67B8300E8608C /* ObjCRuntime */,
+			);
+			name = ObjCUtilities;
 			path = ObjCRuntime;
 			sourceTree = "<group>";
 		};
@@ -475,7 +484,7 @@
 				EXECUTABLE_PREFIX = lib;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
-				SWIFT_OBJC_BRIDGING_HEADER = "SwiftUtilities/SwiftUtilities-Bridging-Header.h";
+				SWIFT_OBJC_BRIDGING_HEADER = "SwiftUtilities/Sources/SwiftUtilities-Bridging-Header.h";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
 			};
@@ -492,7 +501,7 @@
 				EXECUTABLE_PREFIX = lib;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
-				SWIFT_OBJC_BRIDGING_HEADER = "SwiftUtilities/SwiftUtilities-Bridging-Header.h";
+				SWIFT_OBJC_BRIDGING_HEADER = "SwiftUtilities/Sources/SwiftUtilities-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
 			};
 			name = Release;
