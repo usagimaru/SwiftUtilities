@@ -28,10 +28,11 @@ class Notify {
 	/// オブザーバを登録 (Closure)
 	@discardableResult
 	func receive(_ name: Notification.Name,
+				 center: NotificationCenter = .default,
 				 sender: Any?,
 				 queue: OperationQueue? = .main,
 				 perform: @escaping (_ notification: Notification) -> Void) -> ObserverID {
-		let observer = NotificationCenter.default.addObserver(forName: name, object: sender, queue: queue) { (notification) in
+		let observer = center.addObserver(forName: name, object: sender, queue: queue) { (notification) in
 			perform(notification)
 		}
 		let id = ObserverID()
@@ -46,9 +47,9 @@ class Notify {
 	}
 	
 	/// オブザーバを削除
-	func removeObserver(with id: ObserverID) {
+	func removeObserver(with id: ObserverID, center: NotificationCenter = .default) {
 		if let observer = observers[id] {
-			NotificationCenter.default.removeObserver(observer)
+			center.removeObserver(observer)
 		}
 		observers.removeValue(forKey: id)
 	}
@@ -66,40 +67,44 @@ extension Notify {
 	
 	/// 通知を送信
 	class func post(_ name: Notification.Name,
+					center: NotificationCenter = .default,
 					sender: Any?,
 					userInfo: [AnyHashable : Any]? = nil) {
-		NotificationCenter.default.post(name: name, object: sender, userInfo: userInfo)
+		center.post(name: name, object: sender, userInfo: userInfo)
 	}
 	
 	/// オブザーバを登録 (Closure)
 	@discardableResult
 	class func receive(_ name: Notification.Name,
+					   center: NotificationCenter = .default,
 					   sender: Any?,
 					   queue: OperationQueue? = .main,
 					   perform: @escaping (_ notification: Notification) -> Void) -> ObservationObject {
-		NotificationCenter.default.addObserver(forName: name, object: sender, queue: queue) { (notification) in
+		center.addObserver(forName: name, object: sender, queue: queue) { (notification) in
 			perform(notification)
 		}
 	}
 	
 	/// オブザーバを登録 (Selector)
 	class func receive(_ name: Notification.Name,
+					   center: NotificationCenter = .default,
 					   sender: Any?,
 					   observer: Any,
 					   selector: Selector) {
-		NotificationCenter.default.addObserver(observer, selector: selector, name: name, object: sender)
+		center.addObserver(observer, selector: selector, name: name, object: sender)
 	}
 	
 	/// オブザーバ削除
 	class func remove(_ observer: Any,
 					  name: Notification.Name,
+					  center: NotificationCenter = .default,
 					  sender: Any?) {
-		NotificationCenter.default.removeObserver(observer, name: name, object: sender)
+		center.removeObserver(observer, name: name, object: sender)
 	}
 	
 	/// オブザーバ削除
-	class func remove(_ observer: ObservationObject) {
-		NotificationCenter.default.removeObserver(observer)
+	class func remove(_ observer: ObservationObject, center: NotificationCenter = .default) {
+		center.removeObserver(observer)
 	}
 	
 }
