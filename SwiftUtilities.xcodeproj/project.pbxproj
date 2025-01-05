@@ -46,6 +46,8 @@
 		5178C0E92B53DF220027E277 /* NSPopUpButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5178C0E82B53DF210027E277 /* NSPopUpButton.swift */; };
 		5178C0EB2B53DF410027E277 /* NSMutableAttributedString.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5178C0EA2B53DF410027E277 /* NSMutableAttributedString.swift */; };
 		51904FCA2BA9D561007A8750 /* NSApplication.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51904FC92BA9D561007A8750 /* NSApplication.swift */; };
+		51C9AAFB2D2AF4E2007631B8 /* NotificationTypeDeclaration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51C9AAFA2D2AF4E2007631B8 /* NotificationTypeDeclaration.swift */; };
+		51C9AAFF2D2AF584007631B8 /* NSGestureRecognizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51C9AAFE2D2AF584007631B8 /* NSGestureRecognizer.swift */; };
 		51DA4DD62B91980200E67C5E /* IndexPath.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51DA4DD52B91980200E67C5E /* IndexPath.swift */; };
 		51E8E4322BE67A7D00E8608C /* NSWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51E8E4312BE67A7D00E8608C /* NSWindow.swift */; };
 		51E8E4342BE67B5300E8608C /* Debug.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51E8E4332BE67B5300E8608C /* Debug.swift */; };
@@ -95,6 +97,8 @@
 		5178C0E82B53DF210027E277 /* NSPopUpButton.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = NSPopUpButton.swift; sourceTree = "<group>"; };
 		5178C0EA2B53DF410027E277 /* NSMutableAttributedString.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = NSMutableAttributedString.swift; sourceTree = "<group>"; };
 		51904FC92BA9D561007A8750 /* NSApplication.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = NSApplication.swift; sourceTree = "<group>"; };
+		51C9AAFA2D2AF4E2007631B8 /* NotificationTypeDeclaration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationTypeDeclaration.swift; sourceTree = "<group>"; };
+		51C9AAFE2D2AF584007631B8 /* NSGestureRecognizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NSGestureRecognizer.swift; sourceTree = "<group>"; };
 		51DA4DD52B91980200E67C5E /* IndexPath.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = IndexPath.swift; sourceTree = "<group>"; };
 		51E8E4312BE67A7D00E8608C /* NSWindow.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = NSWindow.swift; sourceTree = "<group>"; };
 		51E8E4332BE67B5300E8608C /* Debug.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Debug.swift; sourceTree = "<group>"; };
@@ -167,6 +171,7 @@
 				5178C0AC2B53B0A90027E277 /* NSEvent.swift */,
 				5178C0C42B53D1300027E277 /* CGEvent.swift */,
 				5178C0C22B53BB3E0027E277 /* CGKeyCode.swift */,
+				51C9AAFE2D2AF584007631B8 /* NSGestureRecognizer.swift */,
 				5178C0B02B53B0A90027E277 /* NSFont.swift */,
 				5178C0E22B53DEB50027E277 /* NSWorkspace.swift */,
 				5178C0E42B53DEC20027E277 /* NSImage.swift */,
@@ -191,6 +196,7 @@
 			children = (
 				5178C0A32B53B0690027E277 /* Notify.swift */,
 				5178C0CA2B53DB7B0027E277 /* ScheduledTimerController.swift */,
+				51C9AAFA2D2AF4E2007631B8 /* NotificationTypeDeclaration.swift */,
 				5178C0D22B53DCE70027E277 /* ContainerViewController.swift */,
 				5178C0CC2B53DB8B0027E277 /* MouseTracker.swift */,
 				5178C0DE2B53DE330027E277 /* Once.swift */,
@@ -276,7 +282,7 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
-				LastUpgradeCheck = 1520;
+				LastUpgradeCheck = 1620;
 				TargetAttributes = {
 					5178C0952B53B02A0027E277 = {
 						CreatedOnToolsVersion = 15.2;
@@ -320,6 +326,7 @@
 				5178C0B62B53B0A90027E277 /* NSMenuItem.swift in Sources */,
 				51DA4DD62B91980200E67C5E /* IndexPath.swift in Sources */,
 				5178C0A42B53B0690027E277 /* Notify.swift in Sources */,
+				51C9AAFF2D2AF584007631B8 /* NSGestureRecognizer.swift in Sources */,
 				51904FCA2BA9D561007A8750 /* NSApplication.swift in Sources */,
 				5178C0BF2B53B0A90027E277 /* CGGeometry.swift in Sources */,
 				5178C0E52B53DEC20027E277 /* NSImage.swift in Sources */,
@@ -330,6 +337,7 @@
 				5159E14C2B9BF05700F3E575 /* SplitViewController.swift in Sources */,
 				51E8E4382BE67B7900E8608C /* ObjCRuntime.swift in Sources */,
 				5178C0E32B53DEB50027E277 /* NSWorkspace.swift in Sources */,
+				51C9AAFB2D2AF4E2007631B8 /* NotificationTypeDeclaration.swift in Sources */,
 				5178C0D12B53DCA80027E277 /* ScrollView.swift in Sources */,
 				51E8E4342BE67B5300E8608C /* Debug.swift in Sources */,
 				5178C0CD2B53DB8B0027E277 /* MouseTracker.swift in Sources */,
@@ -392,6 +400,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
@@ -453,6 +462,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -470,6 +480,7 @@
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
 			};
 			name = Release;
 		};
@@ -478,6 +489,7 @@
 			buildSettings = {
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_STYLE = Automatic;
+				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_TEAM = R6RZ6S2FLK;
 				DYLIB_COMPATIBILITY_VERSION = 1;
 				DYLIB_CURRENT_VERSION = 1;
@@ -495,6 +507,7 @@
 			buildSettings = {
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_STYLE = Automatic;
+				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_TEAM = R6RZ6S2FLK;
 				DYLIB_COMPATIBILITY_VERSION = 1;
 				DYLIB_CURRENT_VERSION = 1;

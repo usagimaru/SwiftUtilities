@@ -192,6 +192,11 @@ extension NSEvent {
 		characterAsNumber != nil
 	}
 	
+	/// 'Magic Trackpad || Magic Mouse' on scrollWheel()
+	var isPreciseMouse: Bool {
+		subtype != .mouseEvent
+	}
+	
 	var characterAsNumber: Int? {
 		if type == .keyDown || type == .keyUp {
 			if let char = charactersIgnoringModifiers {

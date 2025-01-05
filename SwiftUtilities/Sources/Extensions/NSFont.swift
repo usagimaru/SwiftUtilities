@@ -8,6 +8,24 @@ import Cocoa
 
 extension NSFont {
 	
+	static func systemFont(isBold: Bool = false, size: CGFloat? = nil) -> NSFont {
+		if isBold {
+			return NSFont.boldSystemFont(ofSize: size ?? NSFont.systemFontSize)
+		}
+		else {
+			return NSFont.systemFont(ofSize: size ?? NSFont.systemFontSize)
+		}
+	}
+	
+	static func monospacedSystemFont(withDigit: Bool = true, size: CGFloat? = nil, weight: NSFont.Weight = .regular) -> NSFont {
+		if withDigit {
+			return NSFont.monospacedDigitSystemFont(ofSize: size ?? NSFont.systemFontSize, weight: weight)
+		}
+		else {
+			return NSFont.monospacedSystemFont(ofSize: size ?? NSFont.systemFontSize, weight: weight)
+		}
+	}
+	
 	static func systemFontWithCapitalForms(ofSize size: CGFloat, weight: NSFont.Weight) -> NSFont {
 		let systemFont = NSFont.systemFont(ofSize: size, weight: weight)
 		
@@ -16,6 +34,18 @@ extension NSFont {
 		])
 		
 		return NSFont(descriptor: descriptor_capitalForms, size: size) ?? systemFont
+	}
+	
+	static func style(_ style: NSFont.TextStyle, weight: NSFont.Weight = .regular, symbolicTraits: NSFontDescriptor.SymbolicTraits? = nil) -> NSFont? {
+		var fontDescriptor = NSFontDescriptor.preferredFontDescriptor(forTextStyle: style)
+		
+		fontDescriptor = fontDescriptor.addingAttributes([.traits: [NSFontDescriptor.TraitKey.weight: weight]])
+		
+		if let symbolicTraits {
+			fontDescriptor = fontDescriptor.withSymbolicTraits(symbolicTraits)
+		}
+		
+		return NSFont(descriptor: fontDescriptor, textTransform: nil)
 	}
 	
 	func monospacedSystemFont() -> NSFont {
@@ -63,6 +93,28 @@ extension NSFont {
 		let size = pointSize
 		let newDescriptor = fontDescriptor.addingOpenTypeFeatures(features.features)
 		return NSFont(descriptor: newDescriptor, size: size)
+	}
+	
+}
+
+extension NSFontDescriptor {
+	
+	func monospacedDigit() -> NSFontDescriptor {
+		let settings = [
+			NSFontDescriptor.FeatureKey.typeIdentifier : kNumberSpacingType,
+			NSFontDescriptor.FeatureKey.selectorIdentifier : kMonospacedNumbersSelector
+		]
+		let attributes = [NSFontDescriptor.AttributeName.featureSettings : settings]
+		return addingAttributes(attributes)
+	}
+	
+	func monospaced() -> NSFontDescriptor {
+		let settings = [
+			NSFontDescriptor.FeatureKey.typeIdentifier : kTextSpacingType,
+			NSFontDescriptor.FeatureKey.selectorIdentifier : kMonospacedTextSelector
+		]
+		let attributes = [NSFontDescriptor.AttributeName.featureSettings : settings]
+		return addingAttributes(attributes)
 	}
 	
 }

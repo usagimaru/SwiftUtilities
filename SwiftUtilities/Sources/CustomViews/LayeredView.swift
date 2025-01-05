@@ -15,6 +15,12 @@ class LayeredView: NSView {
 		}
 		return layer!
 	}
+	
+	var customFlippingFlag: Bool = false
+	override var isFlipped: Bool {
+		customFlippingFlag
+	}
+	
 	override init(frame frameRect: NSRect) {
 		super.init(frame: frameRect)
 		setup()
@@ -58,6 +64,15 @@ class LayeredView: NSView {
 	
 	
 	override func updateLayer() {
+	}
+	
+	
+	// MARK: -
+	
+	@discardableResult
+	func backgroundColor(_ color: NSColor) -> Self {
+		mainLayer.backgroundColor = color.cgColor
+		return self
 	}
 	
 }
