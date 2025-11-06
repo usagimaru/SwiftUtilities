@@ -173,7 +173,7 @@ extension Notification {
  First, declare your custom notification type names as enum-case. (e.g. enum is named `NotificationType` and any case declarations)
  
  ```
- enum CustomNotification: String, NotificationTypeDeclaration {
+ enum Notification: String, NotificationTypeDeclaration {
      case objectWillChangeState
      case objectDidChangeState
      case objectCancelled
@@ -184,7 +184,7 @@ extension Notification {
  To declare prefix, implement `prefix()` method which returns any name such as “NS” or an empty string.
  The default implementation returns a string like “MODULENAME.TYPENAME”.
  ```
- enum CustomNotification: String, NotificationTypeDeclaration {
+ enum Notification: String, NotificationTypeDeclaration {
      static func prefix() -> String {
          "PREFIX"
      }
