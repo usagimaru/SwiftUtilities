@@ -53,6 +53,7 @@
 		51E8E4382BE67B7900E8608C /* ObjCRuntime.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51E8E4352BE67B7800E8608C /* ObjCRuntime.swift */; };
 		51E8E4392BE67B7900E8608C /* ObjCRuntime.m in Sources */ = {isa = PBXBuildFile; fileRef = 51E8E4362BE67B7900E8608C /* ObjCRuntime.m */; };
 		51E8E43A2BE67B7900E8608C /* ObjCRuntime.h in Headers */ = {isa = PBXBuildFile; fileRef = 51E8E4372BE67B7900E8608C /* ObjCRuntime.h */; };
+		51EF37382EFF0FEC0046E8DF /* NSGeometry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51EF37372EFF0FEC0046E8DF /* NSGeometry.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -103,6 +104,7 @@
 		51E8E4352BE67B7800E8608C /* ObjCRuntime.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ObjCRuntime.swift; sourceTree = "<group>"; };
 		51E8E4362BE67B7900E8608C /* ObjCRuntime.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ObjCRuntime.m; sourceTree = "<group>"; };
 		51E8E4372BE67B7900E8608C /* ObjCRuntime.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ObjCRuntime.h; sourceTree = "<group>"; };
+		51EF37372EFF0FEC0046E8DF /* NSGeometry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NSGeometry.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -166,6 +168,7 @@
 				5178C0AA2B53B0A90027E277 /* CALayer.swift */,
 				51904FC92BA9D561007A8750 /* NSApplication.swift */,
 				5178C0B32B53B0A90027E277 /* NSAppearance.swift */,
+				51EF37372EFF0FEC0046E8DF /* NSGeometry.swift */,
 				5178C0AC2B53B0A90027E277 /* NSEvent.swift */,
 				5178C0C42B53D1300027E277 /* CGEvent.swift */,
 				5178C0C22B53BB3E0027E277 /* CGKeyCode.swift */,
@@ -332,6 +335,7 @@
 				5178C0D32B53DCE80027E277 /* ContainerViewController.swift in Sources */,
 				5178C0B52B53B0A90027E277 /* NSToolbarItem.swift in Sources */,
 				5159E14C2B9BF05700F3E575 /* SplitViewController.swift in Sources */,
+				51EF37382EFF0FEC0046E8DF /* NSGeometry.swift in Sources */,
 				51E8E4382BE67B7900E8608C /* ObjCRuntime.swift in Sources */,
 				5178C0E32B53DEB50027E277 /* NSWorkspace.swift in Sources */,
 				5178C0D12B53DCA80027E277 /* ScrollView.swift in Sources */,

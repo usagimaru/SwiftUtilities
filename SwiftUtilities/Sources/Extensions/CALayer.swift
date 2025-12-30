@@ -74,16 +74,19 @@ extension CALayer {
 		}
 	}
 	
-}
-
-
-// MARK: -
-
-extension CALayer {
+	// MARK: -
 	
 	func setBorderColor(_ color: CGColor?, width: CGFloat = 1.0) {
 		borderColor = color
 		borderWidth = width
+	}
+	
+	func setDebugBorder(_ color: CGColor?, width: CGFloat = 1.0) -> Self {
+#if DEBUG
+		borderColor = color
+		borderWidth = width
+#endif
+		return self
 	}
 	
 	func setCornerRadius(_ radius: CGFloat, curve: CALayerCornerCurve = .continuous) {
@@ -125,10 +128,6 @@ extension CALayer {
 		shadowPath = nil
 	}
 	
-}
-
-extension CALayer {
-	
 	/// CALayer用のアニメーションブロック
 	class func animate(enabled: Bool, duration: TimeInterval? = nil, animations: () -> Void, completionHandler: (() -> Void)? = nil) {
 		CATransaction.begin()
@@ -151,6 +150,11 @@ extension CALayer {
 		animate(enabled: false, animations: animationHandler, completionHandler: completionHandler)
 	}
 	
+	/// アニメーション無効化ブロック
+	func disableAnimations(_ animationHandler: () -> Void) {
+		Self.animate(enabled: false, animations: animationHandler, completionHandler: nil)
+	}
+	
 	/// 一部の暗黙的アニメーションを無効化
 	func disableSpecificImplicitAnimations() {
 		let actions = [
@@ -163,6 +167,8 @@ extension CALayer {
 			"transform": NSNull(),
 			"onOrderIn": NSNull(),
 			"onOrderout": NSNull(),
+			"contentsScale": NSNull(),
+			"rasterizationScale": NSNull(),
 			// "transition" : NSNull(),
 		]
 		
@@ -175,8 +181,13 @@ extension CALayer {
 			"anchorPoint": NSNull(),
 			"anchorPointZ": NSNull(),
 			"masksToBounds": NSNull(),
+			"bounds": NSNull(),
+			"sublayers": NSNull(),
+			"position": NSNull(),
+			"transform": NSNull(),
 			"contents": NSNull(),
 			"contentsScale": NSNull(),
+			"rasterizationScale": NSNull(),
 			"contentsCenter": NSNull(),
 			"cornerRadius": NSNull(),
 			"borderWidth": NSNull(),
@@ -192,6 +203,65 @@ extension CALayer {
 		]
 		
 		self.actions = actions
+	}
+	
+}
+
+extension CALayer {
+	
+	@discardableResult
+	func frame(x: CGFloat? = nil, y: CGFloat? = nil, width: CGFloat? = nil, height: CGFloat? = nil) -> Self {
+		var newFrame = frame
+		if let x {
+			newFrame.origin.x = x
+		}
+		if let y {
+			newFrame.origin.y = y
+		}
+		if let width {
+			newFrame.size.width = width
+		}
+		if let height {
+			newFrame.size.height = height
+		}
+		frame = newFrame
+		
+		return self
+	}
+	
+	@discardableResult
+	func frame(_ rect: CGRect) -> Self {
+		self.frame = rect
+		return self
+	}
+	
+	@discardableResult
+	func frame(origin: CGPoint? = nil, size: CGSize? = nil) -> Self {
+		var newFrame = frame
+		if let origin {
+			newFrame.origin = origin
+		}
+		if let size {
+			newFrame.size = size
+		}
+		frame = newFrame
+		return self
+	}
+	
+	func bringToFrontmost() {
+		guard let superlayer = superlayer
+		else { return }
+		
+		removeFromSuperlayer()
+		superlayer.insertSublayer(self, at: UInt32(superlayer.sublayers?.count ?? 0))
+	}
+	
+	func sendToBackmost() {
+		guard let superlayer = superlayer
+		else { return }
+		
+		removeFromSuperlayer()
+		superlayer.insertSublayer(self, at: 0)
 	}
 	
 }

@@ -94,6 +94,10 @@ extension CGPoint {
 	func flipped(_ size: CGSize, coefficient: CGFloat) -> CGPoint {
 		added(x: size.width * coefficient, y: size.height * coefficient)
 	}
+	
+	func maxPoint(x: CGFloat, y: CGFloat) -> Self {
+		CGPoint(x: Swift.max(self.x, x), y: Swift.max(self.y, y))
+	}
 }
 
 extension CGSize {
@@ -131,9 +135,31 @@ extension CGSize {
 		height = Darwin.round(height)
 	}
 	
+	mutating func ceil() {
+		width = Darwin.ceil(width)
+		height = Darwin.ceil(height)
+	}
+	
+	mutating func floor() {
+		width = Darwin.floor(width)
+		height = Darwin.floor(height)
+	}
+	
 	func rounded() -> CGSize {
 		var s = self
 		s.round()
+		return s
+	}
+	
+	func ceiled() -> CGSize {
+		var s = self
+		s.ceil()
+		return s
+	}
+	
+	func floored() -> CGSize {
+		var s = self
+		s.floor()
 		return s
 	}
 	
@@ -195,6 +221,13 @@ extension CGSize {
 		height /= scale
 	}
 	
+	func insetBy(_ dx: CGFloat, _ dy: CGFloat) -> Self {
+		var s = self
+		s.width += dx
+		s.height += dy
+		return s
+	}
+	
 	func halfSize() -> CGSize {
 		multiplied(by: 0.5)
 	}
@@ -209,6 +242,10 @@ extension CGSize {
 	
 	func largerSide() -> CGFloat {
 		max(width, height)
+	}
+	
+	func maxSize(width: CGFloat, height: CGFloat) -> Self {
+		CGSize(width: Swift.max(self.width, width), height: Swift.max(self.height, height))
 	}
 }
 
@@ -240,46 +277,59 @@ extension CGRect {
 	
 	// MARK: -
 	
-	mutating func editX(_ editor: (_ rect: CGRect) -> CGFloat?) {
+	@discardableResult
+	mutating func editX(_ editor: (_ rect: CGRect) -> CGFloat?) -> Self {
 		if let v = editor(self) {
 			self.origin.x = v
 		}
+		return self
 	}
 	
-	mutating func editY(_ editor: (_ rect: CGRect) -> CGFloat?) {
+	@discardableResult
+	mutating func editY(_ editor: (_ rect: CGRect) -> CGFloat?) -> Self {
 		if let v = editor(self) {
 			self.origin.y = v
 		}
+		return self
 	}
 	
-	mutating func editWidth(_ editor: (_ rect: CGRect) -> CGFloat?) {
+	@discardableResult
+	mutating func editWidth(_ editor: (_ rect: CGRect) -> CGFloat?) -> Self {
 		if let v = editor(self) {
 			self.size.width = v
 		}
+		return self
 	}
 	
-	mutating func editHeight(_ editor: (_ rect: CGRect) -> CGFloat?) {
+	@discardableResult
+	mutating func editHeight(_ editor: (_ rect: CGRect) -> CGFloat?) -> Self {
 		if let v = editor(self) {
 			self.size.height = v
 		}
+		return self
 	}
 	
-	mutating func editOrigin(_ editor: (_ rect: CGRect) -> CGPoint?) {
+	@discardableResult
+	mutating func editOrigin(_ editor: (_ rect: CGRect) -> CGPoint?) -> Self {
 		if let v = editor(self) {
 			self.origin = v
 		}
+		return self
 	}
 	
-	mutating func editSize(_ editor: (_ rect: CGRect) -> CGSize?) {
+	@discardableResult
+	mutating func editSize(_ editor: (_ rect: CGRect) -> CGSize?) -> Self {
 		if let v = editor(self) {
 			self.size = v
 		}
+		return self
 	}
 	
+	@discardableResult
 	mutating func edit(x: ((_ rect: CGRect) -> CGFloat?)? = nil,
 					   y: ((_ rect: CGRect) -> CGFloat?)? = nil,
 					   w: ((_ rect: CGRect) -> CGFloat?)? = nil,
-					   h: ((_ rect: CGRect) -> CGFloat?)? = nil) {
+					   h: ((_ rect: CGRect) -> CGFloat?)? = nil) -> Self {
 		if let x = x?(self) {
 			self.origin.x = x
 		}
@@ -292,6 +342,43 @@ extension CGRect {
 		if let h = h?(self) {
 			self.size.height = h
 		}
+		return self
+	}
+	
+	func editedOrigin(_ editor: (_ rect: CGRect) -> CGPoint?) -> Self {
+		var r = self
+		if let v = editor(r) {
+			r.origin = v
+		}
+		return r
+	}
+	
+	func editedSize(_ editor: (_ rect: CGRect) -> CGSize?) -> Self {
+		var r = self
+		if let v = editor(r) {
+			r.size = v
+		}
+		return r
+	}
+	
+	func edited(x: ((_ rect: CGRect) -> CGFloat?)? = nil,
+				y: ((_ rect: CGRect) -> CGFloat?)? = nil,
+				w: ((_ rect: CGRect) -> CGFloat?)? = nil,
+				h: ((_ rect: CGRect) -> CGFloat?)? = nil) -> Self {
+		var r = self
+		if let x = x?(r) {
+			r.origin.x = x
+		}
+		if let y = y?(r) {
+			r.origin.y = y
+		}
+		if let w = w?(r) {
+			r.size.width = w
+		}
+		if let h = h?(r) {
+			r.size.height = h
+		}
+		return r
 	}
 	
 	mutating func round() {
@@ -302,7 +389,7 @@ extension CGRect {
 	
 	// MARK: -
 	
-	func rounded() -> CGRect {
+	func rounded() -> Self {
 		var r = self
 		r.round()
 		return r
@@ -315,7 +402,7 @@ extension CGRect {
 		size.height = Darwin.ceil(size.height)
 	}
 	
-	func ceilRect() -> CGRect {
+	func ceilRect() -> Self {
 		var r = self
 		r.ceil()
 		return r
@@ -329,15 +416,15 @@ extension CGRect {
 		CGRectEdges(rect: self)
 	}
 	
-	func insetBy(_ d: CGFloat) -> CGRect {
+	func insetBy(_ d: CGFloat) -> Self {
 		insetBy(dx: d, dy: d)
 	}
 	
-	func offsetBy(_ d: CGFloat) -> CGRect {
+	func offsetBy(_ d: CGFloat) -> Self {
 		offsetBy(dx: d, dy: d)
 	}
 	
-	func flippedYAxis(on: CGFloat) -> CGRect {
+	func flippedYAxis(on: CGFloat) -> Self {
 		CGRect(x: origin.x,
 			   y: on - origin.y,
 			   width: size.width,

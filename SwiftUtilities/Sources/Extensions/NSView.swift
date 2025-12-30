@@ -246,6 +246,30 @@ extension NSView {
 
 @objc extension NSView {
 	
+	func activateVerticalConstraints(equalTo view: NSView, constant c: CGFloat = 0, priority: NSLayoutConstraint.Priority = .required) {
+		translatesAutoresizingMaskIntoConstraints = false
+		let t = topAnchor.constraint(equalTo: view.topAnchor, constant: c)
+		let b = bottomAnchor.constraint(equalTo: view.bottomAnchor, constant: c)
+		
+		t.priority = priority
+		b.priority = priority
+		
+		t.isActive = true
+		b.isActive = true
+	}
+	
+	func activateHorizontalConstraints(equalTo view: NSView, constant c: CGFloat = 0, priority: NSLayoutConstraint.Priority = .required) {
+		translatesAutoresizingMaskIntoConstraints = false
+		let l = leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: c)
+		let t = trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: c)
+		
+		l.priority = priority
+		t.priority = priority
+		
+		l.isActive = true
+		t.isActive = true
+	}
+	
 	func addConstraints(withVisualFormat format: String,
 						options opts: NSLayoutConstraint.FormatOptions = [],
 						metrics: [String: NSNumber]?,

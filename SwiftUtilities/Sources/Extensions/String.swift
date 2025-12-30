@@ -15,7 +15,7 @@ extension String {
 		NSLocalizedString(self, tableName: "MainMenu", comment: self)
 	}
 	
-	func size(ofFont font: NSFont) -> CGSize {
+	func size(with font: NSFont) -> CGSize {
 		(self as NSString).size(withAttributes: [.font: font])
 	}
 }
