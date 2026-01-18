@@ -2,6 +2,7 @@
 //  LayeredView.swift
 //
 //  Created by usagimaru on 2023/11/13.
+//  Copyright © 2023 usagimaru.
 //
 
 import Cocoa
@@ -115,6 +116,16 @@ class LayeredView: NSView {
 	func backgroundColor(_ color: NSColor) -> Self {
 		mainLayer.backgroundColor = color.cgColor
 		return self
+	}
+	
+	/// CALayerのアニメーションを無効化
+	func preventLayerAnimations(_ animationHandler: () -> Void) {
+		CALayer.disableAnimations(animationHandler)
+	}
+	
+	/// CALayerのアニメーションを無効化
+	func preventLayerAnimations(_ animationHandler: () -> Void, completionHandler: @escaping (() -> Void)) {
+		CALayer.disableAnimations(animationHandler, completionHandler: completionHandler)
 	}
 	
 	

@@ -49,4 +49,16 @@ extension NSMenu {
 		items.first { $0.identifier == identifier }
 	}
 	
+	static func menuBarHeight() -> CGFloat {
+		NSApp.mainMenu?.menuBarHeight ?? 0
+	}
+	
+	// Ref: https://bjango.com/articles/designingmenubarextras/
+	static let StandardMenuBarHeight_From_BigSur: CGFloat = 24
+	static let StandardMenuBarHeight_From_Yosemite: CGFloat = 22
+	
+	static func isStandardMenuBarSize() -> Bool {
+		menuBarHeight() <= StandardMenuBarHeight_From_BigSur
+	}
+	
 }

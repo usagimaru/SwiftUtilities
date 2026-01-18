@@ -15,7 +15,7 @@ extension NSAppearance {
 		return false
 	}
 	
-	/// アピアランスを再適用
+	/// 外観を再適用
 	static func perform(_ closure: () -> (Void)) {
 		if #available(macOS 11.0, *) {
 			NSAppearance.currentDrawing().performAsCurrentDrawingAppearance(closure)
@@ -32,10 +32,57 @@ extension NSAppearance {
 		}
 	}
 	
+	/// 外観を AppearanceSetting で設定
+	static func updateAppearance(_ newAppearanceSetting: AppearanceSetting) {
+		NSApp.appearance = newAppearanceSetting.appearance()
+	}
+	
+	/// 外観を AppearanceSetting の rawValue で設定
+	static func updateAppearance(_ rawAppearanceSettingString: String) {
+		if let v = AppearanceSetting(rawValue: rawAppearanceSettingString) {
+			NSApp.appearance = v.appearance()
+		}
+	}
+	
 }
 
 extension NSNotification.Name {
 	/// アピアランス変更を通知
 	public static let applicationAppearanceChanged = NSNotification.Name("applicationAppearanceChanged")
+}
+
+enum AppearanceSetting: String {
+	case system
+	case light
+	case dark
+	
+	func appearance() -> NSAppearance? {
+		var expectedAppearance: NSAppearance?
+		switch self {
+			case .light:
+				expectedAppearance = NSAppearance(named: .aqua)
+				
+			case .dark:
+				expectedAppearance = NSAppearance(named: .darkAqua)
+				
+			default:
+				NSApp.appearance = nil
+		}
+		
+		if let expectedAppearance, let name = expectedAppearance.bestMatch(from: [
+			.aqua,
+			.darkAqua,
+			.vibrantLight,
+			.vibrantDark,
+			.accessibilityHighContrastAqua,
+			.accessibilityHighContrastVibrantLight,
+			.accessibilityHighContrastVibrantDark
+		]) {
+			return NSAppearance(named: name)
+		}
+		else {
+			return nil
+		}
+	}
 }
 

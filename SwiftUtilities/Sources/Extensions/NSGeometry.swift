@@ -30,4 +30,24 @@ extension NSEdgeInsets {
 		self.bottom = value
 	}
 	
+	static var zero: NSEdgeInsets {
+		NSEdgeInsets()
+	}
+	
+	static func + (lhs: NSEdgeInsets, rhs: CGFloat) -> NSEdgeInsets {
+		NSEdgeInsetsMake(lhs.top + rhs, lhs.left + rhs, lhs.bottom + rhs, lhs.right + rhs)
+	}
+	
+	static func - (lhs: NSEdgeInsets, rhs: CGFloat) -> NSEdgeInsets {
+		NSEdgeInsetsMake(lhs.top - rhs, lhs.left - rhs, lhs.bottom - rhs, lhs.right - rhs)
+	}
+	
+	static func * (lhs: NSEdgeInsets, rhs: CGFloat) -> NSEdgeInsets {
+		NSEdgeInsetsMake(lhs.top * rhs, lhs.left * rhs, lhs.bottom * rhs, lhs.right * rhs)
+	}
+	
+	static func / (lhs: NSEdgeInsets, rhs: CGFloat) -> NSEdgeInsets {
+		NSEdgeInsetsMake(lhs.top * rhs, lhs.left * rhs, lhs.bottom * rhs, lhs.right * rhs)
+	}
+	
 }

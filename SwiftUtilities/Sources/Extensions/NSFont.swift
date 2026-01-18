@@ -8,25 +8,19 @@ import Cocoa
 
 extension NSFont {
 	
-	static func systemFont(isBold: Bool = false, size: CGFloat? = nil) -> NSFont {
-		if isBold {
-			return NSFont.boldSystemFont(ofSize: size ?? NSFont.systemFontSize)
-		}
-		else {
-			return NSFont.systemFont(ofSize: size ?? NSFont.systemFontSize)
-		}
+	static func systemFont(size: CGFloat? = nil, weight: NSFont.Weight = .regular) -> NSFont {
+		NSFont.systemFont(ofSize: size ?? NSFont.systemFontSize, weight: weight)
 	}
 	
-	static func monospacedSystemFont(withDigit: Bool = true, size: CGFloat? = nil, weight: NSFont.Weight = .regular) -> NSFont {
-		if withDigit {
-			return NSFont.monospacedDigitSystemFont(ofSize: size ?? NSFont.systemFontSize, weight: weight)
-		}
-		else {
-			return NSFont.monospacedSystemFont(ofSize: size ?? NSFont.systemFontSize, weight: weight)
-		}
+	static func systemFontMonospaced(size: CGFloat? = nil, weight: NSFont.Weight = .regular) -> NSFont {
+		NSFont.monospacedSystemFont(ofSize: size ?? NSFont.systemFontSize, weight: weight)
 	}
 	
-	static func systemFontWithCapitalForms(ofSize size: CGFloat, weight: NSFont.Weight) -> NSFont {
+	static func systemFontMonospacedDigit(size: CGFloat? = nil, weight: NSFont.Weight = .regular) -> NSFont {
+		NSFont.monospacedDigitSystemFont(ofSize: size ?? NSFont.systemFontSize, weight: weight)
+	}
+	
+	static func systemFontWithCapitalForms(ofSize size: CGFloat, weight: NSFont.Weight = .regular) -> NSFont {
 		let systemFont = NSFont.systemFont(ofSize: size, weight: weight)
 		
 		let descriptor_capitalForms = systemFont.fontDescriptor.addingTypographicFeatures([
@@ -48,24 +42,35 @@ extension NSFont {
 		return NSFont(descriptor: fontDescriptor, textTransform: nil)
 	}
 	
-	func monospacedSystemFont() -> NSFont {
-		NSFont.monospacedSystemFont(ofSize: self.pointSize, weight: weight)
+	func monospaced() -> NSFont {
+		NSFont(descriptor: fontDescriptor.monospaced(), size: self.pointSize) ?? self
 	}
 	
-	func monospacedDigitSystemFont() -> NSFont {
-		NSFont.monospacedDigitSystemFont(ofSize: self.pointSize, weight: weight)
+	func monospacedDigit() -> NSFont {
+		NSFont(descriptor: fontDescriptor.monospacedDigit(), size: self.pointSize) ?? self
 	}
 	
 	func monospacedAndSlashedZeroSystemFont() -> NSFont? {
-		return monospacedSystemFont().addingOpenTypeFeatures(
-			NSFontDescriptor.OpenTypeFeatures(features: [.slashed_0])
-		)
+		var f = NSFontDescriptor.OpenTypeFeatures()
+		f.SFPro_slashed_0()
+		
+		let desc = fontDescriptor.monospaced().addingOpenTypeFeatures(f.features)
+		return NSFont(descriptor: desc, size: self.pointSize)
 	}
 	
 	func monospacedDigitAndSlashedZeroSystemFont() -> NSFont? {
-		return monospacedDigitSystemFont().addingOpenTypeFeatures(
-			NSFontDescriptor.OpenTypeFeatures(features: [.slashed_0])
-		)
+		var f = NSFontDescriptor.OpenTypeFeatures()
+		f.SFPro_slashed_0()
+		
+		let desc = fontDescriptor.monospacedDigit().addingOpenTypeFeatures(f.features)
+		return NSFont(descriptor: desc, size: self.pointSize)
+	}
+	
+	func rounded() -> NSFont? {
+		if let desc = self.fontDescriptor.withDesign(.rounded) {
+			return NSFont(descriptor: desc, size: self.pointSize)
+		}
+		return nil
 	}
 	
 	var traits: [NSFontDescriptor.TraitKey : Any] {

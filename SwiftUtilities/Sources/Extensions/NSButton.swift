@@ -13,7 +13,7 @@ extension NSButton {
 			self.titleLocalizable
 		}
 		set {
-			title = newValue.localized()
+			title = NSLocalizedString(newValue, comment: newValue)
 		}
 	}
 	
@@ -22,7 +22,7 @@ extension NSButton {
 			self.altTitleLocalizable
 		}
 		set {
-			alternateTitle = newValue.localized()
+			alternateTitle = NSLocalizedString(newValue, comment: newValue)
 		}
 	}
 	

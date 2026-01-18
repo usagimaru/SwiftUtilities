@@ -14,7 +14,7 @@ extension NSTextField {
 			self.stringValueLocalizable
 		}
 		set {
-			stringValue = newValue.localized()
+			stringValue = NSLocalizedString(newValue, comment: newValue)
 		}
 	}
 
@@ -23,7 +23,7 @@ extension NSTextField {
 			self.placeholderStringLocalizable
 		}
 		set {
-			placeholderString = newValue.localized()
+			placeholderString = NSLocalizedString(newValue, comment: newValue)
 		}
 	}
 

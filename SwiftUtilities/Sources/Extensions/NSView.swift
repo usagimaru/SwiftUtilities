@@ -192,7 +192,7 @@ extension NSView {
 			self.toolTipLocalizable
 		}
 		set {
-			toolTip = newValue.localized()
+			toolTip = NSLocalizedString(newValue, comment: newValue)
 		}
 	}
 
@@ -246,10 +246,80 @@ extension NSView {
 
 @objc extension NSView {
 	
+	func activateConstraints(equalTo view: NSView, top: Bool, bottom: Bool, leading: Bool, trailing: Bool, constant c: CGFloat = 0, priority: NSLayoutConstraint.Priority = .required) {
+		if !top && !bottom && !leading && !trailing {
+			return
+		}
+		
+		translatesAutoresizingMaskIntoConstraints = false
+		
+		if top {
+			let constraint = topAnchor.constraint(equalTo: view.topAnchor, constant: c)
+			constraint.priority = priority
+			constraint.isActive = true
+		}
+		if bottom {
+			let constraint = view.bottomAnchor.constraint(equalTo: bottomAnchor, constant: c)
+			constraint.priority = priority
+			constraint.isActive = true
+		}
+		if leading {
+			let constraint = leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: c)
+			constraint.priority = priority
+			constraint.isActive = true
+		}
+		if trailing {
+			let constraint = view.trailingAnchor.constraint(equalTo: trailingAnchor, constant: c)
+			constraint.priority = priority
+			constraint.isActive = true
+		}
+	}
+	
+	func activateConstraints(equalToSystemSpacing view: NSView, top: Bool, bottom: Bool, leading: Bool, trailing: Bool, priority: NSLayoutConstraint.Priority = .required) {
+		if !top && !bottom && !leading && !trailing {
+			return
+		}
+		
+		translatesAutoresizingMaskIntoConstraints = false
+		
+		if top {
+			let constraint = topAnchor.constraint(equalTo: view.topAnchor)
+			constraint.priority = priority
+			constraint.isActive = true
+		}
+		if bottom {
+			let constraint = view.bottomAnchor.constraint(equalTo: bottomAnchor)
+			constraint.priority = priority
+			constraint.isActive = true
+		}
+		if leading {
+			let constraint = leadingAnchor.constraint(equalTo: view.leadingAnchor)
+			constraint.priority = priority
+			constraint.isActive = true
+		}
+		if trailing {
+			let constraint = view.trailingAnchor.constraint(equalTo: trailingAnchor)
+			constraint.priority = priority
+			constraint.isActive = true
+		}
+	}
+	
 	func activateVerticalConstraints(equalTo view: NSView, constant c: CGFloat = 0, priority: NSLayoutConstraint.Priority = .required) {
 		translatesAutoresizingMaskIntoConstraints = false
 		let t = topAnchor.constraint(equalTo: view.topAnchor, constant: c)
-		let b = bottomAnchor.constraint(equalTo: view.bottomAnchor, constant: c)
+		let b = bottomAnchor.constraint(equalTo: view.bottomAnchor, constant: -c)
+		
+		t.priority = priority
+		b.priority = priority
+		
+		t.isActive = true
+		b.isActive = true
+	}
+	
+	func activateVerticalConstraints(equalToSystemSpacing view: NSView, priority: NSLayoutConstraint.Priority = .required) {
+		translatesAutoresizingMaskIntoConstraints = false
+		let t = topAnchor.constraint(equalToSystemSpacingBelow: view.topAnchor, multiplier: 1)
+		let b = view.bottomAnchor.constraint(equalToSystemSpacingBelow: bottomAnchor, multiplier: 1)
 		
 		t.priority = priority
 		b.priority = priority
@@ -261,7 +331,7 @@ extension NSView {
 	func activateHorizontalConstraints(equalTo view: NSView, constant c: CGFloat = 0, priority: NSLayoutConstraint.Priority = .required) {
 		translatesAutoresizingMaskIntoConstraints = false
 		let l = leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: c)
-		let t = trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: c)
+		let t = trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -c)
 		
 		l.priority = priority
 		t.priority = priority
@@ -270,6 +340,18 @@ extension NSView {
 		t.isActive = true
 	}
 	
+	func activateHorizontalConstraints(equalToSystemSpacing view: NSView, priority: NSLayoutConstraint.Priority = .required) {
+		translatesAutoresizingMaskIntoConstraints = false
+		let l = leadingAnchor.constraint(equalToSystemSpacingAfter: view.leadingAnchor, multiplier: 1)
+		let t = view.trailingAnchor.constraint(equalToSystemSpacingAfter: trailingAnchor, multiplier: 1)
+		
+		l.priority = priority
+		t.priority = priority
+		
+		l.isActive = true
+		t.isActive = true
+	}
+		
 	func addConstraints(withVisualFormat format: String,
 						options opts: NSLayoutConstraint.FormatOptions = [],
 						metrics: [String: NSNumber]?,

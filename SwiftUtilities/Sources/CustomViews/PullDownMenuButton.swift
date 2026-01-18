@@ -202,7 +202,7 @@ class PullDownMenuButton: NSControl, NSMenuDelegate, NibInstantiatable {
 	/// ラベル用の文字列幅を計算
 	func calculateLabelWidth(_ string: String) -> CGFloat {
 		if let label = self.label {
-			let size = string.size(ofFont: label.font!)
+			let size = string.size(with: label.font!)
 			return ceil(size.width)
 		}
 		return 0

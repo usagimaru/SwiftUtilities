@@ -13,7 +13,7 @@ extension NSMenuItem {
 			return self.titleLocalizable
 		}
 		set {
-			self.title = newValue.localized()
+			self.title = NSLocalizedString(newValue, comment: newValue)
 		}
 	}
 	
