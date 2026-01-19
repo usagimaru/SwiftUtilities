@@ -49,6 +49,7 @@
 		517EA5B32F0394C500183BDD /* CAMediaTimingFunction.swift in Sources */ = {isa = PBXBuildFile; fileRef = 517EA5B02F0394C500183BDD /* CAMediaTimingFunction.swift */; };
 		51904FCA2BA9D561007A8750 /* NSApplication.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51904FC92BA9D561007A8750 /* NSApplication.swift */; };
 		51C9AAFF2D2AF584007631B8 /* NSGestureRecognizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51C9AAFE2D2AF584007631B8 /* NSGestureRecognizer.swift */; };
+		51DA20B22F1E1C2A0049E463 /* SwiftUISizeCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51DA20B12F1E1C2A0049E463 /* SwiftUISizeCalculator.swift */; };
 		51DA4DD62B91980200E67C5E /* IndexPath.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51DA4DD52B91980200E67C5E /* IndexPath.swift */; };
 		51E8E4322BE67A7D00E8608C /* NSWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51E8E4312BE67A7D00E8608C /* NSWindow.swift */; };
 		51E8E4342BE67B5300E8608C /* Debug.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51E8E4332BE67B5300E8608C /* Debug.swift */; };
@@ -102,6 +103,7 @@
 		517EA5B12F0394C500183BDD /* CAAnimationCallback.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CAAnimationCallback.swift; sourceTree = "<group>"; };
 		51904FC92BA9D561007A8750 /* NSApplication.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = NSApplication.swift; sourceTree = "<group>"; };
 		51C9AAFE2D2AF584007631B8 /* NSGestureRecognizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NSGestureRecognizer.swift; sourceTree = "<group>"; };
+		51DA20B12F1E1C2A0049E463 /* SwiftUISizeCalculator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwiftUISizeCalculator.swift; sourceTree = "<group>"; };
 		51DA4DD52B91980200E67C5E /* IndexPath.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = IndexPath.swift; sourceTree = "<group>"; };
 		51E8E4312BE67A7D00E8608C /* NSWindow.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = NSWindow.swift; sourceTree = "<group>"; };
 		51E8E4332BE67B5300E8608C /* Debug.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Debug.swift; sourceTree = "<group>"; };
@@ -209,6 +211,7 @@
 				5178C0B22B53B0A90027E277 /* Weak.swift */,
 				5178C0E02B53DE4E0027E277 /* Task.swift */,
 				51E8E4332BE67B5300E8608C /* Debug.swift */,
+				51DA20B12F1E1C2A0049E463 /* SwiftUISizeCalculator.swift */,
 			);
 			path = Utilities;
 			sourceTree = "<group>";
@@ -331,6 +334,7 @@
 				5178C0BA2B53B0A90027E277 /* NSEvent.swift in Sources */,
 				5178C0B62B53B0A90027E277 /* NSMenuItem.swift in Sources */,
 				51DA4DD62B91980200E67C5E /* IndexPath.swift in Sources */,
+				51DA20B22F1E1C2A0049E463 /* SwiftUISizeCalculator.swift in Sources */,
 				5178C0A42B53B0690027E277 /* Notify.swift in Sources */,
 				51C9AAFF2D2AF584007631B8 /* NSGestureRecognizer.swift in Sources */,
 				51904FCA2BA9D561007A8750 /* NSApplication.swift in Sources */,
