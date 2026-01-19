@@ -246,10 +246,13 @@ extension NSView {
 
 @objc extension NSView {
 	
-	func activateConstraints(equalTo view: NSView, top: Bool, bottom: Bool, leading: Bool, trailing: Bool, constant c: CGFloat = 0, priority: NSLayoutConstraint.Priority = .required) {
+	@discardableResult
+	func activateConstraints(equalTo view: NSView, top: Bool = false, bottom: Bool = false, leading: Bool = false, trailing: Bool = false, constant c: CGFloat = 0, priority: NSLayoutConstraint.Priority = .required) -> [NSLayoutConstraint]? {
 		if !top && !bottom && !leading && !trailing {
-			return
+			return nil
 		}
+		
+		var cs = [NSLayoutConstraint]()
 		
 		translatesAutoresizingMaskIntoConstraints = false
 		
@@ -257,66 +260,85 @@ extension NSView {
 			let constraint = topAnchor.constraint(equalTo: view.topAnchor, constant: c)
 			constraint.priority = priority
 			constraint.isActive = true
+			cs.append(constraint)
 		}
 		if bottom {
 			let constraint = view.bottomAnchor.constraint(equalTo: bottomAnchor, constant: c)
 			constraint.priority = priority
 			constraint.isActive = true
+			cs.append(constraint)
 		}
 		if leading {
 			let constraint = leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: c)
 			constraint.priority = priority
 			constraint.isActive = true
+			cs.append(constraint)
 		}
 		if trailing {
 			let constraint = view.trailingAnchor.constraint(equalTo: trailingAnchor, constant: c)
 			constraint.priority = priority
 			constraint.isActive = true
+			cs.append(constraint)
 		}
+		
+		return cs
 	}
 	
-	func activateConstraints(equalToSystemSpacing view: NSView, top: Bool, bottom: Bool, leading: Bool, trailing: Bool, priority: NSLayoutConstraint.Priority = .required) {
+	@discardableResult
+	func activateConstraints(equalToSystemSpacing view: NSView, top: Bool = false, bottom: Bool = false, leading: Bool = false, trailing: Bool = false, priority: NSLayoutConstraint.Priority = .required) -> [NSLayoutConstraint]? {
 		if !top && !bottom && !leading && !trailing {
-			return
+			return nil
 		}
+		
+		var cs = [NSLayoutConstraint]()
 		
 		translatesAutoresizingMaskIntoConstraints = false
 		
 		if top {
-			let constraint = topAnchor.constraint(equalTo: view.topAnchor)
+			let constraint = topAnchor.constraint(equalToSystemSpacingBelow: view.topAnchor, multiplier: 1)
 			constraint.priority = priority
 			constraint.isActive = true
+			cs.append(constraint)
 		}
 		if bottom {
-			let constraint = view.bottomAnchor.constraint(equalTo: bottomAnchor)
+			let constraint = view.bottomAnchor.constraint(equalToSystemSpacingBelow: bottomAnchor, multiplier: 1)
 			constraint.priority = priority
 			constraint.isActive = true
+			cs.append(constraint)
 		}
 		if leading {
-			let constraint = leadingAnchor.constraint(equalTo: view.leadingAnchor)
+			let constraint = leadingAnchor.constraint(equalToSystemSpacingAfter: view.leadingAnchor, multiplier: 1)
 			constraint.priority = priority
 			constraint.isActive = true
+			cs.append(constraint)
 		}
 		if trailing {
-			let constraint = view.trailingAnchor.constraint(equalTo: trailingAnchor)
+			let constraint = view.trailingAnchor.constraint(equalToSystemSpacingAfter: trailingAnchor, multiplier: 1)
 			constraint.priority = priority
 			constraint.isActive = true
+			cs.append(constraint)
 		}
+		
+		return cs
 	}
 	
-	func activateVerticalConstraints(equalTo view: NSView, constant c: CGFloat = 0, priority: NSLayoutConstraint.Priority = .required) {
+	@discardableResult
+	func activateVerticalConstraints(equalTo view: NSView, constant c: CGFloat = 0, priority: NSLayoutConstraint.Priority = .required) -> [NSLayoutConstraint] {
 		translatesAutoresizingMaskIntoConstraints = false
 		let t = topAnchor.constraint(equalTo: view.topAnchor, constant: c)
-		let b = bottomAnchor.constraint(equalTo: view.bottomAnchor, constant: -c)
+		let b = view.bottomAnchor.constraint(equalTo: bottomAnchor, constant: c)
 		
 		t.priority = priority
 		b.priority = priority
 		
 		t.isActive = true
 		b.isActive = true
+		
+		return [t, b]
 	}
 	
-	func activateVerticalConstraints(equalToSystemSpacing view: NSView, priority: NSLayoutConstraint.Priority = .required) {
+	@discardableResult
+	func activateVerticalConstraints(equalToSystemSpacing view: NSView, priority: NSLayoutConstraint.Priority = .required) -> [NSLayoutConstraint] {
 		translatesAutoresizingMaskIntoConstraints = false
 		let t = topAnchor.constraint(equalToSystemSpacingBelow: view.topAnchor, multiplier: 1)
 		let b = view.bottomAnchor.constraint(equalToSystemSpacingBelow: bottomAnchor, multiplier: 1)
@@ -326,21 +348,27 @@ extension NSView {
 		
 		t.isActive = true
 		b.isActive = true
+		
+		return [t, b]
 	}
 	
-	func activateHorizontalConstraints(equalTo view: NSView, constant c: CGFloat = 0, priority: NSLayoutConstraint.Priority = .required) {
+	@discardableResult
+	func activateHorizontalConstraints(equalTo view: NSView, constant c: CGFloat = 0, priority: NSLayoutConstraint.Priority = .required) -> [NSLayoutConstraint] {
 		translatesAutoresizingMaskIntoConstraints = false
 		let l = leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: c)
-		let t = trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -c)
+		let t = view.trailingAnchor.constraint(equalTo: trailingAnchor, constant: c)
 		
 		l.priority = priority
 		t.priority = priority
 		
 		l.isActive = true
 		t.isActive = true
+		
+		return [l, t]
 	}
 	
-	func activateHorizontalConstraints(equalToSystemSpacing view: NSView, priority: NSLayoutConstraint.Priority = .required) {
+	@discardableResult
+	func activateHorizontalConstraints(equalToSystemSpacing view: NSView, priority: NSLayoutConstraint.Priority = .required) -> [NSLayoutConstraint] {
 		translatesAutoresizingMaskIntoConstraints = false
 		let l = leadingAnchor.constraint(equalToSystemSpacingAfter: view.leadingAnchor, multiplier: 1)
 		let t = view.trailingAnchor.constraint(equalToSystemSpacingAfter: trailingAnchor, multiplier: 1)
@@ -350,36 +378,83 @@ extension NSView {
 		
 		l.isActive = true
 		t.isActive = true
-	}
 		
+		return [l, t]
+	}
+	
+	@discardableResult
+	func activateWidthConstraints(equalTo view: NSView?, constant c: CGFloat, multiplier: CGFloat = 1, priority: NSLayoutConstraint.Priority = .required) -> NSLayoutConstraint {
+		translatesAutoresizingMaskIntoConstraints = false
+		
+		let constraint: NSLayoutConstraint
+		if let view {
+			constraint = widthAnchor.constraint(equalTo: view.widthAnchor, multiplier: multiplier, constant: c)
+		}
+		else {
+			constraint = widthAnchor.constraint(equalToConstant: c * multiplier)
+		}
+		constraint.priority = priority
+		constraint.isActive = true
+		
+		return constraint
+	}
+	
+	@discardableResult
+	func activateHeightConstraints(equalTo view: NSView?, constant c: CGFloat, multiplier: CGFloat = 1, priority: NSLayoutConstraint.Priority = .required) -> NSLayoutConstraint {
+		translatesAutoresizingMaskIntoConstraints = false
+		
+		let constraint: NSLayoutConstraint
+		if let view {
+			constraint = heightAnchor.constraint(equalTo: view.heightAnchor, multiplier: multiplier, constant: c)
+		}
+		else {
+			constraint = heightAnchor.constraint(equalToConstant: c * multiplier)
+		}
+		constraint.priority = priority
+		constraint.isActive = true
+		
+		return constraint
+	}
+	
+	@discardableResult
 	func addConstraints(withVisualFormat format: String,
 						options opts: NSLayoutConstraint.FormatOptions = [],
 						metrics: [String: NSNumber]?,
-						views: [String: Any])
+						views: [String: Any]) -> [NSLayoutConstraint]
 	{
+		translatesAutoresizingMaskIntoConstraints = false
 		let constraints = NSLayoutConstraint.constraints(withVisualFormat: format,
 														 options: opts,
 														 metrics: metrics,
 														 views: views)
 		addConstraints(constraints)
+		return constraints
 	}
 	
+	@discardableResult
 	func addSizeConstraints(size: NSSize,
 							relationW: NSLayoutConstraint.Relation = .equal,
 							relationH: NSLayoutConstraint.Relation = .equal,
 							priorityW: NSLayoutConstraint.Priority = .defaultHigh,
 							priorityH: NSLayoutConstraint.Priority = .defaultHigh,
 							identifierW: String? = nil,
-							identifierH: String? = nil)
+							identifierH: String? = nil) -> [NSLayoutConstraint]
 	{
-		addWidthConstraint(width: size.width, relation: relationW, priority: priorityW, identifier: identifierW)
-		addHeightConstraint(height: size.height, relation: relationH, priority: priorityH, identifier: identifierH)
+		var cs = [NSLayoutConstraint]()
+		cs.append(
+			addWidthConstraint(width: size.width, relation: relationW, priority: priorityW, identifier: identifierW)
+		)
+		cs.append(
+			addHeightConstraint(height: size.height, relation: relationH, priority: priorityH, identifier: identifierH)
+		)
+		return cs
 	}
 	
+	@discardableResult
 	func addWidthConstraint(width: CGFloat,
 							relation: NSLayoutConstraint.Relation = .equal,
 							priority: NSLayoutConstraint.Priority = .defaultHigh,
-							identifier: String? = nil)
+							identifier: String? = nil) -> NSLayoutConstraint
 	{
 		let constraint = NSLayoutConstraint(item: self,
 											attribute: .width,
@@ -391,12 +466,15 @@ extension NSView {
 		constraint.priority = priority
 		constraint.identifier = identifier
 		addConstraint(constraint)
+		
+		return constraint
 	}
 	
+	@discardableResult
 	func addHeightConstraint(height: CGFloat,
 							 relation: NSLayoutConstraint.Relation = .equal,
 							 priority: NSLayoutConstraint.Priority = .defaultHigh,
-							 identifier: String? = nil)
+							 identifier: String? = nil) -> NSLayoutConstraint
 	{
 		let constraint = NSLayoutConstraint(item: self,
 											attribute: .height,
@@ -408,6 +486,8 @@ extension NSView {
 		constraint.priority = priority
 		constraint.identifier = identifier
 		addConstraint(constraint)
+		
+		return constraint
 	}
 	
 	func removeConstraint(with identifier: String) {
