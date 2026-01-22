@@ -88,3 +88,29 @@ extension NSTextField {
 	}
 	
 }
+
+extension NSTextField {
+	
+	static func label(with string: String?,
+					  textColor: NSColor = .labelColor,
+					  font: NSFont? = nil,
+					  controlSize: NSControl.ControlSize = .regular,
+					  alignment: NSTextAlignment = .natural,
+					  isSelectable: Bool = false) -> NSTextField
+	{
+		let label = NSTextField()
+		label.stringValue = string ?? ""
+		label.textColor = textColor
+		label.font = font ?? .systemFont(ofSize: NSFont.systemFontSize)
+		label.controlSize = controlSize
+		label.alignment = alignment
+		label.isBordered = false
+		label.isEditable = false
+		label.isSelectable = isSelectable
+		label.backgroundColor = .clear
+		
+		return label
+	}
+	
+}
+
