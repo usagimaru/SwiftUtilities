@@ -10,7 +10,8 @@ import Cocoa
 extension NSWindow {
 	
 	func resizeToStandardFrame(animated: Bool) {
-		if let delegate, let frame = delegate.windowWillUseStandardFrame?(self, defaultFrame: frame) {
+		let defaultFrame = screen?.visibleFrame ?? frame
+		if let delegate, let frame = delegate.windowWillUseStandardFrame?(self, defaultFrame: defaultFrame) {
 			setFrame(frame, display: false, animate: animated)
 		}
 	}

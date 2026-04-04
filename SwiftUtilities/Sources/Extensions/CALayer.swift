@@ -110,12 +110,12 @@ extension CALayer {
 		}
 		else {
 			// アピアランス更新時に影がうまく反映されないことがあるようなので、実行を遅らせてみる
-			DispatchQueue.main.async { [self] in
-				shadowOffset = CGSize(width: offsetX, height: offsetY)
-				shadowRadius = radius
-				shadowOpacity = opacity
-				shadowColor = color
-				shadowPath = path
+			DispatchQueue.main.async { [weak self] in
+				self?.shadowOffset = CGSize(width: offsetX, height: offsetY)
+				self?.shadowRadius = radius
+				self?.shadowOpacity = opacity
+				self?.shadowColor = color
+				self?.shadowPath = path
 			}
 		}
 	}

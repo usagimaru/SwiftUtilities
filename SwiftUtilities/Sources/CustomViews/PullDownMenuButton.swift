@@ -148,17 +148,17 @@ class PullDownMenuButton: NSControl, NSMenuDelegate, NibInstantiatable {
 				self.isHighlighted = true
 			}
 			
-			var menuLocation = convert(NSPoint(x: position.x, y: self.origin.y + position.y), to: nil)
+			var menuLocation = convert(NSPoint(x: position.x, y: self.frame.origin.y + position.y), to: nil)
 			
 			// メニューがスクリーンからはみ出るようなら位置調整
 			if let screen = window.screen {
 				let locationInScreen = window.convertPoint(toScreen: menuLocation)
 				if locationInScreen.x + menu.size.width > screen.frame.width {
-					menuLocation.x = convert(self.origin, to: nil).x - menu.size.width + 8
+					menuLocation.x = convert(self.frame.origin, to: nil).x - menu.size.width + 8
 				}
 			}
 			
-			menuLocation.y -= self.height / 2
+			menuLocation.y -= self.frame.height / 2
 			
 			let e = NSEvent.mouseEvent(with: .leftMouseDown,
 									   location: menuLocation,

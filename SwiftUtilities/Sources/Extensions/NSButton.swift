@@ -10,16 +10,16 @@ extension NSButton {
 	
 	@IBInspectable var titleLocalizable: String {
 		get {
-			self.titleLocalizable
+			self.title
 		}
 		set {
 			title = NSLocalizedString(newValue, comment: newValue)
 		}
 	}
-	
+
 	@IBInspectable var altTitleLocalizable: String {
 		get {
-			self.altTitleLocalizable
+			self.alternateTitle
 		}
 		set {
 			alternateTitle = NSLocalizedString(newValue, comment: newValue)

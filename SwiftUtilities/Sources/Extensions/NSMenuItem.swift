@@ -10,7 +10,7 @@ extension NSMenuItem {
 	
 	@IBInspectable var titleLocalizable: String {
 		get {
-			return self.titleLocalizable
+			self.title
 		}
 		set {
 			self.title = NSLocalizedString(newValue, comment: newValue)

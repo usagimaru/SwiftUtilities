@@ -189,32 +189,15 @@ extension NSView {
 	
 	@IBInspectable var toolTipLocalizable: String {
 		get {
-			self.toolTipLocalizable
+			self.toolTip ?? ""
 		}
 		set {
 			toolTip = NSLocalizedString(newValue, comment: newValue)
 		}
 	}
 
-//	@IBInspectable var backgroundColor: NSColor? {
-//		get {
-//			guard let layer = layer, let backgroundColor = layer.backgroundColor else { return nil }
-//			return NSColor(cgColor: backgroundColor)
-//		}
-//
-//		set {
-//			wantsLayer = true
-//			layer?.backgroundColor = newValue?.cgColor
-//		}
-//	}
-
-	var isDarkMode: Bool {
-		if #available(macOS 10.14, *) {
-			if effectiveAppearance.name == .darkAqua {
-				return true
-			}
-		}
-		return false
+	var isViewDarkMode: Bool {
+		effectiveAppearance.name == .darkAqua
 	}
 	
 	var windowBackingScaleFactor: CGFloat {

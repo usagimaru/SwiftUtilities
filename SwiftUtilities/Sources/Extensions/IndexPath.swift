@@ -18,7 +18,12 @@ extension IndexPath {
 		//let regex = /\[((.*)(, .*)*)\]/
 		let regex = /\[((\d+)(, \d+)*)\]/
 		if let match = description.firstMatch(of: regex)?.1 {
-			let elements = match.split(separator: ", ").map { Int($0) ?? 0 }
+			let elements = try match.split(separator: ", ").map {
+				guard let value = Int($0) else {
+					throw IndexPathFromStringError.couldNotInitialize(description)
+				}
+				return value
+			}
 			self.init(indexes: elements)
 		}
 		else {

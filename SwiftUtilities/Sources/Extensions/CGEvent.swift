@@ -20,30 +20,32 @@ extension CGEvent {
 		getIntegerValueField(.eventTargetUnixProcessID)
 	}
 	
-	var keyCode: Int64 {
-		getIntegerValueField(.keyboardEventKeycode)
+	var keyCode: CGKeyCode {
+		CGKeyCode(getIntegerValueField(.keyboardEventKeycode))
 	}
 	
+	/// キーイベントに対応するUnicode文字列を返す
 	var keyCharacter: String? {
-		var uniChar = UniChar()
+		var buffer = [UniChar](repeating: 0, count: 4)
 		var length = 0
-		keyboardGetUnicodeString(maxStringLength: 1, actualStringLength: &length, unicodeString: &uniChar)
 		
-		if let uniScalar = UnicodeScalar(uniChar) {
-			return String(Character(uniScalar))
-		}
-		return nil
+		// デッドキーの合成失敗時（例: 仏語キーボードで `^` + `z` → `^z`）に複数文字が返される場合があるため、バッファを4文字分確保している。
+		keyboardGetUnicodeString(maxStringLength: 4,
+								 actualStringLength: &length,
+								 unicodeString: &buffer)
+		guard length > 0 else { return nil }
+		return String(utf16CodeUnits: buffer, count: length)
 	}
 	
 	var isAutorepeatKeyEvent: Bool {
 		getIntegerValueField(.keyboardEventAutorepeat) != 0
 	}
 	
-	var scrollWhellDeltaY: Int64 {
+	var scrollWheelDeltaY: Int64 {
 		getIntegerValueField(.scrollWheelEventDeltaAxis1)
 	}
 	
-	var scrollWhellDeltaX: Int64 {
+	var scrollWheelDeltaX: Int64 {
 		getIntegerValueField(.scrollWheelEventDeltaAxis2)
 	}
 	

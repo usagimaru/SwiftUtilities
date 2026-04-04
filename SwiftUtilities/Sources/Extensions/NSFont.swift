@@ -8,64 +8,22 @@ import Cocoa
 
 extension NSFont {
 	
-	static func systemFont(size: CGFloat? = nil, weight: NSFont.Weight = .regular) -> NSFont {
-		NSFont.systemFont(ofSize: size ?? NSFont.systemFontSize, weight: weight)
+	static var system: SystemFontProxy { SystemFontProxy() }
+
+	static func system(controlSize: NSControl.ControlSize = .regular) -> SystemFontProxy {
+		var system = SystemFontProxy()
+		system.defaultControlSize = controlSize
+		return system
 	}
-	
-	static func systemFontMonospaced(size: CGFloat? = nil, weight: NSFont.Weight = .regular) -> NSFont {
-		NSFont.monospacedSystemFont(ofSize: size ?? NSFont.systemFontSize, weight: weight)
-	}
-	
-	static func systemFontMonospacedDigit(size: CGFloat? = nil, weight: NSFont.Weight = .regular) -> NSFont {
-		NSFont.monospacedDigitSystemFont(ofSize: size ?? NSFont.systemFontSize, weight: weight)
-	}
-	
-	static func systemFontWithCapitalForms(ofSize size: CGFloat, weight: NSFont.Weight = .regular) -> NSFont {
-		let systemFont = NSFont.systemFont(ofSize: size, weight: weight)
-		
-		let descriptor_capitalForms = systemFont.fontDescriptor.addingTypographicFeatures([
-			.caseSensitiveLayout(true)
-		])
-		
-		return NSFont(descriptor: descriptor_capitalForms, size: size) ?? systemFont
-	}
-	
-	static func style(_ style: NSFont.TextStyle, weight: NSFont.Weight = .regular, symbolicTraits: NSFontDescriptor.SymbolicTraits? = nil) -> NSFont? {
-		var fontDescriptor = NSFontDescriptor.preferredFontDescriptor(forTextStyle: style)
-		
-		fontDescriptor = fontDescriptor.addingAttributes([.traits: [NSFontDescriptor.TraitKey.weight: weight]])
-		
-		if let symbolicTraits {
-			fontDescriptor = fontDescriptor.withSymbolicTraits(symbolicTraits)
-		}
-		
-		return NSFont(descriptor: fontDescriptor, textTransform: nil)
-	}
-	
+
 	func monospaced() -> NSFont {
 		NSFont(descriptor: fontDescriptor.monospaced(), size: self.pointSize) ?? self
 	}
-	
+
 	func monospacedDigit() -> NSFont {
 		NSFont(descriptor: fontDescriptor.monospacedDigit(), size: self.pointSize) ?? self
 	}
-	
-	func monospacedAndSlashedZeroSystemFont() -> NSFont? {
-		var f = NSFontDescriptor.OpenTypeFeatures()
-		f.SFPro_slashed_0()
-		
-		let desc = fontDescriptor.monospaced().addingOpenTypeFeatures(f.features)
-		return NSFont(descriptor: desc, size: self.pointSize)
-	}
-	
-	func monospacedDigitAndSlashedZeroSystemFont() -> NSFont? {
-		var f = NSFontDescriptor.OpenTypeFeatures()
-		f.SFPro_slashed_0()
-		
-		let desc = fontDescriptor.monospacedDigit().addingOpenTypeFeatures(f.features)
-		return NSFont(descriptor: desc, size: self.pointSize)
-	}
-	
+
 	func rounded() -> NSFont? {
 		if let desc = self.fontDescriptor.withDesign(.rounded) {
 			return NSFont(descriptor: desc, size: self.pointSize)
@@ -94,12 +52,81 @@ extension NSFont {
 		return NSFont(descriptor: newDescriptor, size: size)
 	}
 	
-	func addingOpenTypeFeatures(_ features: NSFontDescriptor.OpenTypeFeatures) -> NSFont? {
+	func addingOpenTypeFeatureSet(_ builder: NSFontDescriptor.OpenTypeFeatureBuilder) -> NSFont? {
 		let size = pointSize
-		let newDescriptor = fontDescriptor.addingOpenTypeFeatures(features.features)
+		let newDescriptor = fontDescriptor.addingOpenTypeFeatureSet(builder.features)
 		return NSFont(descriptor: newDescriptor, size: size)
 	}
 	
+}
+
+// MARK: - System Font Proxy
+
+struct SystemFontProxy {
+	
+	var defaultControlSize: NSControl.ControlSize = .regular
+	
+	private func resolveSize(_ size: CGFloat?) -> CGFloat {
+		size ?? systemFontSize(for: defaultControlSize)
+	}
+	
+	func systemFontSize(for controlSize: NSControl.ControlSize = .regular) -> CGFloat {
+		NSFont.systemFontSize(for: controlSize)
+	}
+	
+	func standard(size: CGFloat? = nil, weight: NSFont.Weight = .regular) -> NSFont {
+		NSFont.systemFont(ofSize: resolveSize(size), weight: weight)
+	}
+	
+	func monospaced(size: CGFloat? = nil, weight: NSFont.Weight = .regular) -> NSFont {
+		NSFont.monospacedSystemFont(ofSize: resolveSize(size), weight: weight)
+	}
+	
+	func monospacedDigit(size: CGFloat? = nil, weight: NSFont.Weight = .regular) -> NSFont {
+		NSFont.monospacedDigitSystemFont(ofSize: resolveSize(size), weight: weight)
+	}
+	
+	func monospacedSlashedZero(size: CGFloat? = nil, weight: NSFont.Weight = .regular) -> NSFont? {
+		let base = standard(size: size, weight: weight)
+		var f = NSFontDescriptor.OpenTypeFeatureBuilder()
+		f.setSFProFeature(.slashed_0)
+		let desc = base.fontDescriptor.monospaced().addingOpenTypeFeatureSet(f.features)
+		return NSFont(descriptor: desc, size: base.pointSize)
+	}
+	
+	func monospacedDigitSlashedZero(size: CGFloat? = nil, weight: NSFont.Weight = .regular) -> NSFont? {
+		let base = standard(size: size, weight: weight)
+		var f = NSFontDescriptor.OpenTypeFeatureBuilder()
+		f.setSFProFeature(.slashed_0)
+		let desc = base.fontDescriptor.monospacedDigit().addingOpenTypeFeatureSet(f.features)
+		return NSFont(descriptor: desc, size: base.pointSize)
+	}
+	
+	func rounded(size: CGFloat? = nil, weight: NSFont.Weight = .regular) -> NSFont? {
+		let base = standard(size: size, weight: weight)
+		guard let desc = base.fontDescriptor.withDesign(.rounded) else { return nil }
+		return NSFont(descriptor: desc, size: base.pointSize)
+	}
+	
+	func capitalForms(size: CGFloat? = nil, weight: NSFont.Weight = .regular) -> NSFont {
+		let base = standard(size: size, weight: weight)
+		let desc = base.fontDescriptor.addingTypographicFeatures([
+			.caseSensitiveLayout(true)
+		])
+		return NSFont(descriptor: desc, size: base.pointSize) ?? base
+	}
+	
+	func style(_ style: NSFont.TextStyle,
+			   weight: NSFont.Weight = .regular,
+			   symbolicTraits: NSFontDescriptor.SymbolicTraits? = nil) -> NSFont?
+	{
+		var fontDescriptor = NSFontDescriptor.preferredFontDescriptor(forTextStyle: style)
+		fontDescriptor = fontDescriptor.addingAttributes([.traits: [NSFontDescriptor.TraitKey.weight: weight]])
+		if let symbolicTraits {
+			fontDescriptor = fontDescriptor.withSymbolicTraits(symbolicTraits)
+		}
+		return NSFont(descriptor: fontDescriptor, textTransform: nil)
+	}
 }
 
 extension NSFontDescriptor {
@@ -184,7 +211,7 @@ extension NSFontDescriptor {
 		}
 	}
 	
-	struct OpenTypeFeatures {
+	struct OpenTypeFeatureBuilder {
 		enum SFProFeature: String, CaseIterable {
 			case straightSided_6_9 = "cv01"
 			case open_4 = "cv02"
@@ -202,29 +229,22 @@ extension NSFontDescriptor {
 		init() {
 		}
 		
-		init(features: Set<SFProFeature>) {
-			features.forEach { feature in
+		init(featureSet: Set<SFProFeature>) {
+			featureSet.forEach { feature in
 				addFeature(tag: feature)
 			}
 		}
 		
 		func isContained(_ tag: String) -> Bool {
-			for feature in features {
-				if feature[tag] != nil {
-					return true
-				}
-			}
-			return false
+			features.contains { $0[kCTFontOpenTypeFeatureTag as String] as? String == tag }
 		}
-		
-		func isContained(_ SFProFeature: SFProFeature) -> Bool {
-			isContained(SFProFeature.rawValue)
+
+		func isContained(_ feature: SFProFeature) -> Bool {
+			isContained(feature.rawValue)
 		}
-		
+
 		mutating func removeFeature(tag: String) {
-			features.removeAll { feature in
-				feature[tag] != nil
-			}
+			features.removeAll { $0[kCTFontOpenTypeFeatureTag as String] as? String == tag }
 		}
 		
 		mutating func addFeature(tag: String, value: Int) {
@@ -246,69 +266,13 @@ extension NSFontDescriptor {
 		}
 		
 		mutating func addSFProFeatures(_ features: Set<SFProFeature>) {
-			if features.contains(.straightSided_6_9) {
-				addFeature(tag: .straightSided_6_9)
-			}
-			if features.contains(.open_4) {
-				addFeature(tag: .open_4)
-			}
-			if features.contains(.seriffedCapital_J) {
-				addFeature(tag: .seriffedCapital_J)
-			}
-			if features.contains(.seriffedCapital_I) {
-				addFeature(tag: .seriffedCapital_I)
-			}
-			if features.contains(.verticallyCenteredColon) {
-				addFeature(tag: .verticallyCenteredColon)
-			}
-			if features.contains(.tailedLowercase_l) {
-				addFeature(tag: .tailedLowercase_l)
-			}
-			if features.contains(.oneStorey_a) {
-				addFeature(tag: .oneStorey_a)
-			}
-			if features.contains(.slashed_0) {
-				addFeature(tag: .slashed_0)
-			}
-			if features.contains(.smallDollarSign) {
-				addFeature(tag: .smallDollarSign)
+			for feature in features {
+				addFeature(tag: feature)
 			}
 		}
-		
-		mutating func SFPro_straightSided_6_9(_ isOn: Bool = true) {
-			addFeature(tag: .straightSided_6_9, value: isOn ? 1 : 0)
-		}
-		
-		mutating func SFPro_open_4(_ isOn: Bool = true) {
-			addFeature(tag: .open_4, value: isOn ? 1 : 0)
-		}
-		
-		mutating func SFPro_seriffedCapital_J(_ isOn: Bool = true) {
-			addFeature(tag: .seriffedCapital_J, value: isOn ? 1 : 0)
-		}
-		
-		mutating func SFPro_verticallyCenteredColon(_ isOn: Bool = true) {
-			addFeature(tag: .verticallyCenteredColon, value: isOn ? 1 : 0)
-		}
-		
-		mutating func SFPro_seriffedCapital_I(_ isOn: Bool = true) {
-			addFeature(tag: .seriffedCapital_I, value: isOn ? 1 : 0)
-		}
-		
-		mutating func SFPro_tailedLowercase_l(_ isOn: Bool = true) {
-			addFeature(tag: .tailedLowercase_l, value: isOn ? 1 : 0)
-		}
-		
-		mutating func SFPro_oneStorey_a(_ isOn: Bool = true) {
-			addFeature(tag: .oneStorey_a, value: isOn ? 1 : 0)
-		}
-		
-		mutating func SFPro_slashed_0(_ isOn: Bool = true) {
-			addFeature(tag: .slashed_0, value: isOn ? 1 : 0)
-		}
-		
-		mutating func SFPro_smallDollarSign(_ isOn: Bool = true) {
-			addFeature(tag: .smallDollarSign, value: isOn ? 1 : 0)
+
+		mutating func setSFProFeature(_ feature: SFProFeature, isOn: Bool = true) {
+			addFeature(tag: feature, value: isOn ? 1 : 0)
 		}
 	}
 	
@@ -328,7 +292,7 @@ extension NSFontDescriptor {
 		return newDescriptor
 	}
 	
-	func addingOpenTypeFeatures(_ features: [[String : Any]]) -> NSFontDescriptor {
+	func addingOpenTypeFeatureSet(_ features: [[String : Any]]) -> NSFontDescriptor {
 		var featureSettings = [String : [[String : Any]]]()
 		featureSettings[kCTFontFeatureSettingsAttribute as String] = features
 		return CTFontDescriptorCreateCopyWithAttributes(self, featureSettings as CFDictionary)
@@ -337,20 +301,18 @@ extension NSFontDescriptor {
 	
 	// MARK: -
 	
-	func localizedAttributes(_ lang: String? = nil) -> LocalizedAttributeArray {
-		// Unmanaged<T>の扱いについて
-		// Core Foundation の値は Swift だと Unmanaged で扱われる
-		// http://seeku.hateblo.jp/entry/2014/06/20/205708
-		// https://qiita.com/omochimetaru/items/2aa00c7cb0eef4e57999
-		
-		var languagePtr: UnsafeMutablePointer<Unmanaged<CFString>?>? = nil
-		if let lang {
-			let language: Unmanaged<CFString>? = Unmanaged<CFString>.passRetained(lang as CFString)
-			languagePtr = unsafeBitCast(language, to: UnsafeMutablePointer<Unmanaged<CFString>?>.self)
-		}
-		
-		let localizedAttribute = CTFontDescriptorCopyLocalizedAttribute(self, kCTFontFeaturesAttribute, languagePtr)
-		return localizedAttribute as? LocalizedAttributeArray ?? LocalizedAttributeArray()
+	/// ローカライズされたフォント属性を取得する。
+	/// languageにはローカライズに使用された言語が返される（Out引数）。
+	func localizedAttributes(language: inout String?) -> LocalizedAttributeArray {
+		var languageRef: Unmanaged<CFString>?
+		let result = CTFontDescriptorCopyLocalizedAttribute(self, kCTFontFeaturesAttribute, &languageRef)
+		language = languageRef?.takeRetainedValue() as String?
+		return result as? LocalizedAttributeArray ?? LocalizedAttributeArray()
+	}
+
+	func localizedAttributes() -> LocalizedAttributeArray {
+		var language: String?
+		return localizedAttributes(language: &language)
 	}
 	
 	func printLocalizedAttributes() {

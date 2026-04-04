@@ -21,64 +21,46 @@ protocol SplitViewControllerResizingPanes {
 	
 }
 
-class SplitViewController: NSSplitViewController {
-	
-	private var observations = [NSObjectProtocol]()
-	
+class SplitViewController: NSSplitViewController, NotificationObservable {
+
+	var notificationObs = Notify()
+
 	struct SplitItemInfo<T: NSViewController> {
 		let itemIndex: Int
 		let item: NSSplitViewItem
 		let viewController: T
 	}
 	
-	deinit {
-		observations.forEach {
-			NotificationCenter.default.removeObserver($0)
-		}
-	}
 	
+	// MARK: -
+
 	override func viewDidLoad() {
 		super.viewDidLoad()
-		
+
 		if !(splitView is SplitView) {
 			fatalError("Should set the class of splitView to `SplitView`. \(splitView) is not them.")
 		}
-		
-		observations.forEach {
-			NotificationCenter.default.removeObserver($0)
-		}
-		
-		registerObservation(forName: NSSplitView.didResizeSubviewsNotification, object: splitView) { [weak self] notification in
+
+		notificationObs.removeAllObservers()
+
+		receive(NSSplitView.didResizeSubviewsNotification, sender: splitView) { [weak self] notification in
 			guard let self else { return }
-			
+
 			self.splitViewItems.forEach { item in
 				if let vc = item.viewController as? SplitViewControllerResizingPanes {
 					vc.resizedSubviews(on: self)
 				}
 			}
-			
+
 			(splitView.delegate as? SplitViewControllerDelegate)?.splitViewDidResizeSubviews?(self, isFinished: false)
 			splitViewDidResizeSubviews(false)
 		}
-		
-		registerObservation(forName: .splitViewDidEndLiveResize, object: splitView) { [weak self] notification in
+
+		receive(.splitViewDidEndLiveResize, sender: splitView) { [weak self] notification in
 			guard let self else { return }
 			(splitView.delegate as? SplitViewControllerDelegate)?.splitViewDidResizeSubviews?(self, isFinished: true)
 			splitViewDidResizeSubviews(true)
 		}
-	}
-	
-	private func registerObservation(forName name: NSNotification.Name?,
-									 object obj: Any?,
-									 queue: OperationQueue? = .main,
-									 using block: @escaping (Notification) -> Void)
-	{
-		
-		let observation = NotificationCenter.default.addObserver(forName: name,
-																 object: obj,
-																 queue: queue,
-																 using: block)
-		observations.append(observation)
 	}
 	
 	func splitViewDidResizeSubviews(_ isFinished: Bool) {
@@ -86,7 +68,7 @@ class SplitViewController: NSSplitViewController {
 	}
 	
 	
-	// MARK: -
+	// MARK: - Item Accessor
 	
 	/// Get the first NSSplitViewItem with a class
 	func firstItemForViewControllerClass(_ class: AnyClass) -> NSSplitViewItem? {

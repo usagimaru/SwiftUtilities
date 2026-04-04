@@ -35,19 +35,19 @@ extension NSEdgeInsets {
 	}
 	
 	static func + (lhs: NSEdgeInsets, rhs: CGFloat) -> NSEdgeInsets {
-		NSEdgeInsetsMake(lhs.top + rhs, lhs.left + rhs, lhs.bottom + rhs, lhs.right + rhs)
+		NSEdgeInsets(top: lhs.top + rhs, left: lhs.left + rhs, bottom: lhs.bottom + rhs, right: lhs.right + rhs)
 	}
-	
+
 	static func - (lhs: NSEdgeInsets, rhs: CGFloat) -> NSEdgeInsets {
-		NSEdgeInsetsMake(lhs.top - rhs, lhs.left - rhs, lhs.bottom - rhs, lhs.right - rhs)
+		NSEdgeInsets(top: lhs.top - rhs, left: lhs.left - rhs, bottom: lhs.bottom - rhs, right: lhs.right - rhs)
 	}
-	
+
 	static func * (lhs: NSEdgeInsets, rhs: CGFloat) -> NSEdgeInsets {
-		NSEdgeInsetsMake(lhs.top * rhs, lhs.left * rhs, lhs.bottom * rhs, lhs.right * rhs)
+		NSEdgeInsets(top: lhs.top * rhs, left: lhs.left * rhs, bottom: lhs.bottom * rhs, right: lhs.right * rhs)
 	}
-	
+
 	static func / (lhs: NSEdgeInsets, rhs: CGFloat) -> NSEdgeInsets {
-		NSEdgeInsetsMake(lhs.top * rhs, lhs.left * rhs, lhs.bottom * rhs, lhs.right * rhs)
+		NSEdgeInsets(top: lhs.top / rhs, left: lhs.left / rhs, bottom: lhs.bottom / rhs, right: lhs.right / rhs)
 	}
 	
 }

@@ -11,14 +11,13 @@ typealias GestureRecognizerCallbackBlock = (NSGestureRecognizer) -> ()
 
 extension NSGestureRecognizer {
 	
+	// The great idea of using malloc(1) for the associatedObjectKey was taken from this Swift forum.
+	// https://forums.swift.org/t/handling-the-new-forming-unsaferawpointer-warning/65523/7
 	private static let _associatedObjectCallbackKey = malloc(1)!
+	
 	private var callback: GestureRecognizerCallbackBlock? {
 		set {
-			if let newValue {
-				withUnsafePointer(to: Self._associatedObjectCallbackKey) {
-					objc_setAssociatedObject(self, $0, newValue, objc_AssociationPolicy.OBJC_ASSOCIATION_RETAIN)
-				}
-			}
+			objc_setAssociatedObject(self, Self._associatedObjectCallbackKey, newValue, .OBJC_ASSOCIATION_RETAIN)
 		}
 		get {
 			objc_getAssociatedObject(self, Self._associatedObjectCallbackKey) as? GestureRecognizerCallbackBlock

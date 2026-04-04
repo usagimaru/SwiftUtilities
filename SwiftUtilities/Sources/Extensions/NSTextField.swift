@@ -11,7 +11,7 @@ extension NSTextField {
 	
 	@IBInspectable var stringValueLocalizable: String {
 		get {
-			self.stringValueLocalizable
+			self.stringValue
 		}
 		set {
 			stringValue = NSLocalizedString(newValue, comment: newValue)
@@ -20,7 +20,7 @@ extension NSTextField {
 
 	@IBInspectable var placeholderStringLocalizable: String {
 		get {
-			self.placeholderStringLocalizable
+			self.placeholderString ?? ""
 		}
 		set {
 			placeholderString = NSLocalizedString(newValue, comment: newValue)

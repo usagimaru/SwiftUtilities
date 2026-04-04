@@ -6,95 +6,17 @@
 
 import Cocoa
 
-extension NSEvent.ModifierFlags {
-	
-	func deviceIndependence() -> NSEvent.ModifierFlags {
-		// https://stackoverflow.com/questions/6084266/check-modifierflags-of-nsevent-if-a-certain-modifier-was-pressed-but-no-other
-		// https://stackoverflow.com/questions/47255354/swift-4-bitwise-and-for-nsevent-modifierflags
-		// https://github.com/sindresorhus/Plash/blob/main/Plash/Utilities.swift
-		intersection(.deviceIndependentFlagsMask)
-	}
-	
-	/// 付随するフラグを除外
-	func plain() -> NSEvent.ModifierFlags {
-		self.subtracting([.capsLock])
-			.deviceIndependence()
-			.reduceNavigationKeySpecificFlags()
-	}
-	
-	/// ナビゲーション系キー (Arrow, Home, End, PageUp, PageDown, Help, Forward Delete) に付随するフラグを除外
-	func reduceNavigationKeySpecificFlags() -> NSEvent.ModifierFlags {
-		self.subtracting([.numericPad, .function])
-	}
-	
-	/// 数字パッドキーに付随するフラグを除外
-	func reduceNumberPadFlag() -> NSEvent.ModifierFlags {
-		self.subtracting([.numericPad])
-	}
-	
-	func containsCommand(_ isIndependent: Bool = true) -> Bool {
-		if isIndependent {
-			return plain() == .command
-		}
-		else {
-			return contains(.command)
-		}
-	}
-	
-	func containsShift(_ isIndependent: Bool = true) -> Bool {
-		if isIndependent {
-			return plain() == .shift
-		}
-		else {
-			return contains(.shift)
-		}
-	}
-	
-	func containsOption(_ isIndependent: Bool = true) -> Bool {
-		if isIndependent {
-			return plain() == .option
-		}
-		else {
-			return contains(.option)
-		}
-	}
-	
-	func containsControl(_ isIndependent: Bool = true) -> Bool {
-		if isIndependent {
-			return plain() == .control
-		}
-		else {
-			return contains(.control)
-		}
-	}
-	
-	func containsShiftOrCommand(_ isIndependent: Bool = true) -> Bool {
-		if isIndependent {
-			return plain() == .shift || plain() == .command
-		}
-		else {
-			return contains(.shift) || contains(.command)
-		}
-	}
-	
-}
-
 extension NSEvent {
-	
-	struct KeyChar {
-		static let escape = "\u{1B}"
-	}
 	
 	var plainModifierFlags: NSEvent.ModifierFlags {
 		modifierFlags.plain()
 	}
 	
 	var character: Int? {
-		if type == .keyDown || type == .keyUp {
-			// https://stackoverflow.com/questions/24870322/handling-keyboard-events-in-appkit-with-swift
-			return Int((charactersIgnoringModifiers ?? "").utf16.first ?? 0)
-		}
-		return nil
+		// https://stackoverflow.com/questions/24870322/handling-keyboard-events-in-appkit-with-swift
+		guard type == .keyDown || type == .keyUp, let first = charactersIgnoringModifiers?.utf16.first
+		else { return nil }
+		return Int(first)
 	}
 	
 	/// Space key
@@ -208,21 +130,17 @@ extension NSEvent {
 	
 	func equals(to characterKeyCode: CGKeyCode, plainModifierFlags: NSEvent.ModifierFlags) -> Bool {
 		if type == .keyDown || type == .keyUp {
-			return (plainModifierFlags == plainModifierFlags && keyCode == characterKeyCode)
+			return (self.plainModifierFlags == plainModifierFlags && keyCode == characterKeyCode)
 		}
 		else {
 			return false
 		}
 	}
 	
-}
-
-extension NSEvent {
-	
 	static func mouseEvent(type: NSEvent.EventType,
 						   locationInWindow: NSPoint,
 						   modifierFlags: NSEvent.ModifierFlags = .init(),
-						   timestamp: TimeInterval = Date().timeIntervalSince1970,
+						   timestamp: TimeInterval = ProcessInfo.processInfo.systemUptime,
 						   windowNumber: Int,
 						   context: NSGraphicsContext? = nil,
 						   eventNumber: Int = 0,
@@ -242,7 +160,7 @@ extension NSEvent {
 	static func keyEvent(type: NSEvent.EventType,
 						 locationInWindow: NSPoint = .zero,
 						 modifierFlags: NSEvent.ModifierFlags = .init(),
-						 timestamp: TimeInterval = Date().timeIntervalSince1970,
+						 timestamp: TimeInterval = ProcessInfo.processInfo.systemUptime,
 						 windowNumber: Int,
 						 context: NSGraphicsContext? = nil,
 						 characters: String = "",
@@ -259,6 +177,81 @@ extension NSEvent {
 						 charactersIgnoringModifiers: charactersIgnoringModifiers,
 						 isARepeat: isARepeat,
 						 keyCode: keyCode)
+	}
+	
+}
+
+extension NSEvent.ModifierFlags {
+	
+	func deviceIndependence() -> NSEvent.ModifierFlags {
+		// https://stackoverflow.com/questions/6084266/check-modifierflags-of-nsevent-if-a-certain-modifier-was-pressed-but-no-other
+		// https://stackoverflow.com/questions/47255354/swift-4-bitwise-and-for-nsevent-modifierflags
+		// https://github.com/sindresorhus/Plash/blob/main/Plash/Utilities.swift
+		intersection(.deviceIndependentFlagsMask)
+	}
+	
+	/// 付随するデバイス固有フラグを除外。
+	/// デバイス固有フラグとは、デバイス固有の情報——例えば左Shiftか右Shiftか、どのキーボードデバイスかなど——を含みます。
+	/// 純粋に修飾キーの意味だけを取るならデバイス固有フラグを除外します。
+	func plain() -> NSEvent.ModifierFlags {
+		self.subtracting([.capsLock])
+			.deviceIndependence()
+			.reduceNavigationKeySpecificFlags()
+	}
+	
+	/// ナビゲーション系キー (Arrow, Home, End, PageUp, PageDown, Help, Forward Delete) に付随するフラグを除外
+	func reduceNavigationKeySpecificFlags() -> NSEvent.ModifierFlags {
+		self.subtracting([.numericPad, .function])
+	}
+	
+	/// 数字パッドキーに付随するフラグを除外
+	func reduceNumberPadFlag() -> NSEvent.ModifierFlags {
+		self.subtracting([.numericPad])
+	}
+	
+	func containsCommand(exclusive: Bool = true) -> Bool {
+		if exclusive {
+			return plain() == .command
+		}
+		else {
+			return contains(.command)
+		}
+	}
+	
+	func containsShift(exclusive: Bool = true) -> Bool {
+		if exclusive {
+			return plain() == .shift
+		}
+		else {
+			return contains(.shift)
+		}
+	}
+	
+	func containsOption(exclusive: Bool = true) -> Bool {
+		if exclusive {
+			return plain() == .option
+		}
+		else {
+			return contains(.option)
+		}
+	}
+	
+	func containsControl(exclusive: Bool = true) -> Bool {
+		if exclusive {
+			return plain() == .control
+		}
+		else {
+			return contains(.control)
+		}
+	}
+	
+	func containsShiftOrCommand(exclusive: Bool = true) -> Bool {
+		if exclusive {
+			return plain() == .shift || plain() == .command
+		}
+		else {
+			return contains(.shift) || contains(.command)
+		}
 	}
 	
 }

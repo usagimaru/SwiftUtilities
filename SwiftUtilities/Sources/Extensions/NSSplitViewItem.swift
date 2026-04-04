@@ -22,7 +22,8 @@ extension NSSplitViewItem {
 	}
 	
 	/// Run `Bool.toggle()` to `isCollapsed` when `state` is nil
-	@discardableResult func setCollapsed(_ state: Bool?, animated: Bool) -> Bool {
+	@discardableResult
+	func setCollapsed(_ state: Bool?, animated: Bool) -> Bool {
 		if animated && !NSWorkspace.shared.accessibilityDisplayShouldReduceMotion {
 			if let state {
 				animator().isCollapsed = state

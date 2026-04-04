@@ -9,14 +9,11 @@ import Cocoa
 extension NSAppearance {
 	
 	static func isDarkMode() -> Bool {
-		if #available(macOS 10.14, *) {
-			return NSApp.effectiveAppearance.name == .darkAqua
-		}
-		return false
+		NSApp.effectiveAppearance.name == .darkAqua
 	}
 	
 	/// 外観を再適用
-	static func perform(_ closure: () -> (Void)) {
+	static func perform(_ closure: () -> Void) {
 		if #available(macOS 11.0, *) {
 			NSAppearance.currentDrawing().performAsCurrentDrawingAppearance(closure)
 		}
@@ -46,9 +43,9 @@ extension NSAppearance {
 	
 }
 
-extension NSNotification.Name {
+extension Notification.Name {
 	/// アピアランス変更を通知
-	public static let applicationAppearanceChanged = NSNotification.Name("applicationAppearanceChanged")
+	public static let applicationAppearanceChanged = Notification.Name("applicationAppearanceChanged")
 }
 
 enum AppearanceSetting: String {

@@ -56,33 +56,33 @@ class LayeredView: NSView {
 	override func viewWillMove(toSuperview newSuperview: NSView?) {
 		if let newSuperview {
 			willShow()
-			Notification.willMoveToSuperview.post(sender: self, userInfo: [
+			Notify.post(Notification.willMoveToSuperview, sender: self, userInfo: [
 				"newSuperview" : newSuperview
 			])
 		}
 		else {
 			willRemove()
-			Notification.willRemoveFromSuperview.post(sender: self)
+			Notify.post(Notification.willRemoveFromSuperview, sender: self)
 		}
 	}
-	
+
 	override func viewDidMoveToSuperview() {
-		Notification.didMoveToSuperview.post(sender: self)
+		Notify.post(Notification.didMoveToSuperview, sender: self)
 	}
-	
+
 	override func viewWillMove(toWindow newWindow: NSWindow?) {
 		if let newWindow {
-			Notification.willMoveToWindow.post(sender: self, userInfo: [
+			Notify.post(Notification.willMoveToWindow, sender: self, userInfo: [
 				"newWindow" : newWindow
 			])
 		}
 		else {
-			Notification.willRemoveFromWindow.post(sender: self)
+			Notify.post(Notification.willRemoveFromWindow, sender: self)
 		}
 	}
-	
+
 	override func viewDidMoveToWindow() {
-		Notification.didMoveToWindow.post(sender: self)
+		Notify.post(Notification.didMoveToWindow, sender: self)
 	}
 	
 	func willShow() {}

@@ -14,11 +14,19 @@ extension CAMediaTimingFunction {
 	static func easeOutQuint() -> CAMediaTimingFunction {
 		return CAMediaTimingFunction(controlPoints: 0.22, 1, 0.36, 1)
 	}
+
+	static func easeInExpo() -> CAMediaTimingFunction {
+		return CAMediaTimingFunction(controlPoints: 0.7, 0, 0.84, 0)
+	}
 	static func easeOutExpo() -> CAMediaTimingFunction {
 		return CAMediaTimingFunction(controlPoints: 0.19, 1, 0.22, 1)
 	}
+
 	static func easeInCirc() -> CAMediaTimingFunction {
 		return CAMediaTimingFunction(controlPoints: 0.55, 0, 1, 0.45)
+	}
+	static func easeOutCirc() -> CAMediaTimingFunction {
+		return CAMediaTimingFunction(controlPoints: 0, 0.55, 0.45, 1)
 	}
 	
 }

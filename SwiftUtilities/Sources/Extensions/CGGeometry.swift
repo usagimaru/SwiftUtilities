@@ -8,27 +8,23 @@ import CoreGraphics
 
 extension CGPoint {
 	
-	init(_ x: CGFloat = 0,
-		 _ y: CGFloat = 0) {
+	init(_ x: CGFloat = 0, _ y: CGFloat = 0) {
 		self.init(x: x, y: y)
 	}
-	
-	init(x: () -> CGFloat = {0},
-		 y: () -> CGFloat = {0}) {
-		self.init(x(), y())
+
+	init(builder: () -> CGPoint) {
+		let p = builder()
+		self.init(x: p.x, y: p.y)
 	}
 	
 	
 	// MARK: -
 	
-	mutating func editX(_ editor: () -> CGFloat?) {
-		if let v = editor() {
+	mutating func edit(_ editorX: () -> CGFloat?, _ editorY: () -> CGFloat?) {
+		if let v = editorX() {
 			x = v
 		}
-	}
-	
-	mutating func editY(_ editor: () -> CGFloat?) {
-		if let v = editor() {
+		if let v = editorY() {
 			y = v
 		}
 	}
@@ -36,35 +32,11 @@ extension CGPoint {
 	
 	// MARK: -
 	
-	mutating func round() {
-		x = Darwin.round(x)
-		y = Darwin.round(y)
-	}
-	
-	func rounded() -> CGPoint {
-		var p = self
-		p.round()
-		return p
-	}
-	
-	func distance(to location: CGPoint) -> CGFloat {
-		let distance = abs(sqrt(pow(location.x - x, 2) + pow(location.y - y, 2)))
-		return distance
-	}
-	
-	func radian(to location: CGPoint) -> CGFloat {
-		let radian = atan2(location.y - y, location.x - x)
-		// let degree = radian * 180 / CGFloat.pi
-		return radian
-	}
-	
-	mutating func add(x: CGFloat, y: CGFloat) {
+	@discardableResult
+	mutating func add(x: CGFloat, y: CGFloat) -> CGPoint {
 		self.x += x
 		self.y += y
-	}
-	
-	func added(x: CGFloat, y: CGFloat) -> CGPoint {
-		CGPoint(x: self.x + x, y: self.y + y)
+		return self
 	}
 	
 	static func + (lhs: CGPoint, rhs: CGPoint) -> CGPoint {
@@ -83,46 +55,61 @@ extension CGPoint {
 		CGPoint(x: lhs.x / rhs.x, y: lhs.y / rhs.y)
 	}
 	
-	func flippedHorizontally(_ width: CGFloat, coefficient: CGFloat) -> CGPoint {
-		added(x: width * coefficient, y: 0)
+	@discardableResult
+	mutating func round() -> CGPoint {
+		x = Darwin.round(x)
+		y = Darwin.round(y)
+		return self
+	}
+
+	@discardableResult
+	mutating func ceil() -> CGPoint {
+		x = Darwin.ceil(x)
+		y = Darwin.ceil(y)
+		return self
+	}
+
+	@discardableResult
+	mutating func floor() -> CGPoint {
+		x = Darwin.floor(x)
+		y = Darwin.floor(y)
+		return self
 	}
 	
-	func flippedVertically(_ height: CGFloat, coefficient: CGFloat) -> CGPoint {
-		added(x: 0, y: height * coefficient)
+	func distance(to location: CGPoint) -> CGFloat {
+		sqrt(pow(location.x - x, 2) + pow(location.y - y, 2))
 	}
 	
-	func flipped(_ size: CGSize, coefficient: CGFloat) -> CGPoint {
-		added(x: size.width * coefficient, y: size.height * coefficient)
+	func radian(to location: CGPoint) -> CGFloat {
+		atan2(location.y - y, location.x - x)
 	}
 	
-	func maxPoint(x: CGFloat, y: CGFloat) -> Self {
-		CGPoint(x: Swift.max(self.x, x), y: Swift.max(self.y, y))
+	/// Y座標系を反転（例: Cocoa座標 ↔ 上方向原点座標）
+	func flippedVertically(containerHeight: CGFloat) -> CGPoint {
+		CGPoint(x: x, y: containerHeight - y)
 	}
+	
 }
 
 extension CGSize {
 	
-	init(_ width: CGFloat = 0,
-		 _ height: CGFloat = 0) {
+	init(_ width: CGFloat = 0, _ height: CGFloat = 0) {
 		self.init(width: width, height: height)
 	}
-	
-	init(w: () -> CGFloat = {0},
-		 h: () -> CGFloat = {0}) {
-		self.init(w(), h())
+
+	init(builder: () -> CGSize) {
+		let s = builder()
+		self.init(width: s.width, height: s.height)
 	}
 	
 	
 	// MARK: -
 	
-	mutating func editWidth(_ editor: () -> CGFloat?) {
-		if let v = editor() {
+	mutating func edit(_ editorW: () -> CGFloat?, _ editorH: () -> CGFloat?) {
+		if let v = editorW() {
 			width = v
 		}
-	}
-	
-	mutating func editHeight(_ editor: () -> CGFloat?) {
-		if let v = editor() {
+		if let v = editorH() {
 			height = v
 		}
 	}
@@ -130,109 +117,78 @@ extension CGSize {
 	
 	// MARK: -
 	
-	mutating func round() {
+	@discardableResult
+	mutating func round() -> CGSize {
 		width = Darwin.round(width)
 		height = Darwin.round(height)
+		return self
 	}
 	
-	mutating func ceil() {
+	@discardableResult
+	mutating func ceil() -> CGSize {
 		width = Darwin.ceil(width)
 		height = Darwin.ceil(height)
+		return self
 	}
 	
-	mutating func floor() {
+	@discardableResult
+	mutating func floor() -> CGSize {
 		width = Darwin.floor(width)
 		height = Darwin.floor(height)
+		return self
 	}
 	
-	func rounded() -> CGSize {
-		var s = self
-		s.round()
-		return s
-	}
-	
-	func ceiled() -> CGSize {
-		var s = self
-		s.ceil()
-		return s
-	}
-	
-	func floored() -> CGSize {
-		var s = self
-		s.floor()
-		return s
-	}
-	
-	mutating func abs() {
+	@discardableResult
+	mutating func abs() -> CGSize {
 		width = Swift.abs(width)
 		height = Swift.abs(height)
+		return self
 	}
 	
-	func absSize() -> CGSize {
-		var s = self
-		s.abs()
-		return s
-	}
-	
-	mutating func add(width: CGFloat, height: CGFloat) {
+	@discardableResult
+	mutating func add(width: CGFloat, height: CGFloat) -> CGSize {
 		self.width += width
 		self.height += height
+		return self
 	}
 	
-	func added(width: CGFloat, height: CGFloat) -> CGSize {
-		CGSize(width: self.width + width, height: self.height + height)
+	@discardableResult
+	mutating func multiply(_ scale: CGFloat) -> CGSize {
+		width *= scale
+		height *= scale
+		return self
+	}
+	
+	@discardableResult
+	mutating func divide(_ scale: CGFloat) -> CGSize {
+		width /= scale
+		height /= scale
+		return self
 	}
 	
 	static func + (lhs: CGSize, rhs: CGSize) -> CGSize {
-		CGSize(width: lhs.width + rhs.width, height: lhs.width + rhs.width)
+		CGSize(width: lhs.width + rhs.width, height: lhs.height + rhs.height)
 	}
 	
 	static func - (lhs: CGSize, rhs: CGSize) -> CGSize {
-		CGSize(width: lhs.width - rhs.width, height: lhs.width - rhs.width)
+		CGSize(width: lhs.width - rhs.width, height: lhs.height - rhs.height)
 	}
 	
 	static func * (lhs: CGSize, rhs: CGSize) -> CGSize {
-		CGSize(width: lhs.width * rhs.width, height: lhs.width * rhs.width)
+		CGSize(width: lhs.width * rhs.width, height: lhs.height * rhs.height)
 	}
 	
 	static func / (lhs: CGSize, rhs: CGSize) -> CGSize {
-		CGSize(width: lhs.width / rhs.width, height: lhs.width / rhs.width)
+		CGSize(width: lhs.width / rhs.width, height: lhs.height / rhs.height)
 	}
 	
-	func multiplied(by scale: CGFloat) -> CGSize {
-		var s = self
-		s.multiply(scale)
-		return s
+	@discardableResult
+	mutating func insetBy(_ dx: CGFloat, _ dy: CGFloat) -> CGSize {
+		add(width: dx, height: dy)
 	}
 	
-	mutating func multiply(_ scale: CGFloat) {
-		width *= scale
-		height *= scale
-	}
-	
-	func divided(by scale: CGFloat) -> CGSize {
-		var s = self
-		s.divide(scale)
-		return s
-	}
-	
-	mutating func divide(_ scale: CGFloat) {
-		width /= scale
-		height /= scale
-	}
-	
-	func insetBy(_ dx: CGFloat, _ dy: CGFloat) -> Self {
-		var s = self
-		s.width += dx
-		s.height += dy
-		return s
-	}
-	
-	func halfSize() -> CGSize {
-		multiplied(by: 0.5)
-	}
-	
-	mutating func half() {
+	@discardableResult
+	mutating func half() -> CGSize {
 		multiply(0.5)
 	}
 	
@@ -243,42 +199,34 @@ extension CGSize {
 	func largerSide() -> CGFloat {
 		max(width, height)
 	}
-	
-	func maxSize(width: CGFloat, height: CGFloat) -> Self {
-		CGSize(width: Swift.max(self.width, width), height: Swift.max(self.height, height))
-	}
 }
 
 extension CGRect {
 	
-	init(_ x: CGFloat = 0,
-		 _ y: CGFloat = 0,
-		 _ width: CGFloat = 0,
-		 _ height: CGFloat = 0) {
-		self.init(x: x, y: y, width: width, height: height)
+	init(builder: () -> CGRect) {
+		let r = builder()
+		self.init(origin: r.origin, size: r.size)
 	}
 	
-	init(_ origin: CGPoint = .zero, _ size: CGSize = .zero) {
-		self.init(origin: origin, size: size)
+	init(origin: () -> CGPoint, size: () -> CGSize) {
+		self.init(origin: origin(), size: size())
 	}
 	
-	init(x: () -> CGFloat = {0},
-		 y: () -> CGFloat = {0},
-		 w: () -> CGFloat = {0},
-		 h: () -> CGFloat = {0}) {
-		self.init(x(), y(), w(), h())
+	init(origin: () -> CGPoint, size: (_ origin: CGPoint) -> CGSize) {
+		let origin = origin()
+		self.init(origin: origin, size: size(origin))
 	}
 	
-	init(origin: () -> CGPoint = {.zero},
-		 size: () -> CGSize = {.zero}) {
-		self.init(origin(), size())
+	init(size: () -> CGSize, origin: (_ size: CGSize) -> CGPoint) {
+		let size = size()
+		self.init(origin: origin(size), size: size)
 	}
 	
 	
 	// MARK: -
 	
 	@discardableResult
-	mutating func editX(_ editor: (_ rect: CGRect) -> CGFloat?) -> Self {
+	mutating func editX(_ editor: (_ rect: CGRect) -> CGFloat?) -> CGRect {
 		if let v = editor(self) {
 			self.origin.x = v
 		}
@@ -286,7 +234,7 @@ extension CGRect {
 	}
 	
 	@discardableResult
-	mutating func editY(_ editor: (_ rect: CGRect) -> CGFloat?) -> Self {
+	mutating func editY(_ editor: (_ rect: CGRect) -> CGFloat?) -> CGRect {
 		if let v = editor(self) {
 			self.origin.y = v
 		}
@@ -294,7 +242,7 @@ extension CGRect {
 	}
 	
 	@discardableResult
-	mutating func editWidth(_ editor: (_ rect: CGRect) -> CGFloat?) -> Self {
+	mutating func editWidth(_ editor: (_ rect: CGRect) -> CGFloat?) -> CGRect {
 		if let v = editor(self) {
 			self.size.width = v
 		}
@@ -302,7 +250,7 @@ extension CGRect {
 	}
 	
 	@discardableResult
-	mutating func editHeight(_ editor: (_ rect: CGRect) -> CGFloat?) -> Self {
+	mutating func editHeight(_ editor: (_ rect: CGRect) -> CGFloat?) -> CGRect {
 		if let v = editor(self) {
 			self.size.height = v
 		}
@@ -310,7 +258,7 @@ extension CGRect {
 	}
 	
 	@discardableResult
-	mutating func editOrigin(_ editor: (_ rect: CGRect) -> CGPoint?) -> Self {
+	mutating func editOrigin(_ editor: (_ rect: CGRect) -> CGPoint?) -> CGRect {
 		if let v = editor(self) {
 			self.origin = v
 		}
@@ -318,94 +266,35 @@ extension CGRect {
 	}
 	
 	@discardableResult
-	mutating func editSize(_ editor: (_ rect: CGRect) -> CGSize?) -> Self {
+	mutating func editSize(_ editor: (_ rect: CGRect) -> CGSize?) -> CGRect {
 		if let v = editor(self) {
 			self.size = v
 		}
 		return self
 	}
 	
-	@discardableResult
-	mutating func edit(x: ((_ rect: CGRect) -> CGFloat?)? = nil,
-					   y: ((_ rect: CGRect) -> CGFloat?)? = nil,
-					   w: ((_ rect: CGRect) -> CGFloat?)? = nil,
-					   h: ((_ rect: CGRect) -> CGFloat?)? = nil) -> Self {
-		if let x = x?(self) {
-			self.origin.x = x
-		}
-		if let y = y?(self) {
-			self.origin.y = y
-		}
-		if let w = w?(self) {
-			self.size.width = w
-		}
-		if let h = h?(self) {
-			self.size.height = h
-		}
-		return self
-	}
-	
-	func editedOrigin(_ editor: (_ rect: CGRect) -> CGPoint?) -> Self {
-		var r = self
-		if let v = editor(r) {
-			r.origin = v
-		}
-		return r
-	}
-	
-	func editedSize(_ editor: (_ rect: CGRect) -> CGSize?) -> Self {
-		var r = self
-		if let v = editor(r) {
-			r.size = v
-		}
-		return r
-	}
-	
-	func edited(x: ((_ rect: CGRect) -> CGFloat?)? = nil,
-				y: ((_ rect: CGRect) -> CGFloat?)? = nil,
-				w: ((_ rect: CGRect) -> CGFloat?)? = nil,
-				h: ((_ rect: CGRect) -> CGFloat?)? = nil) -> Self {
-		var r = self
-		if let x = x?(r) {
-			r.origin.x = x
-		}
-		if let y = y?(r) {
-			r.origin.y = y
-		}
-		if let w = w?(r) {
-			r.size.width = w
-		}
-		if let h = h?(r) {
-			r.size.height = h
-		}
-		return r
-	}
-	
-	mutating func round() {
-		origin.round()
-		size.round()
-	}
-	
 	
 	// MARK: -
 	
-	func rounded() -> Self {
-		var r = self
-		r.round()
-		return r
+	@discardableResult
+	mutating func round() -> CGRect {
+		origin.round()
+		size.round()
+		return self
 	}
 	
-	mutating func ceil() {
-		origin.x = Darwin.ceil(origin.x)
-		origin.y = Darwin.ceil(origin.y)
-		size.width = Darwin.ceil(size.width)
-		size.height = Darwin.ceil(size.height)
+	@discardableResult
+	mutating func ceil() -> CGRect {
+		origin.ceil()
+		size.ceil()
+		return self
 	}
-	
-	func ceilRect() -> Self {
-		var r = self
-		r.ceil()
-		return r
+
+	@discardableResult
+	mutating func floor() -> CGRect {
+		origin.floor()
+		size.floor()
+		return self
 	}
 	
 	func center() -> CGPoint {
@@ -424,10 +313,11 @@ extension CGRect {
 		offsetBy(dx: d, dy: d)
 	}
 	
-	func flippedYAxis(on: CGFloat) -> Self {
+	/// Y座標系を反転（例: Cocoa座標 ↔ 上方向原点座標）
+	func flippedVertically(containerHeight: CGFloat) -> Self {
 		CGRect(x: origin.x,
-			   y: on - origin.y,
-			   width: size.width,
+			   y: containerHeight - origin.y - height,
+			   width: width,
 			   height: height)
 	}
 }
@@ -460,7 +350,6 @@ struct CGRectEdges {
 	}
 }
 
-// swiftlint:disable:next legacy_constant
 struct CGRectNullableEdges {
 	var top: CGFloat?
 	var left: CGFloat?

@@ -100,7 +100,7 @@ extension NSLayoutYAxisAnchor {
 		
 		switch `operator` {
 			case .equalTo:
-				return item2.constraint(equalToSystemSpacingBelow: item2, multiplier: multiplier)
+				return item1.constraint(equalToSystemSpacingBelow: item2, multiplier: multiplier)
 					.priority(priority)
 			
 			case .greaterThanOrEqualTo:
@@ -228,171 +228,106 @@ extension Array<NSLayoutConstraint> {
 	
 }
 
-protocol LayoutAnchorAccessor<Target> {
-	
-	associatedtype Target
-	
-	var layoutTop: NSLayoutYAxisAnchor { get }
-	var layoutBottom: NSLayoutYAxisAnchor { get }
-	var layoutLeading: NSLayoutXAxisAnchor { get }
-	var layoutTrailing: NSLayoutXAxisAnchor { get }
-	var layoutLeft: NSLayoutXAxisAnchor { get }
-	var layoutRight: NSLayoutXAxisAnchor { get }
-	var layoutWidth: NSLayoutDimension { get }
-	var layoutHeight: NSLayoutDimension { get }
-	var layoutCenterX: NSLayoutXAxisAnchor { get }
-	var layoutCenterY: NSLayoutYAxisAnchor { get }
-	
+protocol LayoutAnchorAccessor {
+
+	var topAnchor: NSLayoutYAxisAnchor { get }
+	var bottomAnchor: NSLayoutYAxisAnchor { get }
+	var leadingAnchor: NSLayoutXAxisAnchor { get }
+	var trailingAnchor: NSLayoutXAxisAnchor { get }
+	var leftAnchor: NSLayoutXAxisAnchor { get }
+	var rightAnchor: NSLayoutXAxisAnchor { get }
+	var widthAnchor: NSLayoutDimension { get }
+	var heightAnchor: NSLayoutDimension { get }
+	var centerXAnchor: NSLayoutXAxisAnchor { get }
+	var centerYAnchor: NSLayoutYAxisAnchor { get }
+
 }
 
 extension LayoutAnchorAccessor {
-	
+
+	var layout: LayoutProxy<Self> {
+		LayoutProxy(owner: self)
+	}
+
+}
+
+extension NSView: LayoutAnchorAccessor {}
+extension NSLayoutGuide: LayoutAnchorAccessor {}
+
+
+// MARK: - LayoutProxy
+
+struct LayoutProxy<Owner: LayoutAnchorAccessor> {
+
+	let owner: Owner
+
+	var top: NSLayoutYAxisAnchor { owner.topAnchor }
+	var bottom: NSLayoutYAxisAnchor { owner.bottomAnchor }
+	var leading: NSLayoutXAxisAnchor { owner.leadingAnchor }
+	var trailing: NSLayoutXAxisAnchor { owner.trailingAnchor }
+	var left: NSLayoutXAxisAnchor { owner.leftAnchor }
+	var right: NSLayoutXAxisAnchor { owner.rightAnchor }
+	var width: NSLayoutDimension { owner.widthAnchor }
+	var height: NSLayoutDimension { owner.heightAnchor }
+	var centerX: NSLayoutXAxisAnchor { owner.centerXAnchor }
+	var centerY: NSLayoutYAxisAnchor { owner.centerYAnchor }
+
 	@discardableResult
-	func edgeConstraints<Target: NSView>(operator o: NSLayoutConstraint.CalculationOperator = .equalTo,
-										 to item: Target,
-										 edges: Set<NSLayoutConstraint.Edges> = Set(NSLayoutConstraint.Edges.allCases),
-										 constant c: CGFloat = 0,
-										 priority p: NSLayoutConstraint.Priority = .required) -> [NSLayoutConstraint]
+	func edgeConstraints(operator o: NSLayoutConstraint.CalculationOperator = .equalTo,
+						 to item: some LayoutAnchorAccessor,
+						 edges: Set<NSLayoutConstraint.Edges> = Set(NSLayoutConstraint.Edges.allCases),
+						 constant c: CGFloat = 0,
+						 priority p: NSLayoutConstraint.Priority = .required) -> [NSLayoutConstraint]
 	{
 		var constraints = [NSLayoutConstraint]()
-		
+
 		if !edges.isEmpty {
-			(self as? Target)?.translatesAutoresizingMaskIntoConstraints = false
+			(owner as? NSView)?.translatesAutoresizingMaskIntoConstraints = false
 		}
-		
+
 		if edges.contains(.top) {
 			constraints.append(
-				layoutTop.constraint(to: item.layoutTop, operator: o, constant: c, priority: p, swapItems: false)
+				top.constraint(to: item.topAnchor, operator: o, constant: c, priority: p, swapItems: false)
 			)
 		}
 		if edges.contains(.bottom) {
 			constraints.append(
-				layoutBottom.constraint(to: item.layoutBottom, operator: o, constant: c, priority: p, swapItems: true)
+				bottom.constraint(to: item.bottomAnchor, operator: o, constant: c, priority: p, swapItems: true)
 			)
 		}
 		if edges.contains(.leading) {
 			constraints.append(
-				layoutLeading.constraint(to: item.layoutLeading, operator: o, constant: c, priority: p, swapItems: false)
+				leading.constraint(to: item.leadingAnchor, operator: o, constant: c, priority: p, swapItems: false)
 			)
 		}
 		if edges.contains(.trailing) {
 			constraints.append(
-				layoutTrailing.constraint(to: item.layoutTrailing, operator: o, constant: c, priority: p, swapItems: true)
+				trailing.constraint(to: item.trailingAnchor, operator: o, constant: c, priority: p, swapItems: true)
 			)
 		}
-		
+
 		return constraints
 	}
-	
-	@discardableResult
-	func activateEdgeConstraints<Target: NSView>(operator o: NSLayoutConstraint.CalculationOperator = .equalTo,
-												 to item: Target,
-												 edges: Set<NSLayoutConstraint.Edges> = Set(NSLayoutConstraint.Edges.allCases),
-												 constant c: CGFloat = 0,
-												 priority p: NSLayoutConstraint.Priority = .required) -> [NSLayoutConstraint]
+
+}
+
+extension NSView {
+
+	func addSubview(_ view: NSView,
+					positioned place: NSWindow.OrderingMode? = nil,
+					relativeTo otherView: NSView? = nil,
+					constraints: @escaping (_ subview: NSView, _ parentView: NSView) -> [NSLayoutConstraint])
 	{
-		edgeConstraints(operator: o, to: item, edges: edges, constant: c, priority: p)
-			.activate()
-	}
-	
-}
-
-extension NSView: LayoutAnchorAccessor {
-	
-	typealias Target = NSView
-	
-	var layoutTop: NSLayoutYAxisAnchor {
-		topAnchor
-	}
-	
-	var layoutBottom: NSLayoutYAxisAnchor {
-		bottomAnchor
-	}
-	
-	var layoutLeading: NSLayoutXAxisAnchor {
-		leadingAnchor
-	}
-	
-	var layoutTrailing: NSLayoutXAxisAnchor {
-		trailingAnchor
-	}
-	
-	var layoutLeft: NSLayoutXAxisAnchor {
-		leftAnchor
-	}
-	
-	var layoutRight: NSLayoutXAxisAnchor {
-		rightAnchor
-	}
-	
-	var layoutWidth: NSLayoutDimension {
-		widthAnchor
-	}
-	
-	var layoutHeight: NSLayoutDimension {
-		heightAnchor
-	}
-	
-	var layoutCenterX: NSLayoutXAxisAnchor {
-		centerXAnchor
-	}
-	
-	var layoutCenterY: NSLayoutYAxisAnchor {
-		centerYAnchor
-	}
-	
-	func addSubview(_ view: NSView, constraintsBuilderToActivate: @escaping (_ subview: NSView, _ parentView: NSView) -> [NSLayoutConstraint]) {
-		addSubview(view)
+		if let place {
+			addSubview(view, positioned: place, relativeTo: otherView)
+		}
+		else {
+			addSubview(view)
+		}
 		view.translatesAutoresizingMaskIntoConstraints = false
-		constraintsBuilderToActivate(view, self).activate()
+		constraints(view, self).activate()
 	}
-	
-}
 
-extension NSLayoutGuide {
-	
-	typealias Target = NSLayoutGuide
-	
-	var layoutTop: NSLayoutYAxisAnchor {
-		topAnchor
-	}
-	
-	var layoutBottom: NSLayoutYAxisAnchor {
-		bottomAnchor
-	}
-	
-	var layoutLeading: NSLayoutXAxisAnchor {
-		leadingAnchor
-	}
-	
-	var layoutTrailing: NSLayoutXAxisAnchor {
-		trailingAnchor
-	}
-	
-	var layoutLeft: NSLayoutXAxisAnchor {
-		leftAnchor
-	}
-	
-	var layoutRight: NSLayoutXAxisAnchor {
-		rightAnchor
-	}
-	
-	var layoutWidth: NSLayoutDimension {
-		widthAnchor
-	}
-	
-	var layoutHeight: NSLayoutDimension {
-		heightAnchor
-	}
-	
-	var layoutCenterX: NSLayoutXAxisAnchor {
-		centerXAnchor
-	}
-	
-	var layoutCenterY: NSLayoutYAxisAnchor {
-		centerYAnchor
-	}
-	
 }
 
 extension NSView {
