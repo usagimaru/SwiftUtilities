@@ -28,9 +28,14 @@ class LayeredView: NSView {
 		case willRemoveFromSuperview
 	}
 	
+	/// self.layerが未生成の間のフォールバック
+	private let _fallbackLayer = CALayer()
+
+	/// ビューのバッキングレイヤー。self.layerが確定前でも常に非Optionalでアクセスできる。
 	var mainLayer: CALayer {
-		return layer!
+		return layer ?? _fallbackLayer
 	}
+	private(set) var backgroundLayer = CALayer()
 	
 	var customFlippingFlag: Bool = false
 	override var isFlipped: Bool {
@@ -92,8 +97,6 @@ class LayeredView: NSView {
 		if !setupFlag {
 			wantsLayer = true
 			layerContentsRedrawPolicy = .onSetNeedsDisplay
-			needsLayout = true
-			needsDisplay = true
 			layer?.disableSpecificImplicitAnimations()
 			setupFlag = true
 		}
@@ -106,6 +109,21 @@ class LayeredView: NSView {
 		}
 	}
 	
+	override func viewDidChangeBackingProperties() {
+		super.viewDidChangeBackingProperties()
+		backgroundLayer.contentsScale = window?.backingScaleFactor ?? 1.0
+	}
+	
+	override func layout() {
+		super.layout()
+		preventLayerAnimations {
+			if layer != nil && backgroundLayer.superlayer == nil {
+				mainLayer.insertSublayer(backgroundLayer, at: 0)
+			}
+			backgroundLayer.frame = bounds
+		}
+	}
+	
 	override func updateLayer() {
 	}
 	
@@ -114,7 +132,7 @@ class LayeredView: NSView {
 	
 	@discardableResult
 	func backgroundColor(_ color: NSColor) -> Self {
-		mainLayer.backgroundColor = color.cgColor
+		backgroundLayer.backgroundColor = color.cgColor
 		return self
 	}
 	

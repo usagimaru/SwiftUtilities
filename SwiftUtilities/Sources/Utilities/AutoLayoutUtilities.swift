@@ -308,6 +308,19 @@ struct LayoutProxy<Owner: LayoutAnchorAccessor> {
 
 		return constraints
 	}
+	
+	@discardableResult
+	func sizeConstraints(to constant: CGFloat,
+						 operator o: NSLayoutConstraint.CalculationOperator = .equalTo,
+						 multiplier: CGFloat = 1,
+						 priorityWidth: NSLayoutConstraint.Priority = .required,
+						 priorityHeight: NSLayoutConstraint.Priority = .required) -> [NSLayoutConstraint]
+	{
+		[
+			width.constraint(to: constant * multiplier, operator: o, priority: priorityWidth),
+			height.constraint(to: constant * multiplier, operator: o, priority: priorityHeight),
+		]
+	}
 
 }
 

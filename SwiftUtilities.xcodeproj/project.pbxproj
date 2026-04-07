@@ -34,7 +34,6 @@
 		5178C0CD2B53DB8B0027E277 /* MouseTracker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5178C0CC2B53DB8B0027E277 /* MouseTracker.swift */; };
 		5178C0CF2B53DC630027E277 /* NSViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5178C0CE2B53DC630027E277 /* NSViewController.swift */; };
 		5178C0D12B53DCA80027E277 /* ScrollView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5178C0D02B53DCA80027E277 /* ScrollView.swift */; };
-		5178C0D62B53DD280027E277 /* PullDownMenuButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5178C0D52B53DD280027E277 /* PullDownMenuButton.swift */; };
 		5178C0DA2B53DD520027E277 /* SnapKit in Frameworks */ = {isa = PBXBuildFile; productRef = 5178C0D92B53DD520027E277 /* SnapKit */; };
 		5178C0DD2B53DD6B0027E277 /* NibInstantiater in Frameworks */ = {isa = PBXBuildFile; productRef = 5178C0DC2B53DD6B0027E277 /* NibInstantiater */; };
 		5178C0E32B53DEB50027E277 /* NSWorkspace.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5178C0E22B53DEB50027E277 /* NSWorkspace.swift */; };
@@ -86,8 +85,6 @@
 		5178C0CC2B53DB8B0027E277 /* MouseTracker.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MouseTracker.swift; sourceTree = "<group>"; };
 		5178C0CE2B53DC630027E277 /* NSViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = NSViewController.swift; sourceTree = "<group>"; };
 		5178C0D02B53DCA80027E277 /* ScrollView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ScrollView.swift; sourceTree = "<group>"; };
-		5178C0D42B53DD280027E277 /* PullDownMenuButton.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = PullDownMenuButton.xib; sourceTree = "<group>"; };
-		5178C0D52B53DD280027E277 /* PullDownMenuButton.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PullDownMenuButton.swift; sourceTree = "<group>"; };
 		5178C0E22B53DEB50027E277 /* NSWorkspace.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = NSWorkspace.swift; sourceTree = "<group>"; };
 		5178C0E42B53DEC20027E277 /* NSImage.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = NSImage.swift; sourceTree = "<group>"; };
 		5178C0E62B53DEDA0027E277 /* CGPath.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CGPath.swift; sourceTree = "<group>"; };
@@ -212,8 +209,6 @@
 			children = (
 				5178C0C62B53DB020027E277 /* LayeredView.swift */,
 				5178C0D02B53DCA80027E277 /* ScrollView.swift */,
-				5178C0D52B53DD280027E277 /* PullDownMenuButton.swift */,
-				5178C0D42B53DD280027E277 /* PullDownMenuButton.xib */,
 			);
 			path = CustomViews;
 			sourceTree = "<group>";
@@ -343,7 +338,6 @@
 				51E8E4342BE67B5300E8608C /* Debug.swift in Sources */,
 				5178C0CD2B53DB8B0027E277 /* MouseTracker.swift in Sources */,
 				5178C0B82B53B0A90027E277 /* CALayer.swift in Sources */,
-				5178C0D62B53DD280027E277 /* PullDownMenuButton.swift in Sources */,
 				5178C0CF2B53DC630027E277 /* NSViewController.swift in Sources */,
 				5178C0EB2B53DF410027E277 /* NSMutableAttributedString.swift in Sources */,
 				51DA20BE2F215EB80049E463 /* AutoLayoutUtilities.swift in Sources */,

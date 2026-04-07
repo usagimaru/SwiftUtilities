@@ -32,13 +32,6 @@ extension CGPoint {
 	
 	// MARK: -
 	
-	@discardableResult
-	mutating func add(x: CGFloat, y: CGFloat) -> CGPoint {
-		self.x += x
-		self.y += y
-		return self
-	}
-	
 	static func + (lhs: CGPoint, rhs: CGPoint) -> CGPoint {
 		CGPoint(x: lhs.x + rhs.x, y: lhs.y + rhs.y)
 	}
@@ -53,6 +46,16 @@ extension CGPoint {
 	
 	static func / (lhs: CGPoint, rhs: CGPoint) -> CGPoint {
 		CGPoint(x: lhs.x / rhs.x, y: lhs.y / rhs.y)
+	}
+	
+	
+	// MARK: -
+	
+	@discardableResult
+	mutating func add(x: CGFloat, y: CGFloat) -> CGPoint {
+		self.x += x
+		self.y += y
+		return self
 	}
 	
 	@discardableResult
@@ -74,6 +77,26 @@ extension CGPoint {
 		x = Darwin.floor(x)
 		y = Darwin.floor(y)
 		return self
+	}
+	
+	func added(x: CGFloat, y: CGFloat) -> CGPoint {
+		var p = self
+		return p.add(x: x, y: y)
+	}
+	
+	func rounded() -> CGPoint {
+		var p = self
+		return p.round()
+	}
+	
+	func ceiled() -> CGPoint {
+		var p = self
+		return p.ceil()
+	}
+	
+	func floored() -> CGPoint {
+		var p = self
+		return p.floor()
 	}
 	
 	func distance(to location: CGPoint) -> CGFloat {
@@ -112,6 +135,25 @@ extension CGSize {
 		if let v = editorH() {
 			height = v
 		}
+	}
+	
+	
+	// MARK: -
+	
+	static func + (lhs: CGSize, rhs: CGSize) -> CGSize {
+		CGSize(width: lhs.width + rhs.width, height: lhs.height + rhs.height)
+	}
+	
+	static func - (lhs: CGSize, rhs: CGSize) -> CGSize {
+		CGSize(width: lhs.width - rhs.width, height: lhs.height - rhs.height)
+	}
+	
+	static func * (lhs: CGSize, rhs: CGSize) -> CGSize {
+		CGSize(width: lhs.width * rhs.width, height: lhs.height * rhs.height)
+	}
+	
+	static func / (lhs: CGSize, rhs: CGSize) -> CGSize {
+		CGSize(width: lhs.width / rhs.width, height: lhs.height / rhs.height)
 	}
 	
 	
@@ -166,20 +208,39 @@ extension CGSize {
 		return self
 	}
 	
-	static func + (lhs: CGSize, rhs: CGSize) -> CGSize {
-		CGSize(width: lhs.width + rhs.width, height: lhs.height + rhs.height)
+	func rounded() -> CGSize {
+		var s = self
+		return s.round()
 	}
 	
-	static func - (lhs: CGSize, rhs: CGSize) -> CGSize {
-		CGSize(width: lhs.width - rhs.width, height: lhs.height - rhs.height)
+	func ceiled() -> CGSize {
+		var s = self
+		return s.ceil()
 	}
 	
-	static func * (lhs: CGSize, rhs: CGSize) -> CGSize {
-		CGSize(width: lhs.width * rhs.width, height: lhs.height * rhs.height)
+	func floored() -> CGSize {
+		var s = self
+		return s.floor()
 	}
 	
-	static func / (lhs: CGSize, rhs: CGSize) -> CGSize {
-		CGSize(width: lhs.width / rhs.width, height: lhs.height / rhs.height)
+	func absValue() -> CGSize {
+		var s = self
+		return s.abs()
+	}
+	
+	func added(width: CGFloat, height: CGFloat) -> CGSize {
+		var s = self
+		return s.add(width: width, height: height)
+	}
+	
+	func multiplied(_ scale: CGFloat) -> CGSize {
+		var s = self
+		return s.multiply(scale)
+	}
+	
+	func divided(_ scale: CGFloat) -> CGSize {
+		var s = self
+		return s.divide(scale)
 	}
 	
 	@discardableResult
@@ -295,6 +356,21 @@ extension CGRect {
 		origin.floor()
 		size.floor()
 		return self
+	}
+	
+	func rounded() -> CGRect {
+		var r = self
+		return r.round()
+	}
+	
+	func ceiled() -> CGRect {
+		var r = self
+		return r.ceil()
+	}
+	
+	func floored() -> CGRect {
+		var r = self
+		return r.floor()
 	}
 	
 	func center() -> CGPoint {
