@@ -128,8 +128,12 @@ extension CALayer {
 		shadowPath = nil
 	}
 	
-	/// CALayer用のアニメーションブロック
-	class func animate(enabled: Bool, duration: TimeInterval? = nil, animations: () -> Void, completionHandler: (() -> Void)? = nil) {
+	/// CALayer用のアニメーションブロック。
+	/// 既定ではモーション軽減設定を尊重し、有効時はアニメーションを無効化する。
+	/// モーション軽減時も動かしたい場合は `respectsReduceMotion: false` を指定する。
+	class func animate(enabled: Bool, duration: TimeInterval? = nil, respectsReduceMotion: Bool = true, animations: () -> Void, completionHandler: (() -> Void)? = nil) {
+		let enabled = enabled && !(respectsReduceMotion && Accessibility.isMotionReduced)
+
 		CATransaction.begin()
 		CATransaction.setDisableActions(!enabled)
 		CATransaction.setCompletionBlock(completionHandler)
