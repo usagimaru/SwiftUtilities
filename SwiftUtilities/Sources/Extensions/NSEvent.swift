@@ -24,6 +24,21 @@ extension NSEvent {
 		keyCode == .space
 	}
 	
+	/// Return key
+	var isReturn: Bool {
+		specialKey == .carriageReturn
+	}
+	
+	/// Enter key
+	var isEnter: Bool {
+		specialKey == .enter
+	}
+	
+	/// Return family
+	var isReturnFamily: Bool {
+		isReturn || isEnter
+	}
+	
 	/// Escape key
 	var isEscape: Bool {
 		keyCode == .escape
