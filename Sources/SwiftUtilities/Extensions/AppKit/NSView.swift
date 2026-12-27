@@ -1,0 +1,225 @@
+//
+//  NSView.swift
+//
+//  Copyright © 2018 usagimaru. All rights reserved.
+//
+
+import Cocoa
+
+// MARK: - Geometry
+
+@objc public extension NSView {
+	var origin: NSPoint {
+		get {
+			frame.origin
+		}
+		set {
+			var r = frame
+			r.origin = newValue
+			frame = r
+		}
+	}
+
+	var x: CGFloat {
+		get {
+			frame.origin.x
+		}
+		set {
+			var r = frame
+			r.origin.x = newValue
+			frame = r
+		}
+	}
+
+	var y: CGFloat {
+		get {
+			frame.origin.y
+		}
+		set {
+			var r = frame
+			r.origin.y = newValue
+			frame = r
+		}
+	}
+
+	var size: NSSize {
+		get {
+			frame.size
+		}
+		set {
+			var r = frame
+			r.size = newValue
+			frame = r
+		}
+	}
+
+	var width: CGFloat {
+		get {
+			frame.size.width
+		}
+		set {
+			var r = frame
+			r.size.width = newValue
+			frame = r
+		}
+	}
+
+	var height: CGFloat {
+		get {
+			frame.size.height
+		}
+		set {
+			var r = frame
+			r.size.height = newValue
+			frame = r
+		}
+	}
+
+	var position: CGPoint {
+		get {
+			let pos = CGPoint(x: frame.midX, y: frame.midY)
+			return pos
+		}
+		set {
+			origin = CGPoint(x: newValue.x - width / 2,
+			                 y: newValue.y - height / 2)
+		}
+	}
+	
+}
+
+public extension NSView {
+	
+	func mouseLocationInView() -> NSPoint? {
+		guard let window else { return nil }
+		
+		let mouseLocationInWindow = window.mouseLocationOutsideOfEventStream //window.convertPoint(fromScreen: NSEvent.mouseLocation)
+		let mouseLocationInView = convert(mouseLocationInWindow, from: nil)
+		return mouseLocationInView
+	}
+	
+	func isMousePoint(_ point: NSPoint, fromView: NSView?, in rect: NSRect) -> Bool {
+		if fromView == self {
+			return isMousePoint(point, in: rect)
+		}
+		return isMousePoint(convert(point, from: fromView), in: rect)
+	}
+	
+}
+
+
+// MARK: - Hierarchical
+
+@objc public extension NSView {
+	
+	var isFirstResponder: Bool {
+		window?.firstResponder == self
+	}
+	
+	func makeFirstResponder() {
+		window?.makeFirstResponder(self)
+	}
+	
+
+	func allSubviews() -> [NSView] {
+		var allSubviews = [self]
+		for view in subviews {
+			allSubviews.append(contentsOf: view.allSubviews())
+		}
+		return allSubviews
+	}
+
+	/// ヒエラルキーの先祖に parentViewClass がいればそれを返す
+	@nonobjc func superview<T: NSView>(whichIs parentViewClass: T.Type) -> T? {
+		func check(_ theView: NSView?) -> NSView? {
+			if let superview = theView?.superview {
+				if superview.isKind(of: parentViewClass) {
+					return superview
+				}
+				return check(superview)
+			}
+			return nil
+		}
+
+		return check(self) as? T
+	}
+
+	func insertSubview(_ view: NSView, atIndex: Int) {
+		let subviews = subviews
+
+		if atIndex < subviews.count {
+			let theView = subviews[atIndex]
+			addSubview(view, positioned: .below, relativeTo: theView)
+		} else {
+			addSubview(view)
+		}
+	}
+
+	/// targetView の子ビューに含まれるかを返す
+	func isChildOf(targetView: NSView) -> Bool {
+		if let superview = superview {
+			if superview == targetView {
+				return true
+			} else {
+				return superview.isChildOf(targetView: targetView)
+			}
+		}
+
+		return false
+	}
+
+	/// targetClass にマッチする親ビューを探して返す
+	func searchParent(targetClass: AnyClass) -> NSView? {
+		if let superview = superview {
+			if type(of: superview) == targetClass {
+				return self.superview
+			} else {
+				return superview.searchParent(targetClass: targetClass)
+			}
+		}
+
+		return nil
+	}
+}
+
+
+// MARK: - Appearance
+
+@objc public extension NSView {
+	
+	@IBInspectable var toolTipLocalizable: String {
+		get {
+			self.toolTip ?? ""
+		}
+		set {
+			toolTip = NSLocalizedString(newValue, comment: newValue)
+		}
+	}
+
+	var isViewDarkMode: Bool {
+		effectiveAppearance.name == .darkAqua
+	}
+	
+	var windowBackingScaleFactor: CGFloat {
+		// `backingScaleFactor` だとなぜか magnification が反映されてしまうので、プロパティ名にはその名前を避ける
+		window?.backingScaleFactor ?? 1.0
+	}
+	
+	func setBorder(_ color: NSColor?, width: CGFloat = 1) {
+		wantsLayer = true
+		layer?.borderWidth = width
+		layer?.borderColor = color?.cgColor
+	}
+	
+	func setShadow(color: NSColor,
+				   blurRadius: CGFloat,
+				   offsetX: CGFloat = 0,
+				   offsetY: CGFloat = 0) {
+		let shadow = NSShadow()
+		shadow.shadowColor = color
+		shadow.shadowOffset = NSSize(width: offsetX, height: offsetY)
+		shadow.shadowBlurRadius = blurRadius
+		self.shadow = shadow
+	}
+	
+}
