@@ -129,7 +129,7 @@ open class LayeredView: NSView {
 	open override func viewDidChangeEffectiveAppearance() {
 		super.viewDidChangeEffectiveAppearance()
 		applyBackgroundColor()
-		NSAppearance.perform {
+		NSAppearance.perform(for: self) {
 			needsDisplay = true
 		}
 	}
@@ -163,7 +163,7 @@ open class LayeredView: NSView {
 
 	private func applyBackgroundColor() {
 		// CGColor is fixed at conversion, so convert it with the view's appearance each time the appearance changes
-		effectiveAppearance.performAsCurrentDrawingAppearance {
+		NSAppearance.perform(for: self) {
 			backgroundLayer.backgroundColor = backgroundColor?.cgColor
 		}
 	}
