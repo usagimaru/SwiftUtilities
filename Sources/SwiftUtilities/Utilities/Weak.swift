@@ -6,7 +6,7 @@
 
 import Foundation
 
-/// 弱参照化するためのコンテナ
+/// Container that holds an object weakly
 public struct Weak<Object>: Hashable where Object: AnyObject, Object: Hashable {
 	
 	public weak var object: Object?

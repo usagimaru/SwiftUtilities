@@ -24,12 +24,12 @@ public extension CGEvent {
 		CGKeyCode(getIntegerValueField(.keyboardEventKeycode))
 	}
 	
-	/// キーイベントに対応するUnicode文字列を返す
+	/// Returns the Unicode string for the key event
 	var keyCharacter: String? {
 		var buffer = [UniChar](repeating: 0, count: 4)
 		var length = 0
 		
-		// デッドキーの合成失敗時（例: 仏語キーボードで `^` + `z` → `^z`）に複数文字が返される場合があるため、バッファを4文字分確保している。
+		// Multiple characters may be returned when dead key composition fails (e.g. `^` + `z` → `^z` on a French keyboard), so the buffer holds 4 characters.
 		keyboardGetUnicodeString(maxStringLength: 4,
 								 actualStringLength: &length,
 								 unicodeString: &buffer)

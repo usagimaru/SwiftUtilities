@@ -8,18 +8,19 @@
 import AppKit
 
 public extension Notification.Name {
-	static let scrollViewDidScroll = Self("scrollViewDidScroll")
+	// "ModuleName.ScrollView" → "ModuleName"
+	static let scrollViewDidScroll = Self("\(String(reflecting: ScrollView.self).prefix { $0 != "." }).scrollViewDidScroll")
 }
 
 public protocol ScrollViewEventDelegate: AnyObject {
 	
-	/// スクロール座標が変化した際に呼ばれる
+	/// Called when the scroll position changes
 	func scrollView(_ scrollView: ScrollView, didScroll newOffset: NSPoint)
 	
 }
 
 
-/// delegate, closure, notification, subclassing 4通りでスクロールを検知
+/// Detects scrolling in 4 ways: delegate, closure, notification, subclassing
 open class ScrollView: NSScrollView {
 	
 	public struct EventKeys {
@@ -33,27 +34,39 @@ open class ScrollView: NSScrollView {
 		self.contentView.bounds.origin
 	}
 	
+	/// Whether to post `scrollViewDidScroll` on each scroll. Disabled by default, so set true to receive the notification.
+	open var postsScrollNotifications: Bool = false
+
+	open override var contentView: NSClipView {
+		didSet {
+			observeContentView()
+		}
+	}
+
 	private var observation = Notify()
+	private var contentViewObserverID: Notify.ObserverID?
 	
 	
 	// MARK: -
 	
 	public override init(frame frameRect: NSRect) {
 		super.init(frame: frameRect)
-		_prepareEventReceivers()
+		observeContentView()
 	}
 	
 	public required init?(coder: NSCoder) {
 		super.init(coder: coder)
-		_prepareEventReceivers()
+		observeContentView()
 	}
 	
-	private func _prepareEventReceivers() {
-		// NSView.boundsDidChangeNotification に必要
-		postsBoundsChangedNotifications = true
+	private func observeContentView() {
+		// The observer is bound to a specific content view, so re-register it when the content view is replaced
+		if let contentViewObserverID {
+			observation.removeObserver(with: contentViewObserverID)
+		}
 		
-		// bounds（座標）が変化＝スクロールが生じた場合に反応
-		observation.receive(NSView.boundsDidChangeNotification, sender: contentView) { [weak self] notification in
+		// Responds when bounds change, i.e. when scrolling occurs
+		contentViewObserverID = observation.receive(NSView.boundsDidChangeNotification, sender: contentView) { [weak self] notification in
 			guard let self else { return }
 			
 			let newOrigin = self.scrollOffset
@@ -62,21 +75,23 @@ open class ScrollView: NSScrollView {
 			self.scrollHandler?(newOrigin, self)
 			self.eventDelegate?.scrollView(self, didScroll: newOrigin)
 			
-			Notify.post(.scrollViewDidScroll, sender: self, userInfo: [
-				EventKeys.scrollView : self,
-				EventKeys.newOrigin : newOrigin
-			])
+			if self.postsScrollNotifications {
+				Notify.post(.scrollViewDidScroll, sender: self, userInfo: [
+					EventKeys.scrollView : self,
+					EventKeys.newOrigin : newOrigin
+				])
+			}
 		}
 	}
 	
-	/// スクロール座標が変化した際に呼ばれる
+	/// Called when the scroll position changes
 	open func didScroll(_ newOrigin: NSPoint) {
-		// サブクラスで実装可
+		// Can be implemented in subclasses
 	}
 	
 	private var scrollHandler: ((_ newOrigin: NSPoint, _ scrollView: ScrollView) -> Void)?
 	
-	/// スクロール座標が変化した際に呼ばれる
+	/// Called when the scroll position changes
 	public func setScrollHandler(_ handler: @escaping (_ newOrigin: NSPoint, _ scrollView: ScrollView) -> Void) {
 		scrollHandler = handler
 	}

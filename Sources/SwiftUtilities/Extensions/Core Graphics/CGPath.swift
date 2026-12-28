@@ -38,10 +38,10 @@ public extension CGMutablePath {
 public extension CGAffineTransform {
 	
 	static func rotation(_ radian: CGFloat, centerPoint p: CGPoint) -> CGAffineTransform {
-		// 原点 P を中心に回転を適用するには、
-		// 1. P に translate
-		// 2. rotation を適用
-		// 3. -P に translate
+		// To rotate around the origin P:
+		// 1. Translate to P
+		// 2. Apply the rotation
+		// 3. Translate to -P
 		// https://stackoverflow.com/questions/13738364/rotate-cgpath-without-changing-its-position
 		
 		var transform = CGAffineTransformIdentity

@@ -28,7 +28,7 @@ public protocol MouseTrackable: NSView {
 
 public extension MouseTrackable {
 
-	/// NSTrackingAreaをセットアップ
+	/// Sets up NSTrackingArea
 	func setupMouseTrackingArea(_ rect: NSRect = .zero,
 								options: NSTrackingArea.Options = [
 									.activeAlways,
@@ -41,13 +41,13 @@ public extension MouseTrackable {
 		removeMouseTrackingArea()
 
 		/*
-		 - activeAlways: 常に検知
-		 - activeInKeyWindow: 関連付けられたビューがキーウインドウ内にある場合
-		 - mouseEnteredAndExited: mouseEntered, mouseExited を要求
-		 - mouseMoved: mouseMoved を要求
-		 - assumeInside: マウスカーソルが最初にトラッキング領域を離れた際に最初のメッセージを通知するよう要求
-		 - inVisibleRect: トラッキング領域をビューの矩形サイズに一致させる
-		 - enabledDuringMouseDrag: トラッキング領域に出入りするようにドラッグすると mouseEntered mouseExited が呼ばれるように要求
+		 - activeAlways: Always tracks
+		 - activeInKeyWindow: Tracks when the associated view is in the key window
+		 - mouseEnteredAndExited: Requests mouseEntered, mouseExited
+		 - mouseMoved: Requests mouseMoved
+		 - assumeInside: Requests the first message when the mouse cursor first leaves the tracking area
+		 - inVisibleRect: Matches the tracking area to the view's visible rect
+		 - enabledDuringMouseDrag: Requests mouseEntered, mouseExited when dragging into and out of the tracking area
 		 */
 		let trackingArea = NSTrackingArea(rect: rect,
 										  options: options,
@@ -57,7 +57,7 @@ public extension MouseTrackable {
 		mouseTrackingArea = trackingArea
 	}
 
-	/// NSTrackingAreaを除去
+	/// Removes NSTrackingArea
 	func removeMouseTrackingArea() {
 		if let mouseTrackingArea {
 			removeTrackingArea(mouseTrackingArea)

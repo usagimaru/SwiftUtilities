@@ -31,7 +31,7 @@ public extension NSImage {
 		cgImage(forProposedRect: nil, context: nil, hints: nil)
 	}
 	
-	/// SF Symbols から作った NSImage にリサイズをかける
+	/// Resizes an NSImage made from SF Symbols
 	func resizeSymbolImage(_ newSize: NSSize) -> NSImage? {
 		var imageRect = NSRect(x: 0, y: 0, width: newSize.width, height: newSize.height)
 		let cgImage = cgImage(forProposedRect: &imageRect,
@@ -43,7 +43,7 @@ public extension NSImage {
 		return nil
 	}
 	
-	/// SF Symbols から作った NSImage にリサイズをかける
+	/// Resizes an NSImage made from SF Symbols
 	func resizeSymbolImage(_ newSize: CGFloat) -> NSImage? {
 		let longSide = max(self.size.width, self.size.height)
 		let scale = newSize / longSide

@@ -205,7 +205,7 @@ public extension NSFontDescriptor {
 		}
 		
 		public static func SFPro_verticallyCenteredColon(_ isOn: Bool) -> Self {
-			// SFProの"Vertically centered colon"の有効化は Type: 35, Selector: 6 なので、それと値が一致するのは以下と思われる
+			// SF Pro enables "Vertically centered colon" with Type: 35, Selector: 6, so the matching constants are probably the following
 			let selector = isOn ? kStylisticAltThreeOnSelector : kStylisticAltThreeOffSelector
 			return .init(type: kStylisticAlternativesType, selector: selector)
 		}
@@ -301,8 +301,8 @@ public extension NSFontDescriptor {
 	
 	// MARK: -
 	
-	/// ローカライズされたフォント属性を取得する。
-	/// languageにはローカライズに使用された言語が返される（Out引数）。
+	/// Returns the localized font attribute.
+	/// language receives the language used for localization (out parameter).
 	func localizedAttributes(language: inout String?) -> LocalizedAttributeArray {
 		var languageRef: Unmanaged<CFString>?
 		let result = CTFontDescriptorCopyLocalizedAttribute(self, kCTFontFeaturesAttribute, &languageRef)
@@ -379,7 +379,7 @@ public extension NSFontDescriptor {
 			
 			print("---------------------------")
 			
-			// kCTFontFeatureSelectorSettingKey の用途が不明
+			// The purpose of kCTFontFeatureSelectorSettingKey is unknown
 			// https://developer.apple.com/documentation/coretext/kctfontfeatureselectorsettingkey
 		}
 	}

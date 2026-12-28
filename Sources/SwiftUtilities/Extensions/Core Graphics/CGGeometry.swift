@@ -100,14 +100,17 @@ public extension CGPoint {
 	}
 	
 	func distance(to location: CGPoint) -> CGFloat {
-		sqrt(pow(location.x - x, 2) + pow(location.y - y, 2))
+		// Equivalent to `sqrt(pow(location.x - x, 2) + pow(location.y - y, 2))`.
+		// Squaring very large or small values overflows or underflows, so use hypot, which avoids the intermediate squares.
+		hypot(location.x - x, location.y - y)
 	}
 	
-	func radian(to location: CGPoint) -> CGFloat {
+	/// Returns the angle to the location in radians
+	func angle(to location: CGPoint) -> CGFloat {
 		atan2(location.y - y, location.x - x)
 	}
 	
-	/// Y座標系を反転（例: Cocoa座標 ↔ 上方向原点座標）
+	/// Flips the Y coordinate system (e.g. Cocoa coordinates ↔ top-left origin coordinates)
 	func flippedVertically(containerHeight: CGFloat) -> CGPoint {
 		CGPoint(x: x, y: containerHeight - y)
 	}
@@ -181,7 +184,7 @@ public extension CGSize {
 	}
 	
 	@discardableResult
-	mutating func abs() -> CGSize {
+	mutating func absolute() -> CGSize {
 		width = Swift.abs(width)
 		height = Swift.abs(height)
 		return self
@@ -223,9 +226,9 @@ public extension CGSize {
 		return s.floor()
 	}
 	
-	func absValue() -> CGSize {
+	func absoluted() -> CGSize {
 		var s = self
-		return s.abs()
+		return s.absolute()
 	}
 	
 	func added(width: CGFloat, height: CGFloat) -> CGSize {
@@ -244,20 +247,24 @@ public extension CGSize {
 	}
 	
 	@discardableResult
-	mutating func insetBy(_ dx: CGFloat, _ dy: CGFloat) -> CGSize {
-		add(width: dx, height: dy)
+	mutating func inset(_ dx: CGFloat, _ dy: CGFloat) -> CGSize {
+		add(width: -dx * 2, height: -dy * 2)
+	}
+
+	func insetBy(dx: CGFloat, dy: CGFloat) -> CGSize {
+		var s = self
+		return s.inset(dx, dy)
 	}
 	
-	@discardableResult
-	mutating func half() -> CGSize {
-		multiply(0.5)
+	func halved() -> CGSize {
+		multiplied(0.5)
 	}
 	
-	func smallerSide() -> CGFloat {
+	var smallerSide: CGFloat {
 		min(width, height)
 	}
 	
-	func largerSide() -> CGFloat {
+	var largerSide: CGFloat {
 		max(width, height)
 	}
 }
@@ -339,22 +346,28 @@ public extension CGRect {
 	
 	@discardableResult
 	mutating func round() -> CGRect {
-		origin.round()
-		size.round()
-		return self
+		alignEdges { Darwin.round($0) }
 	}
 	
 	@discardableResult
 	mutating func ceil() -> CGRect {
-		origin.ceil()
-		size.ceil()
-		return self
+		alignEdges { Darwin.ceil($0) }
 	}
 
 	@discardableResult
 	mutating func floor() -> CGRect {
-		origin.floor()
-		size.floor()
+		alignEdges { Darwin.floor($0) }
+	}
+
+	/// Rounds each edge so that the far edges do not drift
+	private mutating func alignEdges(_ align: (CGFloat) -> CGFloat) -> CGRect {
+		guard !isNull, !isInfinite else { return self }
+
+		let minX = align(origin.x)
+		let minY = align(origin.y)
+		let maxX = align(origin.x + size.width)
+		let maxY = align(origin.y + size.height)
+		self = CGRect(x: minX, y: minY, width: maxX - minX, height: maxY - minY)
 		return self
 	}
 	
@@ -373,11 +386,11 @@ public extension CGRect {
 		return r.floor()
 	}
 	
-	func center() -> CGPoint {
+	var center: CGPoint {
 		CGPoint(x: midX, y: midY)
 	}
 	
-	func edges() -> CGRectEdges {
+	var edges: CGRectEdges {
 		CGRectEdges(rect: self)
 	}
 	
@@ -389,7 +402,7 @@ public extension CGRect {
 		offsetBy(dx: d, dy: d)
 	}
 	
-	/// Y座標系を反転（例: Cocoa座標 ↔ 上方向原点座標）
+	/// Flips the Y coordinate system (e.g. Cocoa coordinates ↔ top-left origin coordinates)
 	func flippedVertically(containerHeight: CGFloat) -> Self {
 		CGRect(x: origin.x,
 			   y: containerHeight - origin.y - height,
@@ -398,51 +411,59 @@ public extension CGRect {
 	}
 }
 
-public struct CGRectEdges {
-	public var top: CGFloat
-	public var left: CGFloat
-	public var bottom: CGFloat
-	public var right: CGFloat
+public struct CGRectEdges: Sendable, Hashable {
+	public var minX: CGFloat
+	public var minY: CGFloat
+	public var maxX: CGFloat
+	public var maxY: CGFloat
 	
-	public init(top: CGFloat, left: CGFloat, bottom: CGFloat, right: CGFloat) {
-		self.top = top
-		self.left = left
-		self.bottom = bottom
-		self.right = right
+	public init(minX: CGFloat, minY: CGFloat, maxX: CGFloat, maxY: CGFloat) {
+		self.minX = minX
+		self.minY = minY
+		self.maxX = maxX
+		self.maxY = maxY
 	}
 	
 	public init(rect: CGRect) {
-		top = rect.minY
-		left = rect.minX
-		bottom = rect.maxY
-		right = rect.maxX
+		minX = rect.minX
+		minY = rect.minY
+		maxX = rect.maxX
+		maxY = rect.maxY
 	}
 	
 	public func rect() -> CGRect {
-		CGRect(x: left,
-			   y: top,
-			   width: right - left,
-			   height: bottom - top)
+		CGRect(x: minX,
+			   y: minY,
+			   width: maxX - minX,
+			   height: maxY - minY)
 	}
 }
 
-public struct CGRectNullableEdges {
-	public var top: CGFloat?
-	public var left: CGFloat?
-	public var bottom: CGFloat?
-	public var right: CGFloat?
+public struct CGRectNullableEdges: Sendable, Hashable {
+	public var minX: CGFloat?
+	public var minY: CGFloat?
+	public var maxX: CGFloat?
+	public var maxY: CGFloat?
 	
-	public init(top: CGFloat?, left: CGFloat?, bottom: CGFloat?, right: CGFloat?) {
-		self.top = top
-		self.left = left
-		self.bottom = bottom
-		self.right = right
+	public init(minX: CGFloat?, minY: CGFloat?, maxX: CGFloat?, maxY: CGFloat?) {
+		self.minX = minX
+		self.minY = minY
+		self.maxX = maxX
+		self.maxY = maxY
 	}
 	
 	public init(rect: CGRect) {
-		top = rect.minY
-		left = rect.minX
-		bottom = rect.maxY
-		right = rect.maxX
+		minX = rect.minX
+		minY = rect.minY
+		maxX = rect.maxX
+		maxY = rect.maxY
+	}
+}
+
+public extension CGFloat {
+	/// Rounds to the pixel boundary for the scale
+	func pixelAligned(scale: CGFloat) -> CGFloat {
+		guard scale > 0 else { return self }
+		return (self * scale).rounded() / scale
 	}
 }

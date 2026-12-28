@@ -8,7 +8,7 @@ import Cocoa
 
 public extension NSWorkspace {
 	
-	/// ツールバーボタンに輪郭を表示するアクセシビリティオプションの状態を取得
+	/// Returns the state of the accessibility option that shows toolbar button shapes
 	var accessibilityDisplayShouldShowToolbarButtonShapes_: Bool {
 		// Get the current flag
 		// The property of NSSWorkspaceAccessibilityDisplay "accessoryDisplayShouldShowToolbarButtonShapes" is private on macOS 13.

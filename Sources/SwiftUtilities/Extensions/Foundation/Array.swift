@@ -8,7 +8,7 @@ import Foundation
 
 public extension Array where Element: Hashable {
 	
-	/// 重複を除外
+	/// Removes duplicates
 	var uniques: Array {
 		var buffer = Array()
 		var added = Set<Element>()
@@ -25,7 +25,7 @@ public extension Array where Element: Hashable {
 		self = self.uniques
 	}
 
-	/// 指定オブジェクトを削除
+	/// Removes the specified object
 	mutating func remove(_ object: Element) {
 		removeAll(where: { $0 == object })
 	}

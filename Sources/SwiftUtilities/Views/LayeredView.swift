@@ -8,7 +8,7 @@
 import Cocoa
 
 public protocol LayerWithContainerView: CALayer {
-	/// コンテナビュー
+	/// Container view. The view holds this layer, so implement this as a weak reference.
 	var view: NSView? { get set }
 }
 
@@ -19,6 +19,11 @@ open class LayeredView: NSView {
 	}
 	
 	public enum Notification: String, NotificationTypeDeclaration {
+		// Include the module name to avoid name collisions with other modules
+		public static func prefix() -> String {
+			String(reflecting: Self.self)
+		}
+
 		case willMoveToWindow
 		case didMoveToWindow
 		case willRemoveFromWindow
@@ -28,22 +33,32 @@ open class LayeredView: NSView {
 		case willRemoveFromSuperview
 	}
 	
-	/// self.layerが未生成の間のフォールバック
+	/// Fallback while self.layer is not yet created
 	private let _fallbackLayer = CALayer()
 
-	/// ビューのバッキングレイヤー。self.layerが確定前でも常に非Optionalでアクセスできる。
+	/// Backing layer of the view. Always accessible as non-optional, even before self.layer is set.
 	open var mainLayer: CALayer {
 		return layer ?? _fallbackLayer
 	}
 	public private(set) var backgroundLayer = CALayer()
+
+	/// Background color that follows appearance changes.
+	/// A color set directly on the background layer may be overwritten with this value when the appearance changes.
+	open var backgroundColor: NSColor? {
+		didSet {
+			applyBackgroundColor()
+		}
+	}
 	
 	open var customFlippingFlag: Bool = false
 	open override var isFlipped: Bool {
 		customFlippingFlag
 	}
 	
-	internal var notificationObs = Notify()
 	public private(set) var setupFlag: Bool = false
+
+	/// Whether to post notifications when the view moves to a superview or window. Disabled by default, so set true to receive the notifications.
+	open var postsHierarchyNotifications: Bool = false
 	
 	
 	// MARK: -
@@ -59,35 +74,44 @@ open class LayeredView: NSView {
 	}
 	
 	open override func viewWillMove(toSuperview newSuperview: NSView?) {
+		super.viewWillMove(toSuperview: newSuperview)
 		if let newSuperview {
 			willShow()
-			Notify.post(Notification.willMoveToSuperview, sender: self, userInfo: [
+			post(Notification.willMoveToSuperview, userInfo: [
 				"newSuperview" : newSuperview
 			])
 		}
 		else {
 			willRemove()
-			Notify.post(Notification.willRemoveFromSuperview, sender: self)
+			post(Notification.willRemoveFromSuperview)
 		}
 	}
 
 	open override func viewDidMoveToSuperview() {
-		Notify.post(Notification.didMoveToSuperview, sender: self)
+		super.viewDidMoveToSuperview()
+		post(Notification.didMoveToSuperview)
 	}
 
 	open override func viewWillMove(toWindow newWindow: NSWindow?) {
+		super.viewWillMove(toWindow: newWindow)
 		if let newWindow {
-			Notify.post(Notification.willMoveToWindow, sender: self, userInfo: [
+			post(Notification.willMoveToWindow, userInfo: [
 				"newWindow" : newWindow
 			])
 		}
 		else {
-			Notify.post(Notification.willRemoveFromWindow, sender: self)
+			post(Notification.willRemoveFromWindow)
 		}
 	}
 
 	open override func viewDidMoveToWindow() {
-		Notify.post(Notification.didMoveToWindow, sender: self)
+		super.viewDidMoveToWindow()
+		post(Notification.didMoveToWindow)
+	}
+
+	private func post(_ notification: Notification, userInfo: [AnyHashable : Any]? = nil) {
+		guard postsHierarchyNotifications else { return }
+		Notify.post(notification, sender: self, userInfo: userInfo)
 	}
 	
 	open func willShow() {}
@@ -104,6 +128,7 @@ open class LayeredView: NSView {
 	
 	open override func viewDidChangeEffectiveAppearance() {
 		super.viewDidChangeEffectiveAppearance()
+		applyBackgroundColor()
 		NSAppearance.perform {
 			needsDisplay = true
 		}
@@ -132,16 +157,23 @@ open class LayeredView: NSView {
 	
 	@discardableResult
 	open func backgroundColor(_ color: NSColor) -> Self {
-		backgroundLayer.backgroundColor = color.cgColor
+		backgroundColor = color
 		return self
 	}
+
+	private func applyBackgroundColor() {
+		// CGColor is fixed at conversion, so convert it with the view's appearance each time the appearance changes
+		effectiveAppearance.performAsCurrentDrawingAppearance {
+			backgroundLayer.backgroundColor = backgroundColor?.cgColor
+		}
+	}
 	
-	/// CALayerのアニメーションを無効化
+	/// Disables CALayer animations
 	open func preventLayerAnimations(_ animationHandler: () -> Void) {
 		CALayer.disableAnimations(animationHandler)
 	}
 	
-	/// CALayerのアニメーションを無効化
+	/// Disables CALayer animations
 	open func preventLayerAnimations(_ animationHandler: () -> Void, completionHandler: @escaping (() -> Void)) {
 		CALayer.disableAnimations(animationHandler, completionHandler: completionHandler)
 	}

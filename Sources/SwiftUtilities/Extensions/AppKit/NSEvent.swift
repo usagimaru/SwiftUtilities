@@ -193,7 +193,22 @@ public extension NSEvent {
 						 isARepeat: isARepeat,
 						 keyCode: keyCode)
 	}
-	
+
+
+	// MARK: - Menu Key Equivalent
+
+	/// ←
+	static let leftArrowKeyEquivalent = String(SpecialKey.leftArrow.unicodeScalar)
+
+	/// →
+	static let rightArrowKeyEquivalent = String(SpecialKey.rightArrow.unicodeScalar)
+
+	/// ↑
+	static let upArrowKeyEquivalent = String(SpecialKey.upArrow.unicodeScalar)
+
+	/// ↓
+	static let downArrowKeyEquivalent = String(SpecialKey.downArrow.unicodeScalar)
+
 }
 
 public extension NSEvent.ModifierFlags {
@@ -205,21 +220,21 @@ public extension NSEvent.ModifierFlags {
 		intersection(.deviceIndependentFlagsMask)
 	}
 	
-	/// 付随するデバイス固有フラグを除外。
-	/// デバイス固有フラグとは、デバイス固有の情報——例えば左Shiftか右Shiftか、どのキーボードデバイスかなど——を含みます。
-	/// 純粋に修飾キーの意味だけを取るならデバイス固有フラグを除外します。
+	/// Removes the accompanying device-dependent flags.
+	/// Device-dependent flags contain device-specific information, such as left or right Shift, or which keyboard device.
+	/// Remove them to get only the meaning of the modifier keys.
 	func plain() -> NSEvent.ModifierFlags {
 		self.subtracting([.capsLock])
 			.deviceIndependence()
 			.reduceNavigationKeySpecificFlags()
 	}
 	
-	/// ナビゲーション系キー (Arrow, Home, End, PageUp, PageDown, Help, Forward Delete) に付随するフラグを除外
+	/// Removes the flags accompanying navigation keys (Arrow, Home, End, PageUp, PageDown, Help, Forward Delete)
 	func reduceNavigationKeySpecificFlags() -> NSEvent.ModifierFlags {
 		self.subtracting([.numericPad, .function])
 	}
 	
-	/// 数字パッドキーに付随するフラグを除外
+	/// Removes the flag accompanying numeric pad keys
 	func reduceNumberPadFlag() -> NSEvent.ModifierFlags {
 		self.subtracting([.numericPad])
 	}

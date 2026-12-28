@@ -13,7 +13,7 @@ public extension NSAppearance {
 		NSApp.effectiveAppearance.name == .darkAqua
 	}
 	
-	/// 外観を再適用
+	/// Reapplies the appearance
 	static func perform(_ closure: () -> Void) {
 		if #available(macOS 11.0, *) {
 			NSAppearance.currentDrawing().performAsCurrentDrawingAppearance(closure)
@@ -30,12 +30,12 @@ public extension NSAppearance {
 		}
 	}
 	
-	/// 外観を AppearanceSetting で設定
+	/// Sets the appearance with AppearanceSetting
 	static func updateAppearance(_ newAppearanceSetting: AppearanceSetting) {
 		NSApp.appearance = newAppearanceSetting.appearance()
 	}
 	
-	/// 外観を AppearanceSetting の rawValue で設定
+	/// Sets the appearance with the rawValue of AppearanceSetting
 	static func updateAppearance(_ rawAppearanceSettingString: String) {
 		if let v = AppearanceSetting(rawValue: rawAppearanceSettingString) {
 			NSApp.appearance = v.appearance()
@@ -45,7 +45,7 @@ public extension NSAppearance {
 }
 
 public extension Notification.Name {
-	/// アピアランス変更を通知
+	/// Notifies an appearance change
 	static let applicationAppearanceChanged = Notification.Name("applicationAppearanceChanged")
 }
 

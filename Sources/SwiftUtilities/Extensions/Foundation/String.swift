@@ -7,28 +7,48 @@
 import Cocoa
 
 public extension String {
+	
 	func size(with font: NSFont) -> CGSize {
 		(self as NSString).size(withAttributes: [.font: font])
 	}
 	
+	/// A bridged NSString is Unicode-normalized on every comparison and hashing, so convert it to a native Swift string (for performance)
+	nonisolated var nativeString: String {
+		var string = self
+		string.makeContiguousUTF8()
+		return string
+	}
+
+	/// Collapses consecutive whitespace and joins multiple lines into a single line
+	func singleLineText(separator: String = " – ") -> String {
+		components(separatedBy: .newlines)
+			.map { line in
+				line.components(separatedBy: .whitespaces)
+					.filter { !$0.isEmpty }
+					.joined(separator: " ")
+			}
+			.filter { !$0.isEmpty }
+			.joined(separator: separator)
+	}
+
 	/// substringing in NSString and NSRange
 	func substring(with range: NSRange) -> String {
 		(self as NSString).substring(with: range)
 	}
 	
-	/// 連番名を作る
+	/// Makes a sequentially numbered name
 	/// - Parameters:
-	///   - baseName: 元になる文字列
-	///   - existingNames: 既存名の一覧
-	///   - strippingSuffix: trueの場合、baseNameが既に番号付き（例: "Doc 2"）ならsuffixを剥がして元の系列から探す
-	/// - Returns: 連番の接尾辞を付与した名前
+	///   - baseName: Base string
+	///   - existingNames: Existing names
+	///   - strippingSuffix: If true and baseName is already numbered (e.g. "Doc 2"), strips the suffix and searches from the original series
+	/// - Returns: Name with a sequential number suffix
 	static func sequencedName(with baseName: String,
 							  existingNames: [String],
 							  strippingSuffix: Bool = false) -> String
 	{
 		let resolvedBase: String
 		if strippingSuffix {
-			// 末尾の「 数字」を剥がす（例: "Doc 2" → "Doc"）
+			// Strips the trailing " number" (e.g. "Doc 2" → "Doc")
 			if let range = baseName.range(of: #" \d+$"#, options: .regularExpression) {
 				resolvedBase = String(baseName[..<range.lowerBound])
 			}

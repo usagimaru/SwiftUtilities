@@ -110,7 +110,7 @@ public extension CALayer {
 			shadowPath = path
 		}
 		else {
-			// アピアランス更新時に影がうまく反映されないことがあるようなので、実行を遅らせてみる
+			// Shadows may not be applied correctly when the appearance changes, so delay the execution
 			DispatchQueue.main.async { [weak self] in
 				self?.shadowOffset = CGSize(width: offsetX, height: offsetY)
 				self?.shadowRadius = radius
@@ -129,9 +129,9 @@ public extension CALayer {
 		shadowPath = nil
 	}
 	
-	/// CALayer用のアニメーションブロック。
-	/// 既定ではモーション軽減設定を尊重し、有効時はアニメーションを無効化する。
-	/// モーション軽減時も動かしたい場合は `respectsReduceMotion: false` を指定する。
+	/// Animation block for CALayer.
+	/// By default, respects the Reduce Motion setting and disables animations when it is enabled.
+	/// To animate even when Reduce Motion is enabled, specify `respectsReduceMotion: false`.
 	class func animate(enabled: Bool, duration: TimeInterval? = nil, respectsReduceMotion: Bool = true, animations: () -> Void, completionHandler: (() -> Void)? = nil) {
 		let enabled = enabled && !(respectsReduceMotion && Accessibility.isMotionReduced)
 
@@ -150,17 +150,17 @@ public extension CALayer {
 		CATransaction.commit()
 	}
 	
-	/// アニメーション無効化ブロック
+	/// Block with animations disabled
 	class func disableAnimations(_ animationHandler: () -> Void, completionHandler: (() -> Void)? = nil) {
 		animate(enabled: false, animations: animationHandler, completionHandler: completionHandler)
 	}
 	
-	/// アニメーション無効化ブロック
+	/// Block with animations disabled
 	func disableAnimations(_ animationHandler: () -> Void) {
 		Self.animate(enabled: false, animations: animationHandler, completionHandler: nil)
 	}
 	
-	/// 一部の暗黙的アニメーションを無効化
+	/// Disables some implicit animations
 	func disableSpecificImplicitAnimations() {
 		let actions = [
 			"anchorPoint": NSNull(),
@@ -170,8 +170,8 @@ public extension CALayer {
 			"sublayers": NSNull(),
 			"position": NSNull(),
 			"transform": NSNull(),
-			"onOrderIn": NSNull(),
-			"onOrderout": NSNull(),
+			kCAOnOrderIn: NSNull(),
+			kCAOnOrderOut: NSNull(),
 			"contentsScale": NSNull(),
 			"rasterizationScale": NSNull(),
 			// "transition" : NSNull(),
@@ -180,7 +180,7 @@ public extension CALayer {
 		self.actions = actions
 	}
 	
-	/// 暗黙的アニメーションを無効化
+	/// Disables implicit animations
 	func disableImplicitAnimations() {
 		let actions = [
 			"anchorPoint": NSNull(),
@@ -203,8 +203,8 @@ public extension CALayer {
 			"shadowOffset": NSNull(),
 			"shadowRadius": NSNull(),
 			"shadowPath": NSNull(),
-			"onOrderIn": NSNull(),
-			"onOrderout": NSNull(),
+			kCAOnOrderIn: NSNull(),
+			kCAOnOrderOut: NSNull(),
 		]
 		
 		self.actions = actions
@@ -254,19 +254,11 @@ public extension CALayer {
 	}
 	
 	func bringToFrontmost() {
-		guard let superlayer = superlayer
-		else { return }
-		
-		removeFromSuperlayer()
-		superlayer.insertSublayer(self, at: UInt32(superlayer.sublayers?.count ?? 0))
+		superlayer?.addSublayer(self)
 	}
-	
+
 	func sendToBackmost() {
-		guard let superlayer = superlayer
-		else { return }
-		
-		removeFromSuperlayer()
-		superlayer.insertSublayer(self, at: 0)
+		superlayer?.insertSublayer(self, at: 0)
 	}
 	
 }

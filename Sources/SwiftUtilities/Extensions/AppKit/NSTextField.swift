@@ -27,6 +27,19 @@ public extension NSTextField {
 		}
 	}
 
+	/// Sets the full text as the tooltip only when the text is truncated
+	/// - Parameter availableWidth: Actual visible width when other elements overlap and narrow the display area
+	func updateToolTipForTruncation(availableWidth: CGFloat? = nil) {
+		guard currentEditor() == nil else {
+			toolTip = nil
+			return
+		}
+
+		let titleWidth = (cell as? NSTextFieldCell)?.titleRect(forBounds: bounds).width ?? bounds.width
+		let width = min(titleWidth, availableWidth ?? titleWidth)
+		toolTip = attributedStringValue.size().width > width ? stringValue : nil
+	}
+
 	func setObliquedString(_ string: String, isLightColor: Bool) {
 		let font = font ?? NSFont.systemFont(ofSize: NSFont.systemFontSize)
 		let attributes: [NSAttributedString.Key: Any] = [
@@ -49,44 +62,34 @@ public extension NSTextField {
 		placeholderAttributedString = NSAttributedString(string: string, attributes: attributes)
 	}
 	
-	/// 等幅数字を適用
-	func applySFMonospacedDigitFont(_ size: CGFloat = NSFont.systemFontSize, weight: NSFont.Weight = .regular) {
-		self.font = NSFont.monospacedDigitSystemFont(ofSize: size, weight: weight)
-	}
-	
-	/// 等幅数字を適用
-	func applySFMonospacedDigitFontBasedOnCurrent() {
-		if let pointSize = self.font?.pointSize, let weight = self.font?.weight {
-			self.font = NSFont.monospacedDigitSystemFont(ofSize: pointSize, weight: weight)
+	/// Transforms and applies the current font. If no font is set, uses the system font for the control size
+	func updateFont(_ transform: (NSFont) -> NSFont?) {
+		let base = font ?? NSFont.system(controlSize: controlSize).standard()
+		if let newFont = transform(base) {
+			font = newFont
 		}
 	}
-	
-	/// プレースホルダに等幅数字を適用
-	func applySFMonospacedDigitFontForPlaceholder(_ size: CGFloat = NSFont.systemFontSize, weight: NSFont.Weight = .regular) {
-		let str = NSAttributedString(string: self.placeholderString ?? "",
-									 attributes: [
-										NSAttributedString.Key.font : NSFont.monospacedDigitSystemFont(ofSize: size, weight: weight)
-									 ])
-		self.placeholderAttributedString = str
+
+	/// Placeholder font
+	var placeholderFont: NSFont? {
+		get {
+			guard let attributed = placeholderAttributedString, attributed.length > 0 else { return nil }
+			return attributed.attribute(.font, at: 0, effectiveRange: nil) as? NSFont
+		}
+		set {
+			let string = placeholderAttributedString?.string ?? placeholderString ?? ""
+			guard let newValue else {
+				placeholderAttributedString = nil
+				placeholderString = string
+				return
+			}
+			placeholderAttributedString = NSAttributedString(string: string, attributes: [
+				.font: newValue,
+				.foregroundColor: NSColor.placeholderTextColor,
+			])
+		}
 	}
-	
-	/// Menloを適用
-	func applyMenloFont() {
-		let font = NSFont(name: "Menlo-Regular", size: NSFont.systemFontSize) ?? NSFont.monospacedDigitSystemFont(ofSize: NSFont.systemFontSize, weight: .regular)
-		self.font = font
-	}
-	
-	/// プレースホルダにMenloを適用
-	func applyMenloFontForPlaceholder(_ size: CGFloat = NSFont.systemFontSize, weight: NSFont.Weight = .regular) {
-		let font = NSFont(name: "Menlo-Regular", size: NSFont.systemFontSize) ?? NSFont.monospacedDigitSystemFont(ofSize: size, weight: weight)
-		let str = NSAttributedString(string: self.placeholderString ?? "",
-									 attributes: [
-										NSAttributedString.Key.foregroundColor : NSColor.placeholderTextColor,
-										NSAttributedString.Key.font : font
-									 ])
-		self.placeholderAttributedString = str
-	}
-	
+
 }
 
 public extension NSTextField {
@@ -111,6 +114,16 @@ public extension NSTextField {
 		
 		return label
 	}
-	
+
+}
+
+public extension Notification {
+
+	/// Kind of the movement that ended editing, contained in the end-editing notification
+	@MainActor
+	var textMovement: NSTextMovement? {
+		(userInfo?[NSText.movementUserInfoKey] as? Int).flatMap(NSTextMovement.init(rawValue:))
+	}
+
 }
 

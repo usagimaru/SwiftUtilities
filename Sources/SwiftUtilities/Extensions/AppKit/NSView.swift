@@ -8,7 +8,7 @@ import Cocoa
 
 // MARK: - Geometry
 
-@objc public extension NSView {
+public extension NSView {
 	var origin: NSPoint {
 		get {
 			frame.origin
@@ -99,10 +99,7 @@ public extension NSView {
 	}
 	
 	func isMousePoint(_ point: NSPoint, fromView: NSView?, in rect: NSRect) -> Bool {
-		if fromView == self {
-			return isMousePoint(point, in: rect)
-		}
-		return isMousePoint(convert(point, from: fromView), in: rect)
+		isMousePoint(convert(point, from: fromView), in: rect)
 	}
 	
 }
@@ -110,9 +107,9 @@ public extension NSView {
 
 // MARK: - Hierarchical
 
-@objc public extension NSView {
+public extension NSView {
 	
-	var isFirstResponder: Bool {
+	var isViewFirstResponder: Bool {
 		window?.firstResponder == self
 	}
 	
@@ -129,33 +126,33 @@ public extension NSView {
 		return allSubviews
 	}
 
-	/// ヒエラルキーの先祖に parentViewClass がいればそれを返す
-	@nonobjc func superview<T: NSView>(whichIs parentViewClass: T.Type) -> T? {
-		func check(_ theView: NSView?) -> NSView? {
-			if let superview = theView?.superview {
-				if superview.isKind(of: parentViewClass) {
-					return superview
-				}
-				return check(superview)
-			}
-			return nil
-		}
+	/// Returns the nearest ancestor of the type or its subclass
+	func superview<T: NSView>(whichIs type: T.Type) -> T? {
+		ancestors().lazy.compactMap { $0 as? T }.first
+	}
 
-		return check(self) as? T
+	/// Returns the nearest ancestor of exactly the type
+	func superview<T: NSView>(ofExactType type: T.Type) -> T? {
+		ancestors().lazy.compactMap { Swift.type(of: $0) == type ? $0 as? T : nil }.first
+	}
+
+	private func ancestors() -> some Sequence<NSView> {
+		sequence(first: self, next: \.superview).dropFirst()
 	}
 
 	func insertSubview(_ view: NSView, atIndex: Int) {
 		let subviews = subviews
+		let index = max(atIndex, 0)
 
-		if atIndex < subviews.count {
-			let theView = subviews[atIndex]
+		if index < subviews.count {
+			let theView = subviews[index]
 			addSubview(view, positioned: .below, relativeTo: theView)
 		} else {
 			addSubview(view)
 		}
 	}
 
-	/// targetView の子ビューに含まれるかを返す
+	/// Returns whether the view is a descendant of targetView
 	func isChildOf(targetView: NSView) -> Bool {
 		if let superview = superview {
 			if superview == targetView {
@@ -167,41 +164,19 @@ public extension NSView {
 
 		return false
 	}
-
-	/// targetClass にマッチする親ビューを探して返す
-	func searchParent(targetClass: AnyClass) -> NSView? {
-		if let superview = superview {
-			if type(of: superview) == targetClass {
-				return self.superview
-			} else {
-				return superview.searchParent(targetClass: targetClass)
-			}
-		}
-
-		return nil
-	}
 }
 
 
 // MARK: - Appearance
 
-@objc public extension NSView {
-	
-	@IBInspectable var toolTipLocalizable: String {
-		get {
-			self.toolTip ?? ""
-		}
-		set {
-			toolTip = NSLocalizedString(newValue, comment: newValue)
-		}
-	}
+public extension NSView {
 
 	var isViewDarkMode: Bool {
-		effectiveAppearance.name == .darkAqua
+		effectiveAppearance.bestMatch(from: [.aqua, .darkAqua]) == .darkAqua
 	}
 	
 	var windowBackingScaleFactor: CGFloat {
-		// `backingScaleFactor` だとなぜか magnification が反映されてしまうので、プロパティ名にはその名前を避ける
+		// Naming it `backingScaleFactor` somehow makes magnification apply, so avoid that property name
 		window?.backingScaleFactor ?? 1.0
 	}
 	
